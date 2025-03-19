@@ -1,9 +1,9 @@
-name: Deploy Backend via SSH
+name: Deploy Frontend via SSH
 
 on:
   push:
     branches:
-      - main
+      - master
 
 jobs:
   deploy:
