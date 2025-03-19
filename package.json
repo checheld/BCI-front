@@ -1,0 +1,78 @@
+{
+  "name": "timeclock-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "xo",
+    "lint:fix": "xo --fix"
+  },
+  "dependencies": {
+    "@emotion/cache": "latest",
+    "@emotion/react": "latest",
+    "@emotion/styled": "latest",
+    "@fontsource/roboto": "^5.0.13",
+    "@mui/icons-material": "latest",
+    "@mui/material": "latest",
+    "@mui/material-nextjs": "latest",
+    "@types/react-color": "^3.0.12",
+    "@types/styled-components": "^5.1.34",
+    "axios": "^1.6.8",
+    "date-fns": "^2.29.3",
+    "dotenv": "^16.4.5",
+    "next": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "react-draggable": "^4.4.6",
+    "react-hook-form": "^7.51.4",
+    "react-otp-input": "^3.1.1",
+    "store": "^2.0.12",
+    "styled-components": "^6.1.11",
+    "uuid": "^10.0.0"
+  },
+  "devDependencies": {
+    "@types/amazon-cognito-auth-js": "^1.3.4",
+    "@types/axios": "^0.14.0",
+    "@types/node": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "@types/store": "^2.0.5",
+    "@types/uuid": "^10.0.0",
+    "globals": "^15.2.0",
+    "prettier": "^3.2.5",
+    "typescript": "latest",
+    "xo": "^0.59.3"
+  },
+  "xo": {
+    "space": 2,
+    "rules": {
+      "@typescript-eslint/prefer-for-of": "off",
+      "unicorn/prefer-ternary": "off",
+      "unicorn/no-array-method-this-argument": "off",
+      "unicorn/prevent-abbreviations": "off",
+      "new-cap": "off",
+      "unicorn/no-abusive-eslint-disable": "off",
+      "eslint-comments/no-unused-disable": "off",
+      "unicorn/no-array-reduce": "off",
+      "capitalized-comments": "off",
+      "import/no-unassigned-import": "off",
+      "import/no-anonymous-default-export": "off",
+      "unicorn/no-thenable": "off",
+      "@typescript-eslint/class-literal-property-style": "off",
+      "@typescript-eslint/no-unused-expressions": "off",
+      "@typescript-eslint/object-curly-spacing": "off",
+      "object-curly-spacing": [
+        "error",
+        "always"
+      ],
+      "import/no-named-as-default": "off",
+      "unicorn/filename-case": "off",
+      "import/extensions": "off",
+      "n/file-extension-in-import": "off",
+      "@typescript-eslint/no-floating-promises": "off",
+      "arrow-body-style": "off"
+    }
+  }
+}
