@@ -24,3 +24,11 @@ jobs:
         run: |
           rsync -avz ./ ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:/home/ubuntu/frontend
 
+      - name: Run deploy comands and restart frontend
+        run: |
+          ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << 'EOF'
+            cd /home/ubuntu/frontend
+            yarn install
+            yarn build
+            pm2 restart frontend
+          EOF
