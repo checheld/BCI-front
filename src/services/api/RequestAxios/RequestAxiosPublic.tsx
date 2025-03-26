@@ -9,7 +9,8 @@ import {
 
 dotenv.config();
 
-const crmUrl = 'http://localhost:8080/';
+// const crmUrl = 'http://localhost:8080/';
+const crmUrl = 'https://api.timeclock.xenio.co/';
 
 export const instance = {
   // eslint-disable-next-line @typescript-eslint/naming-convention
