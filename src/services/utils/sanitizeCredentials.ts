@@ -4,7 +4,7 @@
  * @param credential - The string to parse.
  * @returns The parsed string.
  */
-const parseCredential = (credential: string) => {
+export const parseCredential = (credential: string) => {
   // remove all whitespace characters and convert to lowercase
   const parsedCredential = credential.replaceAll(/\s+/g, '').toLowerCase();
 
