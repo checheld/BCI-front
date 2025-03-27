@@ -11,3 +11,21 @@ export const getCompany = async (id: string) => {
   console.log(data);
   return unpackCompanyResponse(data);
 };
+
+export const createCompany = async ({
+  name,
+  description,
+  timezone,
+}: {
+  name: string;
+  description: string;
+  timezone: string;
+}) => {
+  const { data } = await MpInstances.buffedInstances.crm.post<unknown>(companiesUrl, {
+    name,
+    description,
+    timezone,
+  });
+
+  return data;
+};

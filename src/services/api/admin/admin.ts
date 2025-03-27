@@ -14,6 +14,9 @@ const admin = {
   },
   company: {
     get: company.getCompany,
+    post: {
+      create: company.createCompany,
+    },
   },
 };
 

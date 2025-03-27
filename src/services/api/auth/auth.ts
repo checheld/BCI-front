@@ -12,8 +12,10 @@ export const login = async ({
   email: string;
   password: string;
 }) => {
+  const sanitizedEmail = parseCredential(email);
+
   const { data } = await MpInstances.buffedInstances.crm.post<AuthResponse>(loginUrl, {
-    email,
+    email: sanitizedEmail,
     password,
   });
 
@@ -29,10 +31,13 @@ export const signup = async ({
   password: string;
   username: string;
 }) => {
+  const sanitizedEmail = parseCredential(email);
+  const sanitizedUsername = parseCredential(username);
+
   const { data } = await MpInstances.buffedInstances.crm.post<unknown>(signupUrl, {
-    email,
+    email: sanitizedEmail,
+    username: sanitizedUsername,
     password,
-    username,
     company_id: '67d61480916f6f81cd61f75e',
   });
 

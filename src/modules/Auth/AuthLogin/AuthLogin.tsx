@@ -4,7 +4,12 @@ import { useRouter } from 'next/navigation';
 import Container from '@mui/material/Container';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
-import { CircularProgress, Typography, Box } from '@mui/material';
+import {
+  CircularProgress,
+  Typography,
+  Box,
+  Link,
+} from '@mui/material';
 import CardActions from '@mui/material/CardActions';
 import TextField from '@mui/material/TextField';
 import Button from '@mui/material/Button';
@@ -12,6 +17,7 @@ import api from '@/services/api/admin';
 import withBeforeAuth from '@/services/hoc/withBeforeAuth';
 import PageContainer from '@/components/PageContainer';
 import MpStorage from '@/services/LocalStorage';
+import { Spacer } from '@/components/Spacer/SpacerStyles';
 
 const AuthSignUp = () => {
   const router = useRouter();
@@ -98,10 +104,10 @@ const AuthSignUp = () => {
               transform: 'translateX(-50%)',
             }}
           >
-            Login
+            Log in
           </Typography>
           <Container maxWidth='sm' sx={{ width: '50rem' }}>
-            <Card sx={{ padding: '1.6rem' }}>
+            <Card>
               <form onSubmit={handleSubmit}>
                 <CardContent sx={{ display: 'flex', flexDirection: 'column', gap: '2.8rem' }}>
                   <TextField
@@ -134,12 +140,16 @@ const AuthSignUp = () => {
                     fullWidth
                   />
                 </CardContent>
-                <CardActions sx={{ justifyContent: 'center', padding: '1.2rem' }}>
+                <CardActions sx={{ justifyContent: 'center', padding: '0 1.6rem 2rem 1.6rem' }}>
                   <Button type='submit' variant='contained' disabled={isLoading} fullWidth>
-                    {isLoading ? <CircularProgress size={24} /> : 'Sign up'}
+                    {isLoading ? <CircularProgress /> : 'Log in'}
                   </Button>
                 </CardActions>
               </form>
+              <Typography variant='body2' sx={{ ml: '1.2rem' }}>
+                Don't have an account? <Link href='/signup'>Sign up</Link>
+              </Typography>
+              <Spacer size='m' />
             </Card>
           </Container>
         </Box>
