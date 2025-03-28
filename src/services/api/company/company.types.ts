@@ -4,3 +4,9 @@ export type Icompany = {
   description: string;
   timezone: string;
 };
+
+export type IcompanyDetails = {
+  name: string;
+  description: string;
+  timezone: string;
+};

@@ -1,4 +1,5 @@
 import { MpInstances } from '../RequestAxios/RequestAxiosPublic';
+import { type IcompanyDetails } from '../company/company.types';
 import { type AuthResponse } from './auth.types';
 import { parseCredential } from '@/services/utils/sanitizeCredentials';
 
@@ -27,12 +28,12 @@ export const signup = async ({
   email,
   password,
   username,
-  companyId,
+  company,
 }: {
   email: string;
   password: string;
   username: string;
-  companyId: string;
+  company: IcompanyDetails;
 }) => {
   const sanitizedEmail = parseCredential(email);
   const sanitizedUsername = parseCredential(username);
@@ -41,7 +42,7 @@ export const signup = async ({
     email: sanitizedEmail,
     username: sanitizedUsername,
     password,
-    company_id: companyId,
+    company,
   });
 
   return data;

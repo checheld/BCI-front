@@ -1,5 +1,4 @@
 import * as React from 'react';
-import { useRouter } from 'next/navigation';
 import Container from '@mui/material/Container';
 import Card from '@mui/material/Card';
 import {
@@ -10,11 +9,17 @@ import {
 import UserDetails from './UserDetails';
 import CompanyInfo from './CompanyInfo';
 import withBeforeAuth from '@/services/hoc/withBeforeAuth';
+import { type IcompanyDetails } from '@/services/api/company/company.types';
 import PageContainer from '@/components/PageContainer';
 import Spacer from '@/components/Spacer';
 
 const AuthSignUp = () => {
   const [formStep, setFormStep] = React.useState(1);
+  const [companyData, setCompanyData] = React.useState<IcompanyDetails>({
+    name: '',
+    description: '',
+    timezone: '',
+  });
 
   return (
     <PageContainer>
@@ -40,8 +45,8 @@ const AuthSignUp = () => {
           </Typography>
           <Container maxWidth='sm' sx={{ width: '50rem' }}>
             <Card>
-              {formStep === 1 && <CompanyInfo setFormStep={setFormStep} />}
-              {formStep === 2 && <UserDetails />}
+              {formStep === 1 && <CompanyInfo setFormStep={setFormStep} companyData={companyData} setCompanyData={setCompanyData} />}
+              {formStep === 2 && <UserDetails companyData={companyData} />}
 
               <Typography variant='body2' sx={{ ml: '1.2rem' }}>
                 Already have an account? <Link href='/login'>Log in</Link>

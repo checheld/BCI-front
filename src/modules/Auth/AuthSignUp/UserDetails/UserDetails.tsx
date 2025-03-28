@@ -8,10 +8,15 @@ import {
 import CardActions from '@mui/material/CardActions';
 import TextField from '@mui/material/TextField';
 import Button from '@mui/material/Button';
+import { type IcompanyDetails } from '@/services/api/company/company.types';
 import api from '@/services/api/admin';
 import withBeforeAuth from '@/services/hoc/withBeforeAuth';
 
-const UserDetails = () => {
+type IuserDetails = {
+  companyData: IcompanyDetails;
+};
+
+const UserDetails = ({ companyData }: IuserDetails) => {
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
   const [formData, setFormData] = useState({
@@ -74,11 +79,18 @@ const UserDetails = () => {
     setIsLoading(true);
 
     const { username, email, password } = formData;
+    const companyObject = {
+      name: companyData.name,
+      description: companyData.description,
+      timezone: companyData.timezone,
+    };
+
     try {
       await api.auth.post.signup({
         email,
         password,
         username,
+        company: companyObject,
       });
 
       router.push('/login');
