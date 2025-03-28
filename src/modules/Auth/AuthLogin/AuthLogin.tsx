@@ -76,7 +76,7 @@ const AuthSignUp = () => {
       const { token } = await api.auth.post.login({ email, password });
       MpStorage.saveCacheAuthenticate({ token });
 
-      router.push('/shifts');
+      router.push('/employees');
     } catch (error) {
       console.error('Signup failed:', error);
     } finally {

@@ -1,7 +1,11 @@
+/* eslint-disable @typescript-eslint/no-unsafe-assignment */
 import { type Icompany } from './company.types';
 
 export const unpackCompanyResponse = (data: any): Icompany => {
-  console.log(data);
+  const companyData = {
+    ...data,
+    id: data._id,
+  };
 
-  return data;
+  return companyData as Icompany;
 };

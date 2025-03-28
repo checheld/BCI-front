@@ -6,7 +6,7 @@ const Home = () => {
   const router = useRouter();
 
   React.useEffect(() => {
-    router.push('/shifts');
+    router.push('/employees');
   }, []);
 
   return <></>;

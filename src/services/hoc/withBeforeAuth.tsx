@@ -11,7 +11,7 @@ const withBeforeAuth = Component => {
       = isBefore(new Date(tokenExpiresAt), new Date()) ?? true;
 
     if (Boolean(token) && !isTokenExpired) {
-      Router.replace('/shifts');
+      Router.replace('/employees');
     }
 
     return <Component {...props} />;

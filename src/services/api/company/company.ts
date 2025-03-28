@@ -8,7 +8,6 @@ export const getCompany = async (id: string) => {
   const response = await MpInstances.buffedInstances.crm.get(getCompanyUrl(id));
   const data: unknown = response.data;
 
-  console.log(data);
   return unpackCompanyResponse(data);
 };
 
