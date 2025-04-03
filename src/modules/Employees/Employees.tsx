@@ -136,7 +136,7 @@ const Employees = () => {
   return (
     <PageContainer margin='10rem'>
       <Typography variant='h4' textAlign='center' sx={{ mb: 2 }}>
-        Employees
+        Staff
       </Typography>
       <Container maxWidth='sm' sx={{ minWidth: '80rem' }}>
         <Card
@@ -148,7 +148,7 @@ const Employees = () => {
         >
           <Box sx={{ mb: 3 }}>
             <Typography variant='h6' sx={{ mb: 1 }}>
-              Create New Employee
+              Add New Staff
             </Typography>
             <Grid container spacing={2}>
               <Grid item xs={3}>
