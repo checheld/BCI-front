@@ -134,7 +134,7 @@ const Employees = () => {
   const isAddEmployeeDisabled = !newEmployee.firstName.trim() || !newEmployee.lastName.trim() || !newEmployee.phoneNumber.trim();
 
   return (
-    <PageContainer>
+    <PageContainer margin='10rem'>
       <Typography variant='h4' textAlign='center' sx={{ mb: 2 }}>
         Employees
       </Typography>

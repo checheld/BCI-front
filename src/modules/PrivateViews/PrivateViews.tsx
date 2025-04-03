@@ -5,6 +5,7 @@ import { MpInstances } from '@/services/api/RequestAxios/RequestAxiosPublic';
 import useAuth from '@/services/hooks/useAuth';
 import MPStorage from '@/services/LocalStorage';
 import { useAdminStore } from '@/services/store/adminStore/AdminStoreContext';
+import { Topbar } from '@/components/Topbar';
 
 const PrivateViews = ({ children }: { children: any }) => {
   const { isLoading } = useAuth();
@@ -61,7 +62,12 @@ const PrivateViews = ({ children }: { children: any }) => {
     );
   }
 
-  return <>{children}</>;
+  return (
+    <>
+      <Topbar title='Time Clock' onMenuClick={() => { /* TODO */ }} />
+      {children}
+    </>
+  );
 };
 
 export default PrivateViews;
