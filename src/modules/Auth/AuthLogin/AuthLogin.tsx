@@ -18,8 +18,10 @@ import withBeforeAuth from '@/services/hoc/withBeforeAuth';
 import PageContainer from '@/components/PageContainer';
 import MpStorage from '@/services/LocalStorage';
 import { Spacer } from '@/components/Spacer/SpacerStyles';
+import { useAdminStore } from '@/services/store/adminStore/AdminStoreContext';
+import { MpInstances } from '@/services/api/RequestAxios/RequestAxiosPublic';
 
-const AuthSignUp = () => {
+const AuthLogin = () => {
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
   const [formData, setFormData] = useState({
@@ -30,6 +32,7 @@ const AuthSignUp = () => {
     email: '',
     password: '',
   });
+  const { setUser } = useAdminStore();
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -158,4 +161,4 @@ const AuthSignUp = () => {
   );
 };
 
-export default withBeforeAuth(AuthSignUp);
+export default withBeforeAuth(AuthLogin);

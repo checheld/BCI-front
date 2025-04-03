@@ -48,6 +48,7 @@
   "xo": {
     "space": 2,
     "rules": {
+      "@typescript-eslint/triple-slash-reference": "off",
       "@typescript-eslint/prefer-for-of": "off",
       "unicorn/prefer-ternary": "off",
       "unicorn/no-array-method-this-argument": "off",

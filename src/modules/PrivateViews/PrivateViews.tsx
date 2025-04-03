@@ -10,28 +10,20 @@ const PrivateViews = ({ children }: { children: any }) => {
   const { isLoading } = useAuth();
   const [loadingData, setLoadingData] = React.useState(true);
   const {
-    initPageLoad,
-    setInitPageLoad,
     setCompany,
     setUser,
     // adminNotification,
   } = useAdminStore();
   const [fetchingUser, setFetchingUser] = React.useState(false);
 
-  const addAuthToApiInstance = () => {
-    const { token } = MPStorage.requestCacheAuthenticate();
-    MpInstances.setAuthorizationToken(token);
-  };
-
   const getUserData = async () => {
     setFetchingUser(true);
-    addAuthToApiInstance();
+
     try {
       const result = await api.user.get();
 
       setUser(result);
       getCompanyData(result.companyId);
-      setInitPageLoad(false);
     } catch (error) {
       console.log(error);
     } finally {
@@ -56,10 +48,10 @@ const PrivateViews = ({ children }: { children: any }) => {
   };
 
   React.useEffect(() => {
-    if (initPageLoad) {
-      getUserData();
-    }
-  }, [initPageLoad]);
+    const { token } = MPStorage.requestCacheAuthenticate();
+    MpInstances.setAuthorizationToken(token);
+    getUserData();
+  }, []);
 
   if (isLoading || loadingData || fetchingUser) {
     return (
