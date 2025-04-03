@@ -6,7 +6,6 @@ import { parseCredential } from '@/services/utils/sanitizeCredentials';
 const signupUrl = '/signup';
 const loginUrl = '/login';
 
-/* eslint-disable @typescript-eslint/naming-convention */
 export const login = async ({
   email,
   password,
@@ -47,4 +46,4 @@ export const signup = async ({
 
   return data;
 };
-/* eslint-enable @typescript-eslint/naming-convention */
+

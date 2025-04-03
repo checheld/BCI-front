@@ -6,6 +6,8 @@ import useAuth from '@/services/hooks/useAuth';
 import MPStorage from '@/services/LocalStorage';
 import { useAdminStore } from '@/services/store/adminStore/AdminStoreContext';
 import { Topbar } from '@/components/Topbar';
+import { Sidebar } from '@/components/Sidebar';
+import { privateRoutes } from '@/config/constants';
 
 const PrivateViews = ({ children }: { children: any }) => {
   const { isLoading } = useAuth();
@@ -16,6 +18,7 @@ const PrivateViews = ({ children }: { children: any }) => {
     // adminNotification,
   } = useAdminStore();
   const [fetchingUser, setFetchingUser] = React.useState(false);
+  const [isSidebarOpen, setSidebarOpen] = React.useState(false);
 
   const getUserData = async () => {
     setFetchingUser(true);
@@ -64,7 +67,21 @@ const PrivateViews = ({ children }: { children: any }) => {
 
   return (
     <>
-      <Topbar title='Time Clock' onMenuClick={() => { /* TODO */ }} />
+      <Sidebar
+        isOpen={isSidebarOpen}
+        onClose={() => {
+          setSidebarOpen(false);
+        }}
+        routes={privateRoutes}
+        title='Navigation Panel'
+      />
+
+      <Topbar
+        title='Time Clock'
+        onMenuClick={() => {
+          setSidebarOpen(!isSidebarOpen);
+        }}
+      />
       {children}
     </>
   );
