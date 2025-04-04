@@ -1,7 +1,9 @@
+import * as clockList from '../clockList/clockList';
 import * as auth from '../auth/auth';
 import * as company from '../company/company';
 import * as employee from '../employee/employee';
 import * as user from '../user/user';
+import * as shift from '../shift/shift';
 
 const admin = {
   auth: {
@@ -28,6 +30,34 @@ const admin = {
       update: employee.updateEmployee,
     },
     delete: employee.deleteEmployee,
+  },
+  clockList: {
+    get: {
+      list: clockList.getClockLists,
+      byId: clockList.getClockListById,
+      byCompany: clockList.getClockListsByCompany,
+    },
+    post: {
+      create: clockList.createClockList,
+    },
+    put: {
+      update: clockList.updateClockList,
+    },
+    delete: clockList.deleteClockList,
+  },
+  shift: {
+    get: {
+      list: shift.getShifts,
+      byId: shift.getShiftById,
+      byCompany: shift.getShiftsByCompany,
+    },
+    post: {
+      create: shift.createShift,
+    },
+    put: {
+      update: shift.updateShift,
+    },
+    delete: shift.deleteShift,
   },
 };
 

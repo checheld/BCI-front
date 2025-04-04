@@ -12,4 +12,8 @@ export const privateRoutes: Route[] = [
     label: 'Shifts',
     path: '/shifts',
   },
+  {
+    label: 'Manage Clock List',
+    path: '/clock-list',
+  },
 ];
