@@ -5,15 +5,19 @@ export type Route = {
 
 export const privateRoutes: Route[] = [
   {
-    label: 'Employees',
-    path: '/employees',
+    label: 'Staff',
+    path: '/staff',
   },
   {
     label: 'Shifts',
     path: '/shifts',
   },
   {
-    label: 'Manage Clock List',
-    path: '/clock-list',
+    label: 'Tasks',
+    path: '/tasks',
+  },
+  {
+    label: 'Reports',
+    path: '/reports',
   },
 ];

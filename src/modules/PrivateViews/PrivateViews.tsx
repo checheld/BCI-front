@@ -77,7 +77,7 @@ const PrivateViews = ({ children }: { children: any }) => {
       />
 
       <Topbar
-        title='Time Clock'
+        title='BetterClockIn'
         onMenuClick={() => {
           setSidebarOpen(!isSidebarOpen);
         }}

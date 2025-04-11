@@ -163,7 +163,7 @@ const ClockListPage = () => {
   return (
     <PageContainer margin='10rem'>
       <Typography variant='h4' textAlign='center' sx={{ mb: 2 }}>
-        Clock Lists
+        Task List
       </Typography>
       <Container maxWidth='sm' sx={{ minWidth: '80rem' }}>
         <Card
@@ -175,7 +175,7 @@ const ClockListPage = () => {
         >
           <Box sx={{ mb: 3, display: 'flex', alignItems: 'center' }}>
             <Typography variant='h6' sx={{ mb: 1 }}>
-              Clock Lists
+              Task List
             </Typography>
             <IconButton
               onClick={() => {

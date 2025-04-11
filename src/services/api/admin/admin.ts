@@ -4,6 +4,7 @@ import * as company from '../company/company';
 import * as employee from '../employee/employee';
 import * as user from '../user/user';
 import * as shift from '../shift/shift';
+import * as clockInOut from '../clockInOut/clockInOut';
 
 const admin = {
   auth: {
@@ -58,6 +59,19 @@ const admin = {
       update: shift.updateShift,
     },
     delete: shift.deleteShift,
+  },
+  clockInOut: {
+    get: {
+      list: clockInOut.getClockInOuts,
+      filtered: clockInOut.getFilteredClockInOuts,
+    },
+    post: {
+      create: clockInOut.createClockInOut,
+    },
+    put: {
+      update: clockInOut.updateClockInOut,
+    },
+    delete: clockInOut.deleteClockInOut,
   },
 };
 

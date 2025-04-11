@@ -3,7 +3,7 @@ import Head from 'next/head';
 import Employees from '@/modules/Employees';
 import PrivateViews from '@/modules/PrivateViews';
 
-const ChatsPage = () => (
+const StaffPage = () => (
   <PrivateViews>
     <Head>
       <meta
@@ -15,4 +15,4 @@ const ChatsPage = () => (
   </PrivateViews>
 );
 
-export default ChatsPage;
+export default StaffPage;

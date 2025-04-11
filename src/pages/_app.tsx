@@ -1,4 +1,6 @@
 import * as React from 'react';
+import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 import { type AppProps } from 'next/app';
 // import { useRouter } from 'next/router';
 import '@fontsource/roboto';
@@ -26,6 +28,7 @@ const App = ({ Component, pageProps }: AppProps) => {
       <AdminStoreProvider>
         <Component {...pageProps} />
       </AdminStoreProvider>
+      <ToastContainer />
     </Layout>
   );
 };

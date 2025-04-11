@@ -187,7 +187,7 @@ const Employees = () => {
               </Grid>
               <Grid item xs={3} sx={{ display: 'flex', alignItems: 'center' }}>
                 <Button variant='contained' color='primary' onClick={handleCreate} disabled={isAddEmployeeDisabled}>
-                  Save
+                  Add
                 </Button>
               </Grid>
             </Grid>
