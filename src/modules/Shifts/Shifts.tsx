@@ -5,90 +5,45 @@ import {
   Card,
 } from '@mui/material';
 import PageContainer from '@/components/PageContainer';
-import { ClockListModal } from '@/components/ClockListModal';
 import api from '@/services/api/admin';
 import { useAdminStore } from '@/services/store/adminStore/AdminStoreContext';
 import ShiftScheduler from '@/components/ShiftScheduler/ShiftScheduler';
-type ClockListFormData = {
-  id?: string;
-  companyId: string;
-  shiftId: string;
-  items: Array<{ label: string }>;
-  enabled: boolean;
-  header: string;
-  body: string;
-  footer: string;
-  button: string;
-  sections: string;
-};
 
-type ShiftOption = {
-  value: string;
-  label: string;
-};
+interface LocationShift {
+  address: string;
+  city: string;
+  company_id: {
+    _id: string;
+    name: string;
+    description: string;
+    timezone: string;
+    created_at: string;
+    __v: number;
+  };
+  country: string;
+  created_at: string;
+  lat: string;
+  lng: string;
+  name: string;
+  shifts: any[]; 
+}
 
-type ClockList = {
-  id: string;
-  companyId: string;
-  shiftId: string;
-  items: Array<{ label: string }>;
-  enabled: boolean;
-  header: string;
-  body: string;
-  footer: string;
-  button: string;
-  sections: string;
-};
-
-const formatTime = (timeString: string | Date) => {
-  const date = typeof timeString === 'string' ? new Date(timeString) : timeString;
-
-  if (Number.isNaN(date.getTime())) {
-    console.error('Invalid date:', timeString);
-    return 'Invalid Date';
-  }
-
-  return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-};
-
-const ClockListPage = () => {
+const ShiftsPage = () => {
   const { company } = useAdminStore();
   const [isLoading, setIsLoading] = React.useState(true);
-  const [clockLists, setClockLists] = React.useState<ClockList[]>([]);
-  const [shiftOptions, setShiftOptions] = React.useState<ShiftOption[]>([]);
-
+  const [locationsShifts, setLocationsShifts] = React.useState<LocationShift[]>([]);
   const companyId = company?.id ?? '';
 
-  const fetchShiftOptions = async () => {
-    try {
-      const shifts = await api.shift.get.byCompany(companyId);
-      const options = shifts.map(shift => ({
-        value: shift.id,
-        label: `${shift.name} (${formatTime(shift.startTime)} - ${formatTime(shift.endTime)})`,
-      }));
-      setShiftOptions(options);
-    } catch (error) {
-      if (error instanceof Error) {
-        console.error('Failed to fetch shifts:', error.message);
-      } else {
-        console.error('Failed to fetch shifts:', 'An unknown error occurred');
-      }
-
-      setShiftOptions([]);
-    }
-  };
-
-  const getClockLists = async () => {
+  const getWeeklyShifts = async () => {
     try {
       setIsLoading(true);
-      await fetchShiftOptions();
-      const lists: ClockList[] = await api.clockList.get.byCompany(companyId);
-      setClockLists(lists);
+      const lists: any = await api.shift.get.weeklyByCompany(companyId);
+      setLocationsShifts(lists);
     } catch (error) {
       if (error instanceof Error) {
-        console.error('Failed to fetch clock lists:', error.message);
+        console.error('Failed to fetch locations shifts:', error.message);
       } else {
-        console.error('Failed to fetch clock lists:', 'An unknown error occurred');
+        console.error('Failed to fetch locations shifts:', 'An unknown error occurred');
       }
     } finally {
       setIsLoading(false);
@@ -97,7 +52,7 @@ const ClockListPage = () => {
 
   React.useEffect(() => {
     if (companyId) {
-      getClockLists();
+      getWeeklyShifts();
     }
   }, [companyId]);
 
@@ -115,11 +70,11 @@ const ClockListPage = () => {
             p: 2,
           }}
         >
-        <ShiftScheduler />
+        <ShiftScheduler locations={locationsShifts} />
         </Card>
       </Container>
     </PageContainer>
   );
 };
 
-export default ClockListPage;
+export default ShiftsPage;

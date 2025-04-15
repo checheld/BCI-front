@@ -23,3 +23,55 @@ export type Ishift = {
   createdAt: Date;
   updatedAt: Date;
 };
+
+
+export interface ILocationResponse {
+  [locationId: string]: {
+    locationDetails: ILocationDetails;
+    shifts: any[]; // Asumiendo que 'shifts' es un array, su tipo podría ser más específico si se conociera
+  };
+}
+
+export interface ILocationDetails {
+  _id: string;
+  name: string;
+  lat: string;
+  lng: string;
+  address: string;
+  city: string;
+  country: string;
+  company_id: {
+    _id: string;
+    name: string;
+    description: string;
+    timezone: string;
+    created_at: string;
+    __v: number;
+  };
+  created_at: string;
+  shifts: any[];
+}
+
+// Podrías también crear una interfaz para la información de la compañía si la reutilizas
+export interface ICompanyInfo {
+  _id: string;
+  name: string;
+  description: string;
+  timezone: string;
+  created_at: string;
+  __v: number;
+}
+
+// Y actualizar ILocationDetails para usar ICompanyInfo
+export interface ILocationDetails {
+  _id: string;
+  name: string;
+  lat: string;
+  lng: string;
+  address: string;
+  city: string;
+  country: string;
+  company_id: ICompanyInfo;
+  created_at: string;
+  __v: number;
+}

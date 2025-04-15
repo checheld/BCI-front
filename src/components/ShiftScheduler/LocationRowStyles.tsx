@@ -1,12 +1,12 @@
 import styled from 'styled-components';
 
-export const StaffRowContainer = styled.div`
+export const LocationRowContainer = styled.div`
   display: flex;
   border-bottom: 1px solid #eee;
   min-height: 80px;
 `;
 
-export const StaffNameColumn = styled.div`
+export const LocationNameColumn = styled.div`
   width: 150px;
   padding: 10px;
   border-right: 1px solid #eee;

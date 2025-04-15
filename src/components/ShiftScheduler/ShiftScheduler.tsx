@@ -1,32 +1,61 @@
+
 import React, { useState, useEffect } from 'react';
 import { DragDropContext, DropResult } from 'react-beautiful-dnd';
-import StaffRow from './StaffRow';
-import { Staff, AssignedShift, ScheduleData, DayInfo } from './types';
-import { mockStaff, mockInitialSchedule } from './mockData'; // Using mock data for now
+import LocationRow from './LocationRow';
+import { Location, AssignedShift, ScheduleData, DayInfo } from './types';
 import getCurrentWeekFormatted from '@/utils/generateWeek';
+import * as styled from './ShiftSchedulerStyles';
 
+interface LocationShift {
+  address: string;
+  city: string;
+  company_id: {
+    _id: string;
+    name: string;
+    description: string;
+    timezone: string;
+    created_at: string;
+    __v: number;
+  };
+  country: string;
+  created_at: string;
+  lat: string;
+  lng: string;
+  name: string;
+  shifts: any[];
+}
 
-const ShiftScheduler: React.FC = () => {
-  const [staffList, setStaffList] = useState<Staff[]>([]);
+interface ShiftSchedulerProps {
+  locations: LocationShift[];
+}
+
+const ShiftScheduler: React.FC<ShiftSchedulerProps> = ({ locations }) => {
+  const [locationList, setLocationList] = useState<Location[]>([]);
   const [schedule, setSchedule] = useState<ScheduleData>({});
   const [weekDays, setWeekDays] = useState<DayInfo[]>([]);
 
   useEffect(() => {
-    // TODO: Replace with actual API calls to fetch staff and schedule
-    setStaffList(mockStaff);
-    setSchedule(mockInitialSchedule);
+  
+    const mappedLocations: Location[] = locations.map(location => ({
+      id: location.company_id._id + '-' + location.name.replace(/\s+/g, '-').toLowerCase(),
+      name: location.name,
+    
+    }));
+    setLocationList(mappedLocations);
+  
+  
+    setSchedule({});
     setWeekDays(getCurrentWeekFormatted());
-  }, []);
+  }, [locations]);
 
   const onDragEnd = (result: DropResult) => {
     const { source, destination, draggableId } = result;
 
-    // Dropped outside the list
+  
     if (!destination) {
       return;
     }
-
-    // Dropped in the same place
+  
     if (
       destination.droppableId === source.droppableId &&
       destination.index === source.index
@@ -34,87 +63,84 @@ const ShiftScheduler: React.FC = () => {
       return;
     }
 
-    // Parse IDs
-    const [sourceStaffId, sourceDate] = source.droppableId.split('-');
-    const [destStaffId, destDate] = destination.droppableId.split('-');
-    const assignmentId = draggableId; // The draggableId is the assignmentId
+    const [sourceLocationId, sourceDate] = source.droppableId.split('-');
+    const [destLocationId, destDate] = destination.droppableId.split('-');
+    const assignmentId = draggableId;
 
     setSchedule((prevSchedule) => {
-        const newSchedule = JSON.parse(JSON.stringify(prevSchedule)); // Deep copy
+      const newSchedule = JSON.parse(JSON.stringify(prevSchedule));
 
-        // Find the shift being moved
-        let movingShift: AssignedShift | undefined;
-        if (newSchedule[sourceStaffId] && newSchedule[sourceStaffId][sourceDate]) {
-            const sourceShifts = newSchedule[sourceStaffId][sourceDate];
-            const shiftIndex = sourceShifts.findIndex(shift => shift.assignmentId === assignmentId);
-            if (shiftIndex > -1) {
-                 // Remove from source
-                [movingShift] = sourceShifts.splice(shiftIndex, 1);
-            }
+    
+      let movingShift: AssignedShift | undefined;
+      if (newSchedule[sourceLocationId] && newSchedule[sourceLocationId][sourceDate]) {
+        const sourceShifts = newSchedule[sourceLocationId][sourceDate];
+        const shiftIndex = sourceShifts.findIndex(shift => shift.assignmentId === assignmentId);
+        if (shiftIndex > -1) {
+        
+          [movingShift] = sourceShifts.splice(shiftIndex, 1);
         }
+      }
 
-        if (!movingShift) {
-            console.error("Could not find the shift to move!");
-            return prevSchedule; // Return original state if shift not found
-        }
+      if (!movingShift) {
+        console.error("Could not find the shift to move!");
+        return prevSchedule;
+      }
 
-        // Update shift's staffId and date
-        movingShift.staffId = destStaffId;
-        movingShift.date = destDate;
+    
+      movingShift.staffId = destLocationId;
+      movingShift.date = destDate;
 
-        // Ensure destination arrays exist
-        if (!newSchedule[destStaffId]) {
-            newSchedule[destStaffId] = {};
-        }
-        if (!newSchedule[destStaffId][destDate]) {
-            newSchedule[destStaffId][destDate] = [];
-        }
+    
+      if (!newSchedule[destLocationId]) {
+        newSchedule[destLocationId] = {};
+      }
+      if (!newSchedule[destLocationId][destDate]) {
+        newSchedule[destLocationId][destDate] = [];
+      }
 
-        // Add to destination at the correct index
-        newSchedule[destStaffId][destDate].splice(destination.index, 0, movingShift);
+    
+      newSchedule[destLocationId][destDate].splice(destination.index, 0, movingShift);
 
-        // TODO: Here you would likely make an API call to save the updated schedule
-        console.log('Updated Schedule:', newSchedule);
+    
+      console.log('Updated Schedule:', newSchedule);
 
-        return newSchedule;
+      return newSchedule;
     });
-
   };
 
   return (
     <DragDropContext onDragEnd={onDragEnd}>
-      <div style={{ fontSize:"2rem", padding: '20px', fontFamily: 'Arial, sans-serif' }}>
-        
-        <div style={{ border: '1px solid #ccc', borderRadius: '4px', overflow: 'hidden' }}>
-            {/* Header Row */}
-            <div style={{ display: 'flex', borderBottom: '1px solid #ccc', backgroundColor: '#f0f0f0', fontWeight: 'bold' }}>
-                <div style={{ width: '150px', padding: '10px', borderRight: '1px solid #ccc' }}>Staff</div>
-                {weekDays.map(day => (
-                    <div key={day.formattedDate} style={{ flex: 1, padding: '10px', borderRight: '1px solid #ccc', minWidth: '120px', textAlign: 'center' }}>
-                        <div>{day.day}</div>
-                        <div>{day.date}</div>
-                    </div>
-                ))}
-            </div>
-
-            {/* Staff Rows */}
-            {staffList.map((staff) => (
-                <StaffRow
-                    key={staff.id}
-                    staff={staff}
-                    days={weekDays}
-                    shifts={schedule[staff.id] || {}} // Pass only shifts for the current staff
-                />
+      <styled.SchedulerContainer>
+        <styled.ScheduleWrapper>
+          {/* Header Row */}
+          <styled.HeaderRow>
+            <styled.HeaderCell>Location</styled.HeaderCell>
+            {weekDays.map(day => (
+              <styled.DayHeaderCell key={day.formattedDate}>
+                <div>{day.day}</div>
+                <div>{day.date}</div>
+              </styled.DayHeaderCell>
             ))}
-        </div>
+          </styled.HeaderRow>
+
+          {/* Location Rows */}
+          {locationList.map((location) => (
+            <LocationRow
+              key={location.id}
+              staff={location}
+              days={weekDays}
+              shifts={schedule[location.id] || {}}
+            />
+          ))}
+        </styled.ScheduleWrapper>
         {/* TODO: Add a draggable pool of available shift templates */}
         {/*
-        <div style={{ marginTop: '20px', padding: '10px', border: '1px dashed #ccc' }}>
+        <styled.AvailableShiftsContainer>
           <h3>Available Shifts (Drag to Schedule)</h3>
-          // Render draggable ShiftTemplates here
-        </div>
+        
+        </styled.AvailableShiftsContainer>
         */}
-      </div>
+      </styled.SchedulerContainer>
     </DragDropContext>
   );
 };

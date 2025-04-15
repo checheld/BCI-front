@@ -1,23 +1,23 @@
-// StaffRow.tsx
+// LocationRow.tsx
 import React from 'react';
 import { Droppable } from 'react-beautiful-dnd';
 import ShiftCard from './ShiftCard';
-import { Staff, AssignedShift, DayInfo } from './types';
-import * as styled from './StaffRowStyles';
+import { Location, AssignedShift, DayInfo } from './types';
+import * as styled from './LocationRowStyles';
 
-interface StaffRowProps {
-  staff: Staff;
+interface LocationRowProps {
+  staff: Location;
   days: DayInfo[];
   shifts: { [date: string]: AssignedShift[] }; // Shifts for this staff member, keyed by date YYYY-MM-DD
 }
 
-const StaffRow: React.FC<StaffRowProps> = ({ staff, days, shifts }) => {
+const LocationRow: React.FC<LocationRowProps> = ({ staff, days, shifts }) => {
   return (
-    <styled.StaffRowContainer>
-      {/* Staff Name Column */}
-      <styled.StaffNameColumn>
+    <styled.LocationRowContainer>
+      {/* Location Name Column */}
+      <styled.LocationNameColumn>
         {staff.name}
-      </styled.StaffNameColumn>
+      </styled.LocationNameColumn>
 
       {/* Day Columns */}
       {days.map((day) => {
@@ -47,8 +47,8 @@ const StaffRow: React.FC<StaffRowProps> = ({ staff, days, shifts }) => {
           </Droppable>
         );
       })}
-    </styled.StaffRowContainer>
+    </styled.LocationRowContainer>
   );
 };
 
-export default StaffRow;
+export default LocationRow;

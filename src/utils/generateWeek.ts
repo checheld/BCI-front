@@ -12,7 +12,7 @@ function getCurrentWeekFormatted(): DayInfo[] {
 
   const startOfWeek = new Date(today.setDate(difference));
   const currentWeek: DayInfo[] = [];
-  const dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  const dayNames = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
 
   for (let i = 0; i < 7; i++) {
     const currentDate = new Date(startOfWeek);
@@ -24,7 +24,7 @@ function getCurrentWeekFormatted(): DayInfo[] {
     const year = currentDate.getFullYear();
 
     // Format for display (DD/MM/YYYY)
-    const displayDate = `${dayOfMonth < 10 ? '0' + dayOfMonth : dayOfMonth}/${month < 10 ? '0' + month : month}/${year}`;
+    const displayDate = `${dayOfMonth < 10 ? '0' + dayOfMonth : dayOfMonth}`;
     // Format for internal use/keys (YYYY-MM-DD)
     const keyDate = `${year}-${month < 10 ? '0' + month : month}-${dayOfMonth < 10 ? '0' + dayOfMonth : dayOfMonth}`;
 
@@ -32,7 +32,7 @@ function getCurrentWeekFormatted(): DayInfo[] {
   }
 
    // Ensure the week array starts on Monday in the sequence
-   const mondayIndex = currentWeek.findIndex(dayInfo => dayInfo.day === 'Monday');
+   const mondayIndex = currentWeek.findIndex(dayInfo => dayInfo.day === 'MON');
    if (mondayIndex > 0) { // Only rearrange if Monday isn't already first
      const firstPart = currentWeek.slice(mondayIndex);
      const secondPart = currentWeek.slice(0, mondayIndex);
