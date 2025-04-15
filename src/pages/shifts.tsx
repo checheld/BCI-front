@@ -1,18 +1,27 @@
 import * as React from 'react';
 import Head from 'next/head';
-import Tables from '@/modules/Tables';
 import PrivateViews from '@/modules/PrivateViews';
+import Shifts from '@/modules/Shifts';
+import getCurrentWeekFormatted from '@/utils/generateWeek';
+import ShiftScheduler from '@/components/ShiftScheduler/ShiftScheduler';
 
-const ChatsPage = () => (
-  <PrivateViews>
-    <Head>
-      <meta
-        name='robots'
-        content='nofollow, noindex, noimageindex, noarchive, nosnippet'
-      />
-    </Head>
-    <Tables />
-  </PrivateViews>
-);
+const ShiftsPage = () => {
+  const currentWeek = getCurrentWeekFormatted();
 
-export default ChatsPage;
+  return (
+    <PrivateViews>
+      <Head>
+        <title>Shifts - Current Week</title> {/* Updated title */}
+        <meta
+          name='robots'
+          content='nofollow, noindex, noimageindex, noarchive, nosnippet'
+        />
+      </Head>
+      <Shifts />
+      
+      {/* <ShiftScheduler /> */}
+    </PrivateViews>
+  );
+};
+
+export default ShiftsPage;
