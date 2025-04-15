@@ -43,7 +43,6 @@ const ShiftScheduler: React.FC<ShiftSchedulerProps> = ({ locations }) => {
     }));
     setLocationList(mappedLocations);
   
-  
     setSchedule({});
     setWeekDays(getCurrentWeekFormatted());
   }, [locations]);
@@ -70,7 +69,6 @@ const ShiftScheduler: React.FC<ShiftSchedulerProps> = ({ locations }) => {
     setSchedule((prevSchedule) => {
       const newSchedule = JSON.parse(JSON.stringify(prevSchedule));
 
-    
       let movingShift: AssignedShift | undefined;
       if (newSchedule[sourceLocationId] && newSchedule[sourceLocationId][sourceDate]) {
         const sourceShifts = newSchedule[sourceLocationId][sourceDate];
@@ -85,22 +83,19 @@ const ShiftScheduler: React.FC<ShiftSchedulerProps> = ({ locations }) => {
         console.error("Could not find the shift to move!");
         return prevSchedule;
       }
-
     
       movingShift.staffId = destLocationId;
       movingShift.date = destDate;
-
     
       if (!newSchedule[destLocationId]) {
         newSchedule[destLocationId] = {};
       }
+
       if (!newSchedule[destLocationId][destDate]) {
         newSchedule[destLocationId][destDate] = [];
       }
 
-    
       newSchedule[destLocationId][destDate].splice(destination.index, 0, movingShift);
-
     
       console.log('Updated Schedule:', newSchedule);
 
@@ -112,7 +107,6 @@ const ShiftScheduler: React.FC<ShiftSchedulerProps> = ({ locations }) => {
     <DragDropContext onDragEnd={onDragEnd}>
       <styled.SchedulerContainer>
         <styled.ScheduleWrapper>
-          {/* Header Row */}
           <styled.HeaderRow>
             <styled.HeaderCell>Location</styled.HeaderCell>
             {weekDays.map(day => (
@@ -122,8 +116,6 @@ const ShiftScheduler: React.FC<ShiftSchedulerProps> = ({ locations }) => {
               </styled.DayHeaderCell>
             ))}
           </styled.HeaderRow>
-
-          {/* Location Rows */}
           {locationList.map((location) => (
             <LocationRow
               key={location.id}
