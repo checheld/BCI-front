@@ -101,7 +101,6 @@ import * as React from 'react';
      event: React.ChangeEvent<HTMLInputElement | { name?: string; value: unknown }>,
    ) => {
      const { name, value } = event.target;
-     console.log({ name, value });
      setFormData(prev => ({ ...prev, [name!]: value }));
      setErrors(prev => ({ ...prev, [name!]: '' }));
    };
@@ -204,6 +203,11 @@ import * as React from 'react';
          <Typography id='shift-modal-title' variant='h6' component='h2'>
            {shift ? 'Edit Shift' : 'Create Shift'}
          </Typography>
+         {initialDate && (
+           <Typography  gutterBottom>
+             {format(parseISO(initialDate), 'EEEE, dd MMMM yyyy')}
+           </Typography>
+         )}
          <Box component='form' onSubmit={handleSubmit} noValidate sx={{ mt: 1 }}>
            <TextField
              margin='normal'
