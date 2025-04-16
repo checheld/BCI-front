@@ -22,7 +22,7 @@ const ShiftsPage = () => {
 
   const [isShiftModalOpen, setIsShiftModalOpen] = React.useState(false);
   const [modalInitialDate, setModalInitialDate] = React.useState<string | null>(null);
-  const [modalLocationId, setModalLocationId] = React.useState<string | null>(null);
+  const [modalLocationId, setModalLocationId] = React.useState<string | ''>('');
 
   const companyId = company?.id ?? '';
 
@@ -58,7 +58,7 @@ const ShiftsPage = () => {
   const handleCloseShiftModal = () => {
     setIsShiftModalOpen(false);
     setModalInitialDate(null);
-    setModalLocationId(null);
+    setModalLocationId('');
   };
 
   const handleCreateShift = async (shiftData: any) => {
@@ -109,6 +109,7 @@ const ShiftsPage = () => {
         onSubmit={handleCreateShift}
         employees={employees}
         companyId={companyId}
+        locationId={modalLocationId}
         initialDate={modalInitialDate}
         shift={null} // For creating new shifts
         locations={locationsShifts} 

@@ -17,8 +17,6 @@ const LocationRow: React.FC<LocationRowProps> = ({ location, days, shifts, onOpe
   const [isAddShiftModalOpen, setIsAddShiftModalOpen] = React.useState(false);
   const [selectedDateForModal, setSelectedDateForModal] = React.useState<string | null>(null);
 
-  console.log({ location })
-
   const handleOpenAddShiftModal = (date: string) => {
     
     setSelectedDateForModal(date);
@@ -29,7 +27,6 @@ const LocationRow: React.FC<LocationRowProps> = ({ location, days, shifts, onOpe
     setIsAddShiftModalOpen(false);
     setSelectedDateForModal(null);
   };
-  console.log({ days })
 
   return (
     <styled.LocationRowContainer>

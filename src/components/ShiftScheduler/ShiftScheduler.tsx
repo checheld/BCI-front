@@ -20,7 +20,7 @@ const ShiftScheduler: React.FC<ShiftSchedulerProps> = ({ locations, onOpenShiftM
   useEffect(() => {
   
     const mappedLocations: Location[] = locations.map(location => ({
-      id: location._id + '-' + location.name.replace(/\s+/g, '-').toLowerCase(),
+      id: location._id,
       name: location.name,
     
     }));

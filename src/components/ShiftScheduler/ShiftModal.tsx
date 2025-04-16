@@ -35,6 +35,7 @@ import * as React from 'react';
    shift?: Ishift | null;
    employees: Iemployee[];
    companyId: string;
+   locationId: string;
    initialDate?: string | null;
    locations: LocationShift[];
  }
@@ -58,6 +59,7 @@ import * as React from 'react';
    shift,
    employees,
    companyId,
+   locationId,
    initialDate,
    locations,
  }) => {
@@ -86,7 +88,7 @@ import * as React from 'react';
        setFormData({
          name: '',
          employeeId: '',
-         locationId: '',
+         locationId: locationId,
          date: initialDate ?? '',
          startTime: '',
          endTime: '',
