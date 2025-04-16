@@ -192,7 +192,7 @@ import * as React from 'react';
        const shiftPayload = {
          ...formData,
          id: shift?.id, // Include ID if editing
-         date: parseISO(formData.date), // Ensure date is a Date object if required by API
+         date: formData.date, // Ensure date is a Date object if required by API
          startTime: startDateTime,
          endTime: endDateTime,
          companyId,

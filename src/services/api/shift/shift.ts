@@ -34,11 +34,13 @@ export const getWeeklyShiftMatrixByCompany = async (companyId: string) => {
 export const createShift = async ({
   employeeId,
   locationId,
+  name,
   date,
   startTime,
   endTime,
   companyId,
 }: {
+  name: string;
   employeeId: string;
   locationId: string;
   date: Date;
@@ -47,6 +49,7 @@ export const createShift = async ({
   companyId: string;
 }) => {
   const { data } = await MpInstances.buffedInstances.crm.post<IshiftResponse>(shiftsUrl, {
+    name: name,
     employee_id: employeeId,
     location_id: locationId,
     date,

@@ -66,7 +66,7 @@ const ShiftsPage = () => {
       setIsLoading(true);
 
       console.log({ shiftData })
-      //await api.shift.post(shiftData);
+      await api.shift.post.create(shiftData);
       // TODO: After successful creation, refetch shifts or update state
       
       handleCloseShiftModal();
