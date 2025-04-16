@@ -7,7 +7,7 @@ interface CardProps {
 
 export const ShiftCardContainer = styled.div<CardProps>`
   user-select: none;
-  padding: 0.8rem;
+  padding: 0.4rem 0.8rem;
   margin: 0 0 0.8rem 0;
   min-height: 50px;
   background-color: ${(props) => (props.isDragging ? '#a5d6a7' : '#e8f5e9')}; /* Light green */
@@ -16,8 +16,9 @@ export const ShiftCardContainer = styled.div<CardProps>`
   border-radius: 4px;
   font-size: 1.6rem;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   justify-content: center;
   cursor: grab;
+  width:-webkit-fill-available;
   /* The style prop from react-beautiful-dnd will be applied at runtime */
 `;

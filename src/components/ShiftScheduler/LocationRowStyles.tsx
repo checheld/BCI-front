@@ -9,6 +9,7 @@ export const LocationRowContainer = styled.div`
 export const LocationNameColumn = styled.div`
   width: 150px;
   padding: 10px;
+  color: #555;
   border-right: 1px solid #eee;
   background-color: #f9f9f9;
   font-weight: bold;
@@ -20,13 +21,14 @@ export const DayColumnContainer = styled.div<{ isDraggingOver: boolean; isEmpty?
   flex: 1;
   padding: 10px;
   border-right: 1px solid #eee;
-  min-width: 120px; /* Ensure minimum width for columns */
+  min-width: 120px;
   background-color: ${(props) => (props.isDraggingOver ? '#e3f2fd' : '#fff')};
   transition: background-color 0.2s ease;
-  min-height: 60px; /* Ensure droppable area has height even when empty */
-  display: flex; /* Para centrar el contenido */
-  justify-content: center; /* Centrar horizontalmente */
-  align-items: center; /* Centrar verticalmente */
+  min-height: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
   ${(props) => props.isEmpty && `
     color: #aaa;
     font-size: 0.8em;

@@ -48,6 +48,8 @@ const ShiftsPage = () => {
   }, [companyId]);
 
 
+  console.log({ locationsShifts })
+
   const handleOpenShiftModal = (locationId: string, date: string) => {
     console.log({ locationId, date });
     setModalLocationId(locationId);
@@ -85,11 +87,11 @@ const ShiftsPage = () => {
   }, [companyId]);
 
   return (
-    <PageContainer margin='10rem'>
+    <PageContainer margin='10rem 0'>
       <Typography variant='h4' textAlign='center' sx={{ mb: 2 }}>
         Staff Shift Scheduler
       </Typography>
-      <Container  sx={{ minWidth: '80rem' }}>
+      <Container style={{maxWidth: 'none'}}>
         <Card
           sx={{
             borderRadius: 2,

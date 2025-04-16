@@ -37,7 +37,7 @@ export const DayHeaderCell = styled.div`
   text-align: center;
 
   div:first-child {
-    color: #555;
+    color: #666;
   }
 
   div:last-child {

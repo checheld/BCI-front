@@ -7,6 +7,7 @@ import getCurrentWeekFormatted from '@/utils/generateWeek';
 import { LocationShift } from '@/types/location';
 import * as styled from './ShiftSchedulerStyles';
 
+import { format, parseISO } from 'date-fns';
 interface ShiftSchedulerProps {
   locations: LocationShift[];
   onOpenShiftModal: (locationId: string, date: string) => void;
@@ -18,15 +19,37 @@ const ShiftScheduler: React.FC<ShiftSchedulerProps> = ({ locations, onOpenShiftM
   const [weekDays, setWeekDays] = useState<DayInfo[]>([]);
 
   useEffect(() => {
-  
     const mappedLocations: Location[] = locations.map(location => ({
       id: location._id,
       name: location.name,
-    
     }));
     setLocationList(mappedLocations);
-  
-    setSchedule({});
+
+    const initialSchedule: ScheduleData = {};
+    locations.forEach(location => {
+      if (location.shifts && location.shifts.length > 0) {
+        initialSchedule[location._id] = {};
+        location.shifts.forEach(shift => {
+          const formattedDate = format(parseISO(shift.date), 'yyyy-MM-dd');
+          const assignedShift: AssignedShift = {
+            assignmentId: shift._id,
+            staffId: location._id,
+            date: shift.date,
+            startTime: shift.start_time,
+            endTime: shift.end_time,
+            name: shift.name,
+            employeeId: shift.employee_id?._id,
+            employeeName: `${shift.employee_id?.first_name} ${shift.employee_id?.last_name}`,
+            // ... otras propiedades que necesites
+          };
+          if (!initialSchedule[location._id][formattedDate]) {
+            initialSchedule[location._id][formattedDate] = [];
+          }
+          initialSchedule[location._id][formattedDate].push(assignedShift);
+        });
+      }
+    });
+    setSchedule(initialSchedule);
     setWeekDays(getCurrentWeekFormatted());
   }, [locations]);
 

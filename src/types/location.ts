@@ -17,3 +17,16 @@ export interface LocationShift {
     name: string;
     shifts: any[];
 }
+
+
+export interface AssignedShift {
+    assignmentId: string; // Puedes usar el _id del shift como ID
+    staffId: string; // El _id de la ubicación (location_id)
+    date: string; // Formato 'YYYY-MM-DD'
+    startTime: string; // Formato 'HH:mm'
+    endTime: string; // Formato 'HH:mm'
+    name: string; // El nombre del turno
+    employeeId: string; // El _id del empleado
+    employeeName: string; // Nombre completo del empleado (opcional, para mostrar)
+    
+  }

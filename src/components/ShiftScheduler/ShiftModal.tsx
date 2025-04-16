@@ -164,8 +164,8 @@ import * as React from 'react';
      if (validateForm()) {
        setIsLoading(true);
        try {
-        const startDateTime = parseISO(`${formData.date}T${formData.startTime}:00`);
-        const endDateTime = parseISO(`${formData.date}T${formData.endTime}:00`);  
+        const startDateTime = formData.startTime//parseISO(`${formData.date}T${formData.startTime}:00`);
+        const endDateTime = formData.endTime//parseISO(`${formData.date}T${formData.endTime}:00`);  
 
          const shiftPayload = {
            ...formData,
@@ -205,7 +205,7 @@ import * as React from 'react';
          </Typography>
          {initialDate && (
            <Typography  gutterBottom>
-             {format(parseISO(initialDate), 'EEEE, dd MMMM yyyy')}
+             {format(parseISO(initialDate), 'EEEE')}
            </Typography>
          )}
          <Box component='form' onSubmit={handleSubmit} noValidate sx={{ mt: 1 }}>
