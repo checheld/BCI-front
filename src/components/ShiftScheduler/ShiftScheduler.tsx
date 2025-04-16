@@ -4,32 +4,15 @@ import { DragDropContext, DropResult } from 'react-beautiful-dnd';
 import LocationRow from './LocationRow';
 import { Location, AssignedShift, ScheduleData, DayInfo } from './types';
 import getCurrentWeekFormatted from '@/utils/generateWeek';
+import { LocationShift } from '@/types/location';
 import * as styled from './ShiftSchedulerStyles';
-
-interface LocationShift {
-  address: string;
-  city: string;
-  company_id: {
-    _id: string;
-    name: string;
-    description: string;
-    timezone: string;
-    created_at: string;
-    __v: number;
-  };
-  country: string;
-  created_at: string;
-  lat: string;
-  lng: string;
-  name: string;
-  shifts: any[];
-}
 
 interface ShiftSchedulerProps {
   locations: LocationShift[];
+  onOpenShiftModal: (locationId: string, date: string) => void;
 }
 
-const ShiftScheduler: React.FC<ShiftSchedulerProps> = ({ locations }) => {
+const ShiftScheduler: React.FC<ShiftSchedulerProps> = ({ locations, onOpenShiftModal }) => {
   const [locationList, setLocationList] = useState<Location[]>([]);
   const [schedule, setSchedule] = useState<ScheduleData>({});
   const [weekDays, setWeekDays] = useState<DayInfo[]>([]);
@@ -37,7 +20,7 @@ const ShiftScheduler: React.FC<ShiftSchedulerProps> = ({ locations }) => {
   useEffect(() => {
   
     const mappedLocations: Location[] = locations.map(location => ({
-      id: location.company_id._id + '-' + location.name.replace(/\s+/g, '-').toLowerCase(),
+      id: location._id + '-' + location.name.replace(/\s+/g, '-').toLowerCase(),
       name: location.name,
     
     }));
@@ -50,7 +33,6 @@ const ShiftScheduler: React.FC<ShiftSchedulerProps> = ({ locations }) => {
   const onDragEnd = (result: DropResult) => {
     const { source, destination, draggableId } = result;
 
-  
     if (!destination) {
       return;
     }
@@ -119,9 +101,10 @@ const ShiftScheduler: React.FC<ShiftSchedulerProps> = ({ locations }) => {
           {locationList.map((location) => (
             <LocationRow
               key={location.id}
-              staff={location}
+              location={location}
               days={weekDays}
               shifts={schedule[location.id] || {}}
+              onOpenShiftModal={onOpenShiftModal} // Pass the open modal function
             />
           ))}
         </styled.ScheduleWrapper>
@@ -133,6 +116,7 @@ const ShiftScheduler: React.FC<ShiftSchedulerProps> = ({ locations }) => {
         </styled.AvailableShiftsContainer>
         */}
       </styled.SchedulerContainer>
+      
     </DragDropContext>
   );
 };

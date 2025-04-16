@@ -7,38 +7,34 @@ import {
 import PageContainer from '@/components/PageContainer';
 import api from '@/services/api/admin';
 import { useAdminStore } from '@/services/store/adminStore/AdminStoreContext';
+import { type Iemployee } from '@/services/api/employee/employee.types';
+import { LocationShift } from '@/types/location';
 import ShiftScheduler from '@/components/ShiftScheduler/ShiftScheduler';
+import ShiftModal from '@/components/ShiftScheduler/ShiftModal';
 
-interface LocationShift {
-  address: string;
-  city: string;
-  company_id: {
-    _id: string;
-    name: string;
-    description: string;
-    timezone: string;
-    created_at: string;
-    __v: number;
-  };
-  country: string;
-  created_at: string;
-  lat: string;
-  lng: string;
-  name: string;
-  shifts: any[]; 
-}
 
 const ShiftsPage = () => {
   const { company } = useAdminStore();
+  const [employees, setEmployees] = React.useState<Iemployee[]>([]);
   const [isLoading, setIsLoading] = React.useState(true);
   const [locationsShifts, setLocationsShifts] = React.useState<LocationShift[]>([]);
+
+
+  const [isShiftModalOpen, setIsShiftModalOpen] = React.useState(false);
+  const [modalInitialDate, setModalInitialDate] = React.useState<string | null>(null);
+  const [modalLocationId, setModalLocationId] = React.useState<string | null>(null);
+
   const companyId = company?.id ?? '';
 
-  const getWeeklyShifts = async () => {
+  const fetchShiftsAndEmployees = React.useCallback(async () => {
     try {
       setIsLoading(true);
-      const lists: any = await api.shift.get.weeklyByCompany(companyId);
-      setLocationsShifts(lists);
+      const [shiftsData, employeesData] = await Promise.all([
+        api.shift.get.weeklyByCompany(companyId),
+        api.employee.get()
+      ]);
+      setLocationsShifts(shiftsData);
+      setEmployees(employeesData);
     } catch (error) {
       if (error instanceof Error) {
         console.error('Failed to fetch locations shifts:', error.message);
@@ -48,11 +44,43 @@ const ShiftsPage = () => {
     } finally {
       setIsLoading(false);
     }
+
+  }, [companyId]);
+
+
+  const handleOpenShiftModal = (locationId: string, date: string) => {
+    console.log({ locationId, date });
+    setModalLocationId(locationId);
+    setModalInitialDate(date);
+    setIsShiftModalOpen(true);
+  };
+
+  const handleCloseShiftModal = () => {
+    setIsShiftModalOpen(false);
+    setModalInitialDate(null);
+    setModalLocationId(null);
+  };
+
+  const handleCreateShift = async (shiftData: any) => {
+    try {
+      setIsLoading(true);
+
+      console.log({ shiftData })
+      //await api.shift.post(shiftData);
+      // TODO: After successful creation, refetch shifts or update state
+      
+      handleCloseShiftModal();
+    } catch (error) {
+      console.error('Failed to create shift:', error);
+      // Optionally show an error message to the user
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   React.useEffect(() => {
     if (companyId) {
-      getWeeklyShifts();
+      fetchShiftsAndEmployees();
     }
   }, [companyId]);
 
@@ -62,7 +90,6 @@ const ShiftsPage = () => {
         Staff Shift Scheduler
       </Typography>
       <Container  sx={{ minWidth: '80rem' }}>
-       
         <Card
           sx={{
             borderRadius: 2,
@@ -70,9 +97,22 @@ const ShiftsPage = () => {
             p: 2,
           }}
         >
-        <ShiftScheduler locations={locationsShifts} />
+        <ShiftScheduler 
+        locations={locationsShifts} 
+        onOpenShiftModal={handleOpenShiftModal}
+        />
         </Card>
       </Container>
+      <ShiftModal
+        open={isShiftModalOpen}
+        onClose={handleCloseShiftModal}
+        onSubmit={handleCreateShift}
+        employees={employees}
+        companyId={companyId}
+        initialDate={modalInitialDate}
+        shift={null} // For creating new shifts
+        locations={locationsShifts} 
+      />
     </PageContainer>
   );
 };

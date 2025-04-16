@@ -7,16 +7,20 @@ import { IconButton } from "@mui/material";
 import AddIcon from "@mui/icons-material/AddCircleOutlineOutlined";
 
 interface LocationRowProps {
-  staff: Location;
+  location: Location;
   days: DayInfo[];
-  shifts: { [date: string]: AssignedShift[] }; // Shifts for this staff member, keyed by date
+  shifts: { [date: string]: AssignedShift[] }; 
+  onOpenShiftModal: (locationId: string, date: string) => void;
 }
 
-const LocationRow: React.FC<LocationRowProps> = ({ staff, days, shifts }) => {
+const LocationRow: React.FC<LocationRowProps> = ({ location, days, shifts, onOpenShiftModal }) => {
   const [isAddShiftModalOpen, setIsAddShiftModalOpen] = React.useState(false);
   const [selectedDateForModal, setSelectedDateForModal] = React.useState<string | null>(null);
 
+  console.log({ location })
+
   const handleOpenAddShiftModal = (date: string) => {
+    
     setSelectedDateForModal(date);
     setIsAddShiftModalOpen(true);
   };
@@ -25,16 +29,17 @@ const LocationRow: React.FC<LocationRowProps> = ({ staff, days, shifts }) => {
     setIsAddShiftModalOpen(false);
     setSelectedDateForModal(null);
   };
+  console.log({ days })
 
   return (
     <styled.LocationRowContainer>
       {/* Location Name Column */}
-      <styled.LocationNameColumn>{staff.name}</styled.LocationNameColumn>
+      <styled.LocationNameColumn>{location.name}</styled.LocationNameColumn>
 
       {/* Day Columns */}
       {days.map((day) => {
-        const droppableId = `${staff.id}-${day.formattedDate}`; // Unique ID for the droppable cell
-        const dayShifts = shifts[day.formattedDate] || []; // Get shifts for this staff on this day
+        const droppableId = `${location.id}-${day.formattedDate}`; 
+        const dayShifts = shifts[day.formattedDate] || []; 
 
         return (
           <Droppable key={day.formattedDate} droppableId={droppableId}>
@@ -53,10 +58,9 @@ const LocationRow: React.FC<LocationRowProps> = ({ staff, days, shifts }) => {
                   />
                 ))}
                 {provided.placeholder}
-                {/* Botón de suma cuando la celda está vacía */}
                 {dayShifts.length === 0 && !snapshot.isDraggingOver && (
                   <IconButton
-                    onClick={() => handleOpenAddShiftModal(day.formattedDate)}
+                  onClick={() => onOpenShiftModal(location.id,day.formattedDate)}
                     aria-label="add new shift"
                   >
                     <AddIcon fontSize="large" />
