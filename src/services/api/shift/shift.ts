@@ -43,7 +43,7 @@ export const createShift = async ({
   name: string;
   employeeId: string;
   locationId: string;
-  date: Date;
+  date: String;
   startTime: Date;
   endTime: Date;
   companyId: string;

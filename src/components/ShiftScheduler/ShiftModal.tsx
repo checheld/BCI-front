@@ -11,7 +11,7 @@ import * as React from 'react';
    InputLabel,
    IconButton,
    CircularProgress,
-   FormHelperText, // Import FormHelperText
+   FormHelperText,
  } from '@mui/material';
  import CloseIcon from '@mui/icons-material/Close';
  import { type Ishift } from '@/services/api/shift/shift.types';
@@ -19,18 +19,26 @@ import * as React from 'react';
  import { LocationShift } from '@/types/location';
  import { format, parseISO } from 'date-fns';
 
+ interface ShiftForm {
+   name: string;
+   employeeId: string;
+   locationId: string;
+   date: string;
+   startTime: string;
+   endTime: string;
+ }
 
- type ShiftModalProps = {
+ interface ShiftModalProps {
    open: boolean;
    onClose: () => void;
-   onSubmit: (shiftData: any) => Promise<void>; // eslint-disable-line @typescript-eslint/no-explicit-any
-   shift?: Ishift | null; // Shift data for editing, null for creating
-   employees: Iemployee[]; // List of employees to assign
+   onSubmit: (shiftData: any) => Promise<void>;
+   shift?: Ishift | null;
+   employees: Iemployee[];
    companyId: string;
-   initialDate?: string | null; // For pre-filling date when creating
+   initialDate?: string | null;
    locations: LocationShift[];
- };
- 
+ }
+
  const style = {
    position: 'absolute' as const,
    top: '50%',
@@ -42,7 +50,7 @@ import * as React from 'react';
    boxShadow: 24,
    p: 4,
  };
- 
+
  const ShiftModal: React.FC<ShiftModalProps> = ({
    open,
    onClose,
@@ -51,13 +59,9 @@ import * as React from 'react';
    employees,
    companyId,
    initialDate,
-   locations
+   locations,
  }) => {
-  
-  console.log({ locations })
-  console.log({ initialDate })
-
-   const [formData, setFormData] = React.useState({
+   const [formData, setFormData] = React.useState<ShiftForm>({
      name: '',
      employeeId: '',
      locationId: '',
@@ -66,149 +70,120 @@ import * as React from 'react';
      endTime: '',
    });
    const [isLoading, setIsLoading] = React.useState(false);
-   const [errors, setErrors] = React.useState({
-     name: '',
-     employeeId: '',
-     locationId: '',
-     date: '',
-     startTime: '',
-     endTime: '',
-   });
- 
+   const [errors, setErrors] = React.useState<Partial<ShiftForm>>({});
+
    React.useEffect(() => {
      if (shift) {
        setFormData({
-         name: shift.name || '', // Add name if available
+         name: shift.name || '',
          employeeId: shift.employeeId,
-         locationId: shift.locationId, // Set locationId from shift data
+         locationId: shift.locationId,
          date: shift.date ? format(new Date(shift.date), 'yyyy-MM-dd') : '',
          startTime: shift.startTime ? format(new Date(shift.startTime), 'HH:mm') : '',
          endTime: shift.endTime ? format(new Date(shift.endTime), 'HH:mm') : '',
        });
      } else {
-       // Reset for creation, potentially prefill date
        setFormData({
          name: '',
          employeeId: '',
-         locationId: '', // Reset location
-         date: initialDate ??  '',
+         locationId: '',
+         date: initialDate ?? '',
          startTime: '',
          endTime: '',
        });
      }
- 
-     // Clear errors when modal opens or shift changes
-     setErrors({
-       name: '',
-       employeeId: '',
-       locationId: '', // Clear location error
-       date: '',
-       startTime: '',
-       endTime: '',
-     });
+     setErrors({}); // Clear errors on open/shift change
    }, [shift, open, initialDate]);
- 
+
    const handleChange = (
      event: React.ChangeEvent<HTMLInputElement | { name?: string; value: unknown }>,
    ) => {
      const { name, value } = event.target;
+     console.log({ name, value });
      setFormData(prev => ({ ...prev, [name!]: value }));
-     // Clear specific error on change
-     if (errors[name as keyof typeof errors]) {
-       setErrors(prev => ({ ...prev, [name!]: '' }));
-     }
+     setErrors(prev => ({ ...prev, [name!]: '' }));
    };
- 
+
    const handleSelectChange = (event: any) => {
      const { name, value } = event.target;
      setFormData(prev => ({ ...prev, [name]: value }));
-     if (errors[name as keyof typeof errors]) {
-       setErrors(prev => ({ ...prev, [name!]: '' }));
+     setErrors(prev => ({ ...prev, [name!]: '' }));
+   };
+
+   const validateField = (name: keyof ShiftForm, value: string): string => {
+     switch (name) {
+       case 'name':
+         return !value.trim() ? 'Shift name is required' : '';
+       case 'employeeId':
+         return !value ? 'Employee assignment is required' : '';
+       case 'locationId':
+         return !value ? 'Location assignment is required' : '';
+       case 'date':
+         return !value ? 'Date is required' : '';
+       case 'startTime':
+         return !value ? 'Start time is required' : '';
+       case 'endTime':
+         return !value ? 'End time is required' : '';
+       default:
+         return '';
      }
    };
- 
-   const validateForm = () => {
-     const newErrors = {
-       name: '',
-       employeeId: '',
-       locationId: '',
-       date: '',
-       startTime: '',
-       endTime: '',
-     };
+
+   const validateTimes = (startTime: string, endTime: string): string => {
+     if (startTime && endTime && startTime >= endTime) {
+       return 'End time must be after start time';
+     }
+     return '';
+   };
+
+   const validateForm = (): boolean => {
      let isValid = true;
- 
-     if (!formData.name.trim()) {
-       newErrors.name = 'Shift name is required';
+     const newErrors: Partial<ShiftForm> = {};
+
+     for (const key in formData) {
+       const error = validateField(key as keyof ShiftForm, formData[key as keyof ShiftForm]);
+       if (error) {
+         newErrors[key as keyof ShiftForm] = error;
+         isValid = false;
+       }
+     }
+
+     const timeError = validateTimes(formData.startTime, formData.endTime);
+     if (timeError) {
+       newErrors.endTime = timeError;
        isValid = false;
      }
- 
-     if (!formData.employeeId) {
-       newErrors.employeeId = 'Employee assignment is required';
-       isValid = false;
-     }
- 
-     if (!formData.locationId) {
-       newErrors.locationId = 'Location assignment is required';
-       isValid = false;
-     }
- 
-     if (!formData.date) {
-       newErrors.date = 'Date is required';
-       isValid = false;
-     }
- 
-     if (!formData.startTime) {
-       newErrors.startTime = 'Start time is required';
-       isValid = false;
-     }
- 
-     if (!formData.endTime) {
-       newErrors.endTime = 'End time is required';
-       isValid = false;
-     }
- 
-     if (formData.startTime && formData.endTime && formData.startTime >= formData.endTime) {
-       newErrors.endTime = 'End time must be after start time';
-       isValid = false;
-     }
- 
+
      setErrors(newErrors);
      return isValid;
    };
- 
+
    const handleSubmit = async (event: React.FormEvent) => {
      event.preventDefault();
-     if (!validateForm()) {
-       return;
-     }
- 
-     setIsLoading(true);
-     try {
-       // Combine date and time strings into Date objects
-       const startDateTime = parseISO(`${formData.date}T${formData.startTime}:00`); // Add seconds for ISO parsing
-       const endDateTime = parseISO(`${formData.date}T${formData.endTime}:00`);   // Add seconds for ISO parsing
- 
-       const shiftPayload = {
-         ...formData,
-         id: shift?.id, // Include ID if editing
-         date: formData.date, // Ensure date is a Date object if required by API
-         startTime: startDateTime,
-         endTime: endDateTime,
-         companyId,
-         // locationId is now directly from formData, ensure it's set
-         // Remove the default fallback: || 'default-location-id'
-       };
-       await onSubmit(shiftPayload);
-       onClose(); // Close modal on success
-     } catch (error) {
-       console.error('Failed to save shift:', error);
-       // Error display is handled in the parent component (Shifts.tsx) toast
-     } finally {
-       setIsLoading(false);
+     if (validateForm()) {
+       setIsLoading(true);
+       try {
+        const startDateTime = parseISO(`${formData.date}T${formData.startTime}:00`);
+        const endDateTime = parseISO(`${formData.date}T${formData.endTime}:00`);  
+
+         const shiftPayload = {
+           ...formData,
+           id: shift?.id,
+           date: formData.date,
+           startTime: startDateTime,
+           endTime: endDateTime,
+           companyId,
+         };
+         await onSubmit(shiftPayload);
+         onClose();
+       } catch (error) {
+         console.error('Failed to save shift:', error);
+       } finally {
+         setIsLoading(false);
+       }
      }
    };
- 
+
    return (
      <Modal
        open={open}
@@ -220,12 +195,7 @@ import * as React from 'react';
          <IconButton
            aria-label='close'
            onClick={onClose}
-           sx={{
-             position: 'absolute',
-             right: 8,
-             top: 8,
-             color: theme => theme.palette.grey[500],
-           }}
+           sx={{ position: 'absolute', right: 8, top: 8, color: theme => theme.palette.grey[500] }}
          >
            <CloseIcon />
          </IconButton>
@@ -256,39 +226,33 @@ import * as React from 'react';
                label='Employee'
                onChange={handleSelectChange}
              >
-               <MenuItem value=''>
-                 <em>Select Employee</em>
-               </MenuItem>
+               <MenuItem value=''><em>Select Employee</em></MenuItem>
                {employees.map(employee => (
                  <MenuItem key={employee.id} value={employee.id}>
                    {`${employee.firstName} ${employee.lastName}`}
                  </MenuItem>
                ))}
              </Select>
-             {/* Use FormHelperText for errors */}
              {errors.employeeId && <FormHelperText>{errors.employeeId}</FormHelperText>}
            </FormControl>
-           {/* Location Select */}
            <FormControl fullWidth margin='normal' required error={Boolean(errors.locationId)} disabled={isLoading}>
-               <InputLabel id='location-select-label'>Location</InputLabel>
-               <Select
-                   labelId='location-select-label'
-                   id='locationId'
-                   name='locationId'
-                   value={formData.locationId}
-                   label='Location'
-                   onChange={handleSelectChange}
-               >
-                   <MenuItem value=''>
-                       <em>Select Location</em>
-                   </MenuItem>
-                   {locations.map(location => (
-                       <MenuItem key={location._id} value={location._id}>
-                           {location.name}
-                       </MenuItem>
-                   ))}
-               </Select>
-               {errors.locationId && <FormHelperText>{errors.locationId}</FormHelperText>}
+             <InputLabel id='location-select-label'>Location</InputLabel>
+             <Select
+               labelId='location-select-label'
+               id='locationId'
+               name='locationId'
+               value={formData.locationId}
+               label='Location'
+               onChange={handleSelectChange}
+             >
+               <MenuItem value=''><em>Select Location</em></MenuItem>
+               {locations.map(location => (
+                 <MenuItem key={location._id} value={location._id}>
+                   {location.name}
+                 </MenuItem>
+               ))}
+             </Select>
+             {errors.locationId && <FormHelperText>{errors.locationId}</FormHelperText>}
            </FormControl>
            <TextField
              margin='normal'
@@ -301,7 +265,7 @@ import * as React from 'react';
              value={formData.startTime}
              onChange={handleChange}
              InputLabelProps={{ shrink: true }}
-             inputProps={{ step: 300 }} // 5 min
+             inputProps={{ step: 300 }}
              error={Boolean(errors.startTime)}
              helperText={errors.startTime}
              disabled={isLoading}
@@ -317,7 +281,7 @@ import * as React from 'react';
              value={formData.endTime}
              onChange={handleChange}
              InputLabelProps={{ shrink: true }}
-             inputProps={{ step: 300 }} // 5 min
+             inputProps={{ step: 300 }}
              error={Boolean(errors.endTime)}
              helperText={errors.endTime}
              disabled={isLoading}
@@ -336,5 +300,5 @@ import * as React from 'react';
      </Modal>
    );
  };
- 
+
  export default ShiftModal;
