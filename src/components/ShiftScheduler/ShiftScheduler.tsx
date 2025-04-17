@@ -56,6 +56,8 @@ const ShiftScheduler: React.FC<ShiftSchedulerProps> = ({ locations, onOpenShiftM
   const onDragEnd = (result: DropResult) => {
     const { source, destination, draggableId } = result;
 
+    console.log('Drag result:', result);
+
     if (!destination) {
       return;
     }
@@ -67,12 +69,22 @@ const ShiftScheduler: React.FC<ShiftSchedulerProps> = ({ locations, onOpenShiftM
       return;
     }
 
-    const [sourceLocationId, sourceDate] = source.droppableId.split('-');
-    const [destLocationId, destDate] = destination.droppableId.split('-');
+    const [sourceLocationId, sourceDate] = source.droppableId.split('@');
+    const [destLocationId, destDate] = destination.droppableId.split('@');
     const assignmentId = draggableId;
+
+    console.log({
+      sourceLocationId, sourceDate
+    })
 
     setSchedule((prevSchedule) => {
       const newSchedule = JSON.parse(JSON.stringify(prevSchedule));
+
+      console.log({
+        a: newSchedule[sourceLocationId],
+        b: newSchedule[sourceLocationId][sourceDate],
+        c:sourceDate
+      })
 
       let movingShift: AssignedShift | undefined;
       if (newSchedule[sourceLocationId] && newSchedule[sourceLocationId][sourceDate]) {

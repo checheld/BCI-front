@@ -34,7 +34,7 @@ const LocationRow: React.FC<LocationRowProps> = ({ location, days, shifts, onOpe
 
       {/* Day Columns */}
       {days.map((day) => {
-        const droppableId = `${location.id}-${day.formattedDate}`; 
+        const droppableId = `${location.id}@${day.formattedDate}`; 
         const dayShifts = shifts[day.formattedDate] || []; 
 
         return (
