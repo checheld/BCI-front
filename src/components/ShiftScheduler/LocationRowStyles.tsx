@@ -22,14 +22,14 @@ export const DayColumnContainer = styled.div<{ isDraggingOver: boolean; isEmpty?
   padding: 10px;
   border-right: 1px solid #eee;
   min-width: 120px;
-  background-color: ${(props) => (props.isDraggingOver ? '#e3f2fd' : '#fff')};
+  background-color: ${props => (props.isDraggingOver ? '#e3f2fd' : '#fff')};
   transition: background-color 0.2s ease;
   min-height: 60px;
   display: flex;
   justify-content: center;
   align-items: center;
   flex-direction: column;
-  ${(props) => props.isEmpty && `
+  ${props => props.isEmpty && `
     color: #aaa;
     font-size: 0.8em;
   `}

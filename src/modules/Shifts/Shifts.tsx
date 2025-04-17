@@ -8,10 +8,9 @@ import PageContainer from '@/components/PageContainer';
 import api from '@/services/api/admin';
 import { useAdminStore } from '@/services/store/adminStore/AdminStoreContext';
 import { type Iemployee } from '@/services/api/employee/employee.types';
-import { LocationShift } from '@/types/location';
+import { type LocationShift } from '@/types/location';
 import ShiftScheduler from '@/components/ShiftScheduler/ShiftScheduler';
 import ShiftModal from '@/components/ShiftScheduler/ShiftModal';
-
 
 const ShiftsPage = () => {
   const { company } = useAdminStore();
@@ -19,9 +18,8 @@ const ShiftsPage = () => {
   const [isLoading, setIsLoading] = React.useState(true);
   const [locationsShifts, setLocationsShifts] = React.useState<LocationShift[]>([]);
 
-
   const [isShiftModalOpen, setIsShiftModalOpen] = React.useState(false);
-  const [modalInitialDate, setModalInitialDate] = React.useState<string | null>(null);
+  const [modalInitialDate, setModalInitialDate] = React.useState<string | undefined>(null);
   const [modalLocationId, setModalLocationId] = React.useState<string | ''>('');
 
   const companyId = company?.id ?? '';
@@ -31,7 +29,7 @@ const ShiftsPage = () => {
       setIsLoading(true);
       const [shiftsData, employeesData] = await Promise.all([
         api.shift.get.weeklyByCompany(companyId),
-        api.employee.get()
+        api.employee.get(),
       ]);
       setLocationsShifts(shiftsData);
       setEmployees(employeesData);
@@ -44,11 +42,9 @@ const ShiftsPage = () => {
     } finally {
       setIsLoading(false);
     }
-
   }, [companyId]);
 
-
-  console.log({ locationsShifts })
+  console.log({ locationsShifts });
 
   const handleOpenShiftModal = (locationId: string, date: string) => {
     console.log({ locationId, date });
@@ -67,10 +63,10 @@ const ShiftsPage = () => {
     try {
       setIsLoading(true);
 
-      console.log({ shiftData })
+      console.log({ shiftData });
       await api.shift.post.create(shiftData);
       // TODO: After successful creation, refetch shifts or update state
-      
+
       handleCloseShiftModal();
     } catch (error) {
       console.error('Failed to create shift:', error);
@@ -91,7 +87,7 @@ const ShiftsPage = () => {
       <Typography variant='h4' textAlign='center' sx={{ mb: 2 }}>
         Staff Shift Scheduler
       </Typography>
-      <Container style={{maxWidth: 'none'}}>
+      <Container style={{ maxWidth: 'none' }}>
         <Card
           sx={{
             borderRadius: 2,
@@ -99,10 +95,10 @@ const ShiftsPage = () => {
             p: 2,
           }}
         >
-        <ShiftScheduler 
-        locations={locationsShifts} 
-        onOpenShiftModal={handleOpenShiftModal}
-        />
+          <ShiftScheduler
+            locations={locationsShifts}
+            onOpenShiftModal={handleOpenShiftModal}
+          />
         </Card>
       </Container>
       <ShiftModal
@@ -114,7 +110,7 @@ const ShiftsPage = () => {
         locationId={modalLocationId}
         initialDate={modalInitialDate}
         shift={null} // For creating new shifts
-        locations={locationsShifts} 
+        locations={locationsShifts}
       />
     </PageContainer>
   );

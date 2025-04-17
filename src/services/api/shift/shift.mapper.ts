@@ -1,4 +1,6 @@
-import { type IshiftResponse, type Ishift,  type ILocationResponse, type ILocationDetails } from './shift.types';
+import {
+  type IshiftResponse, type Ishift, type ILocationResponse, type ILocationDetails,
+} from './shift.types';
 
 export const unpackShiftsResponse = (data: IshiftResponse[]): Ishift[] => {
   return data.map(item => unpackSingleShiftResponse(item));
@@ -35,6 +37,6 @@ export const unpackSingleLocationResponse = (data: { locationDetails: ILocationD
     company_id: data.locationDetails.company_id,
     created_at: data.locationDetails.created_at,
     __v: data.locationDetails.__v,
-    shifts: data.shifts
+    shifts: data.shifts,
   };
 };

@@ -1,23 +1,23 @@
-import React from "react";
-import { Droppable } from "react-beautiful-dnd";
-import ShiftCard from "./ShiftCard";
-import { Location, AssignedShift, DayInfo } from "./types";
-import * as styled from "./LocationRowStyles";
-import { IconButton, Typography, Box } from "@mui/material";
-import AddIcon from "@mui/icons-material/AddCircleOutlineOutlined";
-import { differenceInMinutes } from "date-fns";
-import { timeStringToDate } from '@/utils/dateCalculates'; 
+import React from 'react';
+import { Droppable } from 'react-beautiful-dnd';
+import { IconButton, Typography, Box } from '@mui/material';
+import AddIcon from '@mui/icons-material/AddCircleOutlineOutlined';
+import { differenceInMinutes } from 'date-fns';
+import ShiftCard from './ShiftCard';
+import { type Location, type AssignedShift, type DayInfo } from './types';
+import * as styled from './LocationRowStyles';
+import { timeStringToDate } from '@/utils/dateCalculates';
 
-interface LocationRowProps {
+type LocationRowProps = {
   location: Location;
   days: DayInfo[];
-  shifts: { [date: string]: AssignedShift[] };
+  shifts: Record<string, AssignedShift[]>;
   onOpenShiftModal: (locationId: string, date: string) => void;
-}
+};
 
 const LocationRow: React.FC<LocationRowProps> = ({ location, days, shifts, onOpenShiftModal }) => {
   const [isAddShiftModalOpen, setIsAddShiftModalOpen] = React.useState(false);
-  const [selectedDateForModal, setSelectedDateForModal] = React.useState<string | null>(null);
+  const [selectedDateForModal, setSelectedDateForModal] = React.useState<string | undefined>(null);
 
   const handleOpenAddShiftModal = (date: string) => {
     setSelectedDateForModal(date);
@@ -33,14 +33,14 @@ const LocationRow: React.FC<LocationRowProps> = ({ location, days, shifts, onOpe
   const totalMinutes = days.reduce((sum, day) => {
     const dayShifts = shifts[day.formattedDate] || [];
 
-    console.log({ dayShifts})
+    console.log({ dayShifts });
     const dayTotalMinutes = dayShifts.reduce((shiftSum, shift) => {
       try {
         const startTime = timeStringToDate(shift.startTime);
         const endTime = timeStringToDate(shift.endTime);
         return shiftSum + differenceInMinutes(endTime, startTime);
       } catch (error) {
-        console.error("Error calculating time difference:", error, shift);
+        console.error('Error calculating time difference:', error, shift);
         return shiftSum;
       }
     }, 0);
@@ -55,15 +55,15 @@ const LocationRow: React.FC<LocationRowProps> = ({ location, days, shifts, onOpe
       {/* Location Name Column */}
       <styled.LocationNameColumn>
         <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
-          <Typography variant="subtitle1" fontWeight="bold">{location.name}</Typography>
-          <Typography variant="caption" color="text.secondary">
+          <Typography variant='subtitle1' fontWeight='bold'>{location.name}</Typography>
+          <Typography variant='caption' color='text.secondary'>
             {`Total: ${totalHours}h ${remainingMinutes}m`}
           </Typography>
         </Box>
       </styled.LocationNameColumn>
 
       {/* Day Columns */}
-      {days.map((day) => {
+      {days.map(day => {
         const droppableId = `${location.id}@${day.formattedDate}`;
         const dayShifts = shifts[day.formattedDate] || [];
 
@@ -86,10 +86,12 @@ const LocationRow: React.FC<LocationRowProps> = ({ location, days, shifts, onOpe
                 {provided.placeholder}
                 {dayShifts.length === 0 && !snapshot.isDraggingOver && (
                   <IconButton
-                    onClick={() => onOpenShiftModal(location.id, day.formattedDate)}
-                    aria-label="add new shift"
+                    onClick={() => {
+                      onOpenShiftModal(location.id, day.formattedDate);
+                    }}
+                    aria-label='add new shift'
                   >
-                    <AddIcon fontSize="large" />
+                    <AddIcon fontSize='large' />
                   </IconButton>
                 )}
               </styled.DayColumnContainer>

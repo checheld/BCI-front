@@ -18,7 +18,7 @@ const ShiftsPage = () => {
         />
       </Head>
       <Shifts />
-      
+
       {/* <ShiftScheduler /> */}
     </PrivateViews>
   );
