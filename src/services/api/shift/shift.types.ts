@@ -24,12 +24,12 @@ export type Ishift = {
   updatedAt: Date;
 };
 
-export type ILocationResponse = Record<string, {
-  locationDetails: ILocationDetails;
-  shifts: any[]; // Asumiendo que 'shifts' es un array, su tipo podría ser más específico si se conociera
+export type IlocationResponse = Record<string, {
+  locationDetails: IlocationDetailsResponse;
+  shifts: any[];
 }>;
 
-export type ILocationDetails = {
+export type IlocationDetailsResponse = {
   _id: string;
   name: string;
   lat: string;
@@ -49,8 +49,27 @@ export type ILocationDetails = {
   shifts: any[];
 };
 
-// Podrías también crear una interfaz para la información de la compañía si la reutilizas
-export type ICompanyInfo = {
+export type IlocationDetails = {
+  _id: string;
+  name: string;
+  lat: string;
+  lng: string;
+  address: string;
+  city: string;
+  country: string;
+  companyId: {
+    _id: string;
+    name: string;
+    description: string;
+    timezone: string;
+    created_at: string;
+    __v: number;
+  };
+  createdAt: string;
+  shifts: any[];
+};
+
+export type IcompanyInfo = {
   _id: string;
   name: string;
   description: string;
@@ -59,16 +78,3 @@ export type ICompanyInfo = {
   __v: number;
 };
 
-// Y actualizar ILocationDetails para usar ICompanyInfo
-export type ILocationDetails = {
-  _id: string;
-  name: string;
-  lat: string;
-  lng: string;
-  address: string;
-  city: string;
-  country: string;
-  company_id: ICompanyInfo;
-  created_at: string;
-  __v: number;
-};

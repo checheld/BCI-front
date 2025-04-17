@@ -1,5 +1,5 @@
 import {
-  type IshiftResponse, type Ishift, type ILocationResponse, type ILocationDetails,
+  type IshiftResponse, type Ishift, type IlocationResponse, type IlocationDetails, type IlocationDetailsResponse,
 } from './shift.types';
 
 export const unpackShiftsResponse = (data: IshiftResponse[]): Ishift[] => {
@@ -21,11 +21,11 @@ export const unpackSingleShiftResponse = (data: IshiftResponse): Ishift => {
   };
 };
 
-export const unpackLocationsResponse = (data: ILocationResponse): ILocationDetails[] => {
+export const unpackLocationsResponse = (data: IlocationResponse): IlocationDetails[] => {
   return Object.values(data).map(item => unpackSingleLocationResponse(item));
 };
 
-export const unpackSingleLocationResponse = (data: { locationDetails: ILocationDetails; shifts: any[] }): ILocationDetails => {
+export const unpackSingleLocationResponse = (data: { locationDetails: IlocationDetailsResponse; shifts: any[] }): IlocationDetails => {
   return {
     _id: data.locationDetails._id,
     name: data.locationDetails.name,
@@ -34,9 +34,8 @@ export const unpackSingleLocationResponse = (data: { locationDetails: ILocationD
     address: data.locationDetails.address,
     city: data.locationDetails.city,
     country: data.locationDetails.country,
-    company_id: data.locationDetails.company_id,
-    created_at: data.locationDetails.created_at,
-    __v: data.locationDetails.__v,
+    companyId: data.locationDetails.company_id,
+    createdAt: data.locationDetails.created_at,
     shifts: data.shifts,
   };
 };

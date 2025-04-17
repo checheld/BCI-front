@@ -12,6 +12,16 @@ import { type LocationShift } from '@/types/location';
 import ShiftScheduler from '@/components/ShiftScheduler/ShiftScheduler';
 import ShiftModal from '@/components/ShiftScheduler/ShiftModal';
 
+type ShiftForm = {
+  name: string;
+  employeeId: string;
+  locationId: string;
+  date: string;
+  startTime: Date;
+  endTime: Date;
+  companyId: string;
+};
+
 const ShiftsPage = () => {
   const { company } = useAdminStore();
   const [employees, setEmployees] = React.useState<Iemployee[]>([]);
@@ -19,7 +29,7 @@ const ShiftsPage = () => {
   const [locationsShifts, setLocationsShifts] = React.useState<LocationShift[]>([]);
 
   const [isShiftModalOpen, setIsShiftModalOpen] = React.useState(false);
-  const [modalInitialDate, setModalInitialDate] = React.useState<string | undefined>(null);
+  const [modalInitialDate, setModalInitialDate] = React.useState<string | ''>('');
   const [modalLocationId, setModalLocationId] = React.useState<string | ''>('');
 
   const companyId = company?.id ?? '';
@@ -55,22 +65,18 @@ const ShiftsPage = () => {
 
   const handleCloseShiftModal = () => {
     setIsShiftModalOpen(false);
-    setModalInitialDate(null);
+    setModalInitialDate('');
     setModalLocationId('');
   };
 
-  const handleCreateShift = async (shiftData: any) => {
+  const handleCreateShift = async (shiftData: ShiftForm) => {
     try {
       setIsLoading(true);
-
-      console.log({ shiftData });
       await api.shift.post.create(shiftData);
       // TODO: After successful creation, refetch shifts or update state
-
       handleCloseShiftModal();
     } catch (error) {
       console.error('Failed to create shift:', error);
-      // Optionally show an error message to the user
     } finally {
       setIsLoading(false);
     }
@@ -109,7 +115,7 @@ const ShiftsPage = () => {
         companyId={companyId}
         locationId={modalLocationId}
         initialDate={modalInitialDate}
-        shift={null} // For creating new shifts
+        shift={undefined}
         locations={locationsShifts}
       />
     </PageContainer>

@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from 'react';
 import { DragDropContext, type DropResult } from 'react-beautiful-dnd';
 import { format, parseISO } from 'date-fns';
@@ -43,7 +42,6 @@ const ShiftScheduler: React.FC<ShiftSchedulerProps> = ({ locations, onOpenShiftM
             name: shift.name,
             employeeId: shift.employee_id?._id,
             employeeName: `${shift.employee_id?.first_name} ${shift.employee_id?.last_name}`,
-            // ... otras propiedades que necesites
           };
           if (!initialSchedule[location._id][formattedDate]) {
             initialSchedule[location._id][formattedDate] = [];
@@ -61,8 +59,6 @@ const ShiftScheduler: React.FC<ShiftSchedulerProps> = ({ locations, onOpenShiftM
   const onDragEnd = async (result: DropResult) => {
     const { source, destination, draggableId } = result;
 
-    console.log('Drag result:', result);
-
     if (!destination) {
       return;
     }
@@ -78,18 +74,9 @@ const ShiftScheduler: React.FC<ShiftSchedulerProps> = ({ locations, onOpenShiftM
     const [destLocationId, destDate]: [string, string] = destination.droppableId.split('@') as [string, string];
     const assignmentId: string = draggableId;
 
-    console.log({
-      sourceLocationId, sourceDate,
-    });
-
     setSchedule(prevSchedule => {
-      const newSchedule = JSON.parse(JSON.stringify(prevSchedule));
-
-      console.log({
-        a: newSchedule[sourceLocationId],
-        b: newSchedule[sourceLocationId][sourceDate],
-        c: sourceDate,
-      });
+      // Create a deep copy to avoid direct state mutation
+      const newSchedule = JSON.parse(JSON.stringify(prevSchedule)) as ScheduleData;
 
       let movingShift: AssignedShift | undefined;
       if (newSchedule[sourceLocationId]?.[sourceDate]) {
@@ -120,22 +107,18 @@ const ShiftScheduler: React.FC<ShiftSchedulerProps> = ({ locations, onOpenShiftM
       return newSchedule;
     });
 
-    // Llamada a la API para actualizar el shift
     try {
       const parsedDestDate = parseISO(destDate);
-      const formattedDestDateForAPI = format(parsedDestDate, 'yyyy-MM-dd');
+      const formattedDestDateForApi = format(parsedDestDate, 'yyyy-MM-dd');
 
       await api.shift.put.update({
         id: assignmentId,
         locationId: destLocationId,
-        date: formattedDestDateForAPI,
-        // Puedes incluir otros campos si es necesario, como startTime, endTime, employeeId
+        date: formattedDestDateForApi,
       });
       console.log(`Shift ${assignmentId} updated successfully on the backend.`);
-      // Opcional: Puedes mostrar una notificación de éxito al usuario
-    } catch (error) {
+    } catch (error: any) {
       console.error('Failed to update shift on the backend:', error);
-      // Opcional: Puedes mostrar una notificación de error al usuario y/o revertir el cambio en el estado local si la actualización falla
     }
   };
 
@@ -162,13 +145,6 @@ const ShiftScheduler: React.FC<ShiftSchedulerProps> = ({ locations, onOpenShiftM
             />
           ))}
         </styled.ScheduleWrapper>
-        {/* TODO: Add a draggable pool of available shift templates */}
-        {/*
-        <styled.AvailableShiftsContainer>
-          <h3>Available Shifts (Drag to Schedule)</h3>
-
-        </styled.AvailableShiftsContainer>
-        */}
       </styled.SchedulerContainer>
 
     </DragDropContext>

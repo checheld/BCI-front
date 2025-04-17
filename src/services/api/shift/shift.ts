@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/naming-convention */
 import { MpInstances } from '../RequestAxios/RequestAxiosPublic';
 import { unpackShiftsResponse, unpackSingleShiftResponse, unpackLocationsResponse } from './shift.mapper';
-import { type IshiftResponse, type ILocationResponse } from './shift.types';
+import { type IshiftResponse, type IlocationResponse } from './shift.types';
 
 const shiftsUrl = '/shifts';
 const updateShiftUrl = (id: string) => `${shiftsUrl}/${id}`;
@@ -24,7 +24,7 @@ export const getShiftsByCompany = async (companyId: string) => {
 };
 
 export const getWeeklyShiftMatrixByCompany = async (companyId: string) => {
-  const { data } = await MpInstances.buffedInstances.crm.get<ILocationResponse>(weeklyShiftByCompanyUrl(companyId));
+  const { data } = await MpInstances.buffedInstances.crm.get<IlocationResponse>(weeklyShiftByCompanyUrl(companyId));
 
   console.log({ data });
   return unpackLocationsResponse(data);

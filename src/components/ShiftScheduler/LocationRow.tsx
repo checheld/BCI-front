@@ -1,5 +1,5 @@
 import React from 'react';
-import { Droppable } from 'react-beautiful-dnd';
+import { Droppable, type DroppableProvided, type DroppableState } from 'react-beautiful-dnd';
 import { IconButton, Typography, Box } from '@mui/material';
 import AddIcon from '@mui/icons-material/AddCircleOutlineOutlined';
 import { differenceInMinutes } from 'date-fns';
@@ -16,24 +16,8 @@ type LocationRowProps = {
 };
 
 const LocationRow: React.FC<LocationRowProps> = ({ location, days, shifts, onOpenShiftModal }) => {
-  const [isAddShiftModalOpen, setIsAddShiftModalOpen] = React.useState(false);
-  const [selectedDateForModal, setSelectedDateForModal] = React.useState<string | undefined>(null);
-
-  const handleOpenAddShiftModal = (date: string) => {
-    setSelectedDateForModal(date);
-    setIsAddShiftModalOpen(true);
-  };
-
-  const handleCloseAddShiftModal = () => {
-    setIsAddShiftModalOpen(false);
-    setSelectedDateForModal(null);
-  };
-
-  // Calculate total hours for the location across all displayed days
   const totalMinutes = days.reduce((sum, day) => {
     const dayShifts = shifts[day.formattedDate] || [];
-
-    console.log({ dayShifts });
     const dayTotalMinutes = dayShifts.reduce((shiftSum, shift) => {
       try {
         const startTime = timeStringToDate(shift.startTime);
@@ -69,9 +53,9 @@ const LocationRow: React.FC<LocationRowProps> = ({ location, days, shifts, onOpe
 
         return (
           <Droppable key={day.formattedDate} droppableId={droppableId}>
-            {(provided, snapshot) => (
+            {(provided: DroppableProvided, snapshot: DroppableState) => (
               <styled.DayColumnContainer
-                ref={provided.innerRef}
+                ref={provided.innerRef as React.RefObject<HTMLDivElement>}
                 {...provided.droppableProps}
                 isDraggingOver={snapshot.isDraggingOver}
                 isEmpty={dayShifts.length === 0 && !snapshot.isDraggingOver}

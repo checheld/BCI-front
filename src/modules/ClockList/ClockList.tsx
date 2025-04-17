@@ -19,37 +19,11 @@ import PageContainer from '@/components/PageContainer';
 import { ClockListModal } from '@/components/ClockListModal';
 import api from '@/services/api/admin';
 import { useAdminStore } from '@/services/store/adminStore/AdminStoreContext';
-
-type ClockListFormData = {
-  id?: string;
-  companyId: string;
-  shiftId: string;
-  items: Array<{ label: string }>;
-  enabled: boolean;
-  header: string;
-  body: string;
-  footer: string;
-  button: string;
-  sections: string;
-};
-
-type ShiftOption = {
-  value: string;
-  label: string;
-};
-
-type ClockList = {
-  id: string;
-  companyId: string;
-  shiftId: string;
-  items: Array<{ label: string }>;
-  enabled: boolean;
-  header: string;
-  body: string;
-  footer: string;
-  button: string;
-  sections: string;
-};
+import {
+  type ClockListFormData,
+  type ShiftOption,
+  type ClockList,
+} from '@/types/clockList';
 
 const formatTime = (timeString: string | Date) => {
   const date = typeof timeString === 'string' ? new Date(timeString) : timeString;
