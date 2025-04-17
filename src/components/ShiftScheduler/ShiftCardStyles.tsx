@@ -16,7 +16,7 @@ export const ShiftCardContainer = styled.div<CardProps>`
   border-radius: 4px;
   font-size: 1.6rem;
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
   justify-content: center;
   cursor: grab;
   width:-webkit-fill-available;

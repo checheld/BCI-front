@@ -70,12 +70,12 @@ export const updateShift = async ({
   companyId,
 }: {
   id: string;
-  employeeId: string;
+  employeeId?: string;
   locationId: string;
-  date: Date;
-  startTime: Date;
-  endTime: Date;
-  companyId: string;
+  date: string;
+  startTime?: string;
+  endTime?: string;
+  companyId?: string;
 }) => {
   const { data } = await MpInstances.buffedInstances.crm.put<IshiftResponse>(updateShiftUrl(id), {
     employee_id: employeeId,

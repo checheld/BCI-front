@@ -1,6 +1,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { DragDropContext, DropResult } from 'react-beautiful-dnd';
+import api from '@/services/api/admin';
 import LocationRow from './LocationRow';
 import { Location, AssignedShift, ScheduleData, DayInfo } from './types';
 import getCurrentWeekFormatted from '@/utils/generateWeek';
@@ -53,7 +54,7 @@ const ShiftScheduler: React.FC<ShiftSchedulerProps> = ({ locations, onOpenShiftM
     setWeekDays(getCurrentWeekFormatted());
   }, [locations]);
 
-  const onDragEnd = (result: DropResult) => {
+  const onDragEnd = async (result: DropResult) => {
     const { source, destination, draggableId } = result;
 
     console.log('Drag result:', result);
@@ -61,7 +62,7 @@ const ShiftScheduler: React.FC<ShiftSchedulerProps> = ({ locations, onOpenShiftM
     if (!destination) {
       return;
     }
-  
+
     if (
       destination.droppableId === source.droppableId &&
       destination.index === source.index
@@ -69,9 +70,9 @@ const ShiftScheduler: React.FC<ShiftSchedulerProps> = ({ locations, onOpenShiftM
       return;
     }
 
-    const [sourceLocationId, sourceDate] = source.droppableId.split('@');
-    const [destLocationId, destDate] = destination.droppableId.split('@');
-    const assignmentId = draggableId;
+    const [sourceLocationId, sourceDate]: [string, string] = source.droppableId.split('@') as [string, string];
+    const [destLocationId, destDate]: [string, string] = destination.droppableId.split('@') as [string, string];
+    const assignmentId: string = draggableId;
 
     console.log({
       sourceLocationId, sourceDate
@@ -115,9 +116,26 @@ const ShiftScheduler: React.FC<ShiftSchedulerProps> = ({ locations, onOpenShiftM
       newSchedule[destLocationId][destDate].splice(destination.index, 0, movingShift);
     
       console.log('Updated Schedule:', newSchedule);
-
       return newSchedule;
     });
+
+    // Llamada a la API para actualizar el shift
+    try {
+      const parsedDestDate = parseISO(destDate);
+      const formattedDestDateForAPI = format(parsedDestDate, 'yyyy-MM-dd');
+
+      await api.shift.put.update({
+        id: assignmentId,
+        locationId: destLocationId,
+        date: formattedDestDateForAPI,
+        // Puedes incluir otros campos si es necesario, como startTime, endTime, employeeId
+      });
+      console.log(`Shift ${assignmentId} updated successfully on the backend.`);
+      // Opcional: Puedes mostrar una notificación de éxito al usuario
+    } catch (error) {
+      console.error('Failed to update shift on the backend:', error);
+      // Opcional: Puedes mostrar una notificación de error al usuario y/o revertir el cambio en el estado local si la actualización falla
+    }
   };
 
   return (
