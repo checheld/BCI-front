@@ -3,13 +3,15 @@ import { Droppable } from "react-beautiful-dnd";
 import ShiftCard from "./ShiftCard";
 import { Location, AssignedShift, DayInfo } from "./types";
 import * as styled from "./LocationRowStyles";
-import { IconButton } from "@mui/material";
+import { IconButton, Typography, Box } from "@mui/material";
 import AddIcon from "@mui/icons-material/AddCircleOutlineOutlined";
+import { differenceInMinutes } from "date-fns";
+import { timeStringToDate } from '@/utils/dateCalculates'; 
 
 interface LocationRowProps {
   location: Location;
   days: DayInfo[];
-  shifts: { [date: string]: AssignedShift[] }; 
+  shifts: { [date: string]: AssignedShift[] };
   onOpenShiftModal: (locationId: string, date: string) => void;
 }
 
@@ -27,15 +29,43 @@ const LocationRow: React.FC<LocationRowProps> = ({ location, days, shifts, onOpe
     setSelectedDateForModal(null);
   };
 
+  // Calculate total hours for the location across all displayed days
+  const totalMinutes = days.reduce((sum, day) => {
+    const dayShifts = shifts[day.formattedDate] || [];
+
+    console.log({ dayShifts})
+    const dayTotalMinutes = dayShifts.reduce((shiftSum, shift) => {
+      try {
+        const startTime = timeStringToDate(shift.startTime);
+        const endTime = timeStringToDate(shift.endTime);
+        return shiftSum + differenceInMinutes(endTime, startTime);
+      } catch (error) {
+        console.error("Error calculating time difference:", error, shift);
+        return shiftSum;
+      }
+    }, 0);
+    return sum + dayTotalMinutes;
+  }, 0);
+
+  const totalHours = Math.floor(totalMinutes / 60);
+  const remainingMinutes = totalMinutes % 60;
+
   return (
     <styled.LocationRowContainer>
       {/* Location Name Column */}
-      <styled.LocationNameColumn>{location.name}</styled.LocationNameColumn>
+      <styled.LocationNameColumn>
+        <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
+          <Typography variant="subtitle1" fontWeight="bold">{location.name}</Typography>
+          <Typography variant="caption" color="text.secondary">
+            {`Total: ${totalHours}h ${remainingMinutes}m`}
+          </Typography>
+        </Box>
+      </styled.LocationNameColumn>
 
       {/* Day Columns */}
       {days.map((day) => {
-        const droppableId = `${location.id}@${day.formattedDate}`; 
-        const dayShifts = shifts[day.formattedDate] || []; 
+        const droppableId = `${location.id}@${day.formattedDate}`;
+        const dayShifts = shifts[day.formattedDate] || [];
 
         return (
           <Droppable key={day.formattedDate} droppableId={droppableId}>
@@ -56,7 +86,7 @@ const LocationRow: React.FC<LocationRowProps> = ({ location, days, shifts, onOpe
                 {provided.placeholder}
                 {dayShifts.length === 0 && !snapshot.isDraggingOver && (
                   <IconButton
-                  onClick={() => onOpenShiftModal(location.id,day.formattedDate)}
+                    onClick={() => onOpenShiftModal(location.id, day.formattedDate)}
                     aria-label="add new shift"
                   >
                     <AddIcon fontSize="large" />
