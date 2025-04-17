@@ -38,11 +38,11 @@ const ShiftCard: React.FC<ShiftCardProps> = ({ shift, index }) => {
     <Draggable draggableId={shift.assignmentId} index={index}>
       {(provided, snapshot) => (
         <S.ShiftCardContainer
-          ref={provided.innerRef}
+          ref={provided.innerRef as React.RefObject<HTMLDivElement>}
           {...provided.draggableProps}
           {...provided.dragHandleProps}
-          isDragging={snapshot.isDragging}
-          style={provided.draggableProps.style} // Apply the style prop from react-beautiful-dnd
+          isDragging={snapshot.isDragging as boolean}
+          style={provided.draggableProps.style as React.CSSProperties}
           onClick={handleEdit}
         >
           <Box sx={{

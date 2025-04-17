@@ -106,10 +106,10 @@ const ShiftModal: React.FC<ShiftModalProps> = ({
     setErrors(prev => ({ ...prev, [name!]: '' }));
   };
 
-  const handleSelectChange = (event: any) => {
+  const handleSelectChange = (event: React.ChangeEvent<HTMLInputElement | { name: string; value: unknown }>) => {
     const { name, value } = event.target;
     setFormData(prev => ({ ...prev, [name]: value }));
-    setErrors(prev => ({ ...prev, [name!]: '' }));
+    setErrors(prev => ({ ...prev, [name]: '' }));
   };
 
   const validateField = (name: keyof ShiftForm, value: string): string => {
@@ -137,10 +137,6 @@ const ShiftModal: React.FC<ShiftModalProps> = ({
       case 'endTime': {
         return value ? '' : 'End time is required';
       }
-
-      default: {
-        return '';
-      }
     }
   };
 
@@ -157,10 +153,12 @@ const ShiftModal: React.FC<ShiftModalProps> = ({
     const newErrors: Partial<ShiftForm> = {};
 
     for (const key in formData) {
-      const error = validateField(key as keyof ShiftForm, formData[key as keyof ShiftForm]);
-      if (error) {
-        newErrors[key as keyof ShiftForm] = error;
-        isValid = false;
+      if (Object.hasOwn(formData, key)) {
+        const error = validateField(key as keyof ShiftForm, formData[key as keyof ShiftForm]);
+        if (error) {
+          newErrors[key as keyof ShiftForm] = error;
+          isValid = false;
+        }
       }
     }
 

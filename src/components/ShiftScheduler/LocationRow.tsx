@@ -57,7 +57,7 @@ const LocationRow: React.FC<LocationRowProps> = ({ location, days, shifts, onOpe
               <styled.DayColumnContainer
                 ref={provided.innerRef as React.RefObject<HTMLDivElement>}
                 {...provided.droppableProps}
-                isDraggingOver={snapshot.isDraggingOver}
+                isDraggingOver={snapshot.isDraggingOver as boolean}
                 isEmpty={dayShifts.length === 0 && !snapshot.isDraggingOver}
               >
                 {dayShifts.map((shift, index) => (
