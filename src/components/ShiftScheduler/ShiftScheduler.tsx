@@ -44,9 +44,8 @@ const ShiftScheduler: React.FC<ShiftSchedulerProps> = ({ locations, onOpenShiftM
             employeeId: shift.employeeId?._id,
             employeeName: `${shift.employeeId?.first_name} ${shift.employeeId?.last_name}`,
           };
-          if (!initialSchedule[location._id][formattedDate]) {
-            initialSchedule[location._id][formattedDate] = [];
-          }
+
+          initialSchedule[location._id][formattedDate] ||= [];
 
           initialSchedule[location._id][formattedDate].push(assignedShift);
         }
@@ -79,7 +78,7 @@ const ShiftScheduler: React.FC<ShiftSchedulerProps> = ({ locations, onOpenShiftM
 
     setSchedule(prevSchedule => {
       // Create a deep copy to avoid direct state mutation
-      const newSchedule = JSON.parse(JSON.stringify(prevSchedule)) as ScheduleData;
+      const newSchedule = structuredClone(prevSchedule);
 
       let movingShift: AssignedShift | undefined;
       if (newSchedule[sourceLocationId]?.[sourceDate]) {
@@ -99,11 +98,7 @@ const ShiftScheduler: React.FC<ShiftSchedulerProps> = ({ locations, onOpenShiftM
       movingShift.date = destDate;
 
       newSchedule[destLocationId] ||= {};
-
-      if (!newSchedule[destLocationId][destDate]) {
-        newSchedule[destLocationId][destDate] = [];
-      }
-
+      newSchedule[destLocationId][destDate] ||= [];
       newSchedule[destLocationId][destDate].splice(destination.index, 0, movingShift);
 
       console.log('Updated Schedule:', newSchedule);

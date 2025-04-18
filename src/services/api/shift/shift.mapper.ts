@@ -27,8 +27,7 @@ export const unpackLocationsResponse = (data: IlocationResponse): IlocationDetai
 };
 
 export const unpackSingleLocationResponse = (data: { locationDetails: IlocationDetailsResponse; shifts: IshiftResponse[] }): IlocationDetails => {
-  const camelCasedShifts: Ishift[] = converArrayToCamelCase(data.shifts);
-  console.log({ camelCasedShifts });
+  const camelCasedShifts: Ishift[] = converArrayToCamelCase(data.shifts);// eslint-disable-line @typescript-eslint/no-unsafe-assignment
   return {
     _id: data.locationDetails._id,
     name: data.locationDetails.name,
