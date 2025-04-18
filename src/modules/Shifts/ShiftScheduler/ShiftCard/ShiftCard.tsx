@@ -1,7 +1,7 @@
 import React from 'react';
 import { Draggable } from 'react-beautiful-dnd';
 import {
-  Avatar, Typography, IconButton, Box,
+  Avatar, Typography, IconButton,
 } from '@mui/material';
 import ChatBubbleOutlineIcon from '@mui/icons-material/ChatBubbleOutline';
 import AccessTimeIcon from '@mui/icons-material/AccessTime';
@@ -46,7 +46,7 @@ const ShiftCard: React.FC<ShiftCardProps> = React.memo(({ shift, index }) => {
         >
           <S.Header>
             <S.AvatarContainer>
-              <Avatar sx={{ width: '2rem', height: '2rem', mr: '0.4rem' }}>
+              <Avatar sx={{ width: '3rem', height: '3rem', mr: '0.4rem' }}>
                 {shift.employeeName ? shift.employeeName.charAt(0).toUpperCase() : 'S'}
               </Avatar>
             </S.AvatarContainer>
