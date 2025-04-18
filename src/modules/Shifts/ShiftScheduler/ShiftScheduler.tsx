@@ -119,7 +119,7 @@ const ShiftScheduler: React.FC<ShiftSchedulerProps> = React.memo(({ locations, o
               key={location.id}
               location={location}
               days={weekDays}
-              shifts={React.useMemo(() => schedule[location.id] || {}, [schedule, location.id])}
+              shifts={schedule[location.id] || {}}
               onOpenShiftModal={onOpenShiftModal}
             />
           ))}
