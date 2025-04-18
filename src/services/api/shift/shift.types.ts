@@ -43,7 +43,6 @@ export type IlocationDetailsResponse = {
     description: string;
     timezone: string;
     created_at: string;
-    __v: number;
   };
   created_at: string;
   shifts: IshiftResponse[];
@@ -63,7 +62,6 @@ export type IlocationDetails = {
     description: string;
     timezone: string;
     created_at: string;
-    __v: number;
   };
   createdAt: string;
   shifts: any[];
@@ -75,7 +73,6 @@ export type IcompanyInfo = {
   description: string;
   timezone: string;
   created_at: string;
-  __v: number;
 };
 
 export type AssignedShift = {
