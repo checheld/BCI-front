@@ -15,7 +15,7 @@ type LocationRowProps = {
   onOpenShiftModal: (locationId: string, date: string) => void;
 };
 
-const LocationRow: React.FC<LocationRowProps> = ({ location, days, shifts, onOpenShiftModal }) => {
+const LocationRow: React.FC<LocationRowProps> = React.memo(({ location, days, shifts, onOpenShiftModal }) => {
   const totalMinutes = days.reduce((sum, day) => {
     const dayShifts = shifts[day.formattedDate] || [];
     const dayTotalMinutes = dayShifts.reduce((shiftSum, shift) => {
@@ -85,6 +85,6 @@ const LocationRow: React.FC<LocationRowProps> = ({ location, days, shifts, onOpe
       })}
     </styled.LocationRowContainer>
   );
-};
+});
 
 export default LocationRow;
