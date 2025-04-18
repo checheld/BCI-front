@@ -4,8 +4,8 @@ import { IconButton, Typography, Box } from '@mui/material';
 import AddIcon from '@mui/icons-material/AddCircleOutlineOutlined';
 import { differenceInMinutes } from 'date-fns';
 import ShiftCard from './ShiftCard';
-import { type Location, type AssignedShift, type DayInfo } from './types';
 import * as styled from './LocationRowStyles';
+import { type Location, type AssignedShift, type DayInfo } from '@/types/location';
 import { timeStringToDate } from '@/utils/dateCalculates';
 
 type LocationRowProps = {
