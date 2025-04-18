@@ -9,8 +9,8 @@ import api from '@/services/api/admin';
 import { useAdminStore } from '@/services/store/adminStore/AdminStoreContext';
 import { type Iemployee } from '@/services/api/employee/employee.types';
 import { type LocationShift } from '@/types/location';
-import ShiftScheduler from '@/components/ShiftScheduler/ShiftScheduler';
-import ShiftModal from '@/components/ShiftScheduler/ShiftModal';
+import ShiftScheduler from '@/modules/Shifts/ShiftScheduler/ShiftScheduler';
+import ShiftModal from '@/modules/Shifts/ShiftScheduler/ShiftModal';
 
 type ShiftForm = {
   name: string;

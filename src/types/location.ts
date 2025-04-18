@@ -39,7 +39,7 @@ export type Shift = {
   id: string;
   startTime: string;
   endTime: string;
-  label?: string; // Optional label for the shift
+  label?: string;
 };
 
 // Data structure to hold shifts organized by staff and date

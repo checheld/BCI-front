@@ -3,7 +3,7 @@ import Head from 'next/head';
 import PrivateViews from '@/modules/PrivateViews';
 import Shifts from '@/modules/Shifts';
 import getCurrentWeekFormatted from '@/utils/generateWeek';
-import ShiftScheduler from '@/components/ShiftScheduler/ShiftScheduler';
+import ShiftScheduler from '@/modules/Shifts/ShiftScheduler/ShiftScheduler';
 
 const ShiftsPage = () => {
   const currentWeek = getCurrentWeekFormatted();

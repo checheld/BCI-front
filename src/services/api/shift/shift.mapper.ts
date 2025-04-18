@@ -1,7 +1,7 @@
 import {
   type IshiftResponse, type Ishift, type IlocationResponse, type IlocationDetails, type IlocationDetailsResponse,
 } from './shift.types';
-import { converArrayToCamelCase, convertKeysToCamelCase } from '@/services/utils/convertKeysToCamelCase';
+import { converArrayToCamelCase } from '@/services/utils/convertKeysToCamelCase';
 
 export const unpackShiftsResponse = (data: IshiftResponse[]): Ishift[] => {
   return data.map(item => unpackSingleShiftResponse(item));
