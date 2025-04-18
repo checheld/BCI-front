@@ -42,6 +42,7 @@ const ShiftScheduler: React.FC<ShiftSchedulerProps> = React.memo(({ locations, o
             name: shift.name,
             employeeId: shift.employeeId?._id,
             employeeName: `${shift.employeeId?.first_name} ${shift.employeeId?.last_name}`,
+            phoneNumber: shift.employeeId?.phone_number,
           };
           initialSchedule[location._id][formattedDate] ||= [];
           initialSchedule[location._id][formattedDate].push(assignedShift);

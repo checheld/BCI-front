@@ -27,6 +27,7 @@ export type AssignedShift = {
   name: string;
   employeeId: string;
   employeeName: string;
+  phoneNumber: string;
 
 };
 

@@ -21,9 +21,11 @@ const ShiftCard: React.FC<ShiftCardProps> = React.memo(({ shift, index }) => {
     console.log('Editing shift:', shift);
   };
 
-  const handleChat = () => {
-    // TODO: Implement chat functionality
-    console.log('Chat with employee:', shift.employeeId);
+  const openWhatsApp = (phoneNumber: string | undefined) => {
+    if (phoneNumber) {
+      const whatsappUrl = `https://wa.me/${phoneNumber}`;
+      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    }
   };
 
   // Calculate the difference in hours and minutes
@@ -58,7 +60,9 @@ const ShiftCard: React.FC<ShiftCardProps> = React.memo(({ shift, index }) => {
                 {shift.employeeName || 'Shift'}
               </Typography>
             </S.InfoContainer>
-            <IconButton onClick={handleChat} aria-label='chat with employee' size='small'>
+            <IconButton onClick={() => {
+              openWhatsApp(shift.phoneNumber);
+            }} aria-label='chat with employee' size='small'>
               <ChatBubbleOutlineIcon />
             </IconButton>
           </S.Header>
