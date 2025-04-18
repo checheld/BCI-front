@@ -97,7 +97,7 @@ const ShiftsPage = () => {
         <Card
           sx={{
             borderRadius: 2,
-            boxShadow: '0 .2rem 1rem rgba(0,0,0,0.1)',
+            boxShadow: '0 .4rem 1.2rem rgba(0,0,0,0.1)',
             p: 2,
             position: 'relative',
           }}

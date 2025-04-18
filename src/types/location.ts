@@ -8,7 +8,6 @@ export type LocationShift = {
     description: string;
     timezone: string;
     created_at: string;
-    __v: number;
   };
   country: string;
   createdAt: string;

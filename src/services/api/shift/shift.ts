@@ -25,8 +25,6 @@ export const getShiftsByCompany = async (companyId: string) => {
 
 export const getWeeklyShiftMatrixByCompany = async (companyId: string) => {
   const { data } = await MpInstances.buffedInstances.crm.get<IlocationResponse>(weeklyShiftByCompanyUrl(companyId));
-
-  console.log({ data });
   return unpackLocationsResponse(data);
 };
 
