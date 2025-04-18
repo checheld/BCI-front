@@ -3,6 +3,8 @@ import {
   Typography,
   Container,
   Card,
+  CircularProgress,
+  Box,
 } from '@mui/material';
 import PageContainer from '@/components/PageContainer';
 import api from '@/services/api/admin';
@@ -54,8 +56,6 @@ const ShiftsPage = () => {
     }
   }, [companyId]);
 
-  console.log({ locationsShifts });
-
   const handleOpenShiftModal = (locationId: string, date: string) => {
     console.log({ locationId, date });
     setModalLocationId(locationId);
@@ -73,7 +73,7 @@ const ShiftsPage = () => {
     try {
       setIsLoading(true);
       await api.shift.post.create(shiftData);
-      // TODO: After successful creation, refetch shifts or update state
+      await fetchShiftsAndEmployees();
       handleCloseShiftModal();
     } catch (error) {
       console.error('Failed to create shift:', error);
@@ -86,7 +86,7 @@ const ShiftsPage = () => {
     if (companyId) {
       fetchShiftsAndEmployees();
     }
-  }, [companyId]);
+  }, [companyId, fetchShiftsAndEmployees]);
 
   return (
     <PageContainer margin='10rem 0'>
@@ -99,12 +99,26 @@ const ShiftsPage = () => {
             borderRadius: 2,
             boxShadow: '0 .2rem 1rem rgba(0,0,0,0.1)',
             p: 2,
+            position: 'relative',
           }}
         >
-          <ShiftScheduler
-            locations={locationsShifts}
-            onOpenShiftModal={handleOpenShiftModal}
-          />
+          {isLoading ? (
+            <Box
+              sx={{
+                display: 'flex',
+                justifyContent: 'center',
+                alignItems: 'center',
+                minHeight: '30rem',
+              }}
+            >
+              <CircularProgress />
+            </Box>
+          ) : (
+            <ShiftScheduler
+              locations={locationsShifts}
+              onOpenShiftModal={handleOpenShiftModal}
+            />
+          )}
         </Card>
       </Container>
       <ShiftModal
