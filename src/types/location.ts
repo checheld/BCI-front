@@ -94,3 +94,26 @@ export type ShiftData = {
 };
 
 export type ShiftDataArray = ShiftData[];
+
+export type DragSource = {
+  index: number;
+  droppableId: string;
+};
+
+export type DragDestination = {
+  droppableId: string;
+  index: number;
+};
+
+export type DropResult = {
+  draggableId: string;
+  type: string;
+  source: DragSource;
+  reason: 'DROP' | 'CANCEL';
+  mode: 'FLUID' | 'SNAP';
+  destination: DragDestination | undefined;
+  combine: undefined | {
+    draggableId: string;
+    placement: 'before' | 'after';
+  };
+};

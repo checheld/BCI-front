@@ -1,11 +1,11 @@
 import React from 'react';
-import { DragDropContext, type DropResult } from 'react-beautiful-dnd';
+import { DragDropContext } from 'react-beautiful-dnd';
 import { format, parseISO } from 'date-fns';
 import LocationRow from './LocationRow';
 import * as styled from './ShiftSchedulerStyles';
 import {
   type Location, type AssignedShift, type ScheduleData, type DayInfo, type ShiftData,
-  type LocationShift,
+  type LocationShift, type DropResult,
 } from '@/types/location';
 import api from '@/services/api/admin';
 import getCurrentWeekFormatted from '@/utils/generateWeek';
@@ -59,6 +59,8 @@ const ShiftScheduler: React.FC<ShiftSchedulerProps> = ({ locations, onOpenShiftM
 
   const onDragEnd = async (result: DropResult) => {
     const { source, destination, draggableId } = result;
+
+    console.log({ result });
 
     if (!destination) {
       return;
