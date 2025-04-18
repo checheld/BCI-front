@@ -6,7 +6,7 @@ import {
 import ChatBubbleOutlineIcon from '@mui/icons-material/ChatBubbleOutline';
 import AccessTimeIcon from '@mui/icons-material/AccessTime';
 import { differenceInMinutes } from 'date-fns';
-import * as S from './ShiftCardStyles';
+import * as styled from './ShiftCardStyles';
 import { type AssignedShift } from '@/types/location';
 import { timeStringToDate } from '@/utils/dateCalculates';
 
@@ -38,7 +38,7 @@ const ShiftCard: React.FC<ShiftCardProps> = React.memo(({ shift, index }) => {
   return (
     <Draggable draggableId={shift.assignmentId} index={index}>
       {(provided, snapshot) => (
-        <S.ShiftCardContainer
+        <styled.ShiftCardContainer
           ref={provided.innerRef as React.RefObject<HTMLDivElement>}
           {...provided.draggableProps}
           {...provided.dragHandleProps}
@@ -46,40 +46,40 @@ const ShiftCard: React.FC<ShiftCardProps> = React.memo(({ shift, index }) => {
           style={provided.draggableProps.style as React.CSSProperties}
           onClick={handleEdit}
         >
-          <S.Header>
-            <S.AvatarContainer>
+          <styled.Header>
+            <styled.AvatarContainer>
               <Avatar sx={{ width: '3rem', height: '3rem', mr: '0.4rem' }}>
                 {shift.employeeName ? shift.employeeName.charAt(0).toUpperCase() : 'S'}
               </Avatar>
-            </S.AvatarContainer>
-            <S.InfoContainer>
+            </styled.AvatarContainer>
+            <styled.InfoContainer>
               <Typography variant='body2' fontWeight='bold'>
                 {`${shift.startTime} - ${shift.endTime}`}
               </Typography>
               <Typography variant='caption'>
                 {shift.employeeName || 'Shift'}
               </Typography>
-            </S.InfoContainer>
+            </styled.InfoContainer>
             <IconButton onClick={() => {
               openWhatsApp(shift.phoneNumber);
             }} aria-label='chat with employee' size='small'>
               <ChatBubbleOutlineIcon />
             </IconButton>
-          </S.Header>
-          <S.Footer>
-            <S.TimeInfo>
+          </styled.Header>
+          <styled.Footer>
+            <styled.TimeInfo>
               <AccessTimeIcon sx={{ mr: '0.4rem', fontSize: 'inherit' }} />
               <Typography variant='caption' sx={{ mt: '0.4rem' }}>
                 {`${hours}h ${minutes}m`}
               </Typography>
-            </S.TimeInfo>
-            <S.OnTimeInfo>
+            </styled.TimeInfo>
+            <styled.OnTimeInfo>
               <Typography variant='caption'>
                 {'On-time: 25m'}
               </Typography>
-            </S.OnTimeInfo>
-          </S.Footer>
-        </S.ShiftCardContainer>
+            </styled.OnTimeInfo>
+          </styled.Footer>
+        </styled.ShiftCardContainer>
       )}
     </Draggable>
   );

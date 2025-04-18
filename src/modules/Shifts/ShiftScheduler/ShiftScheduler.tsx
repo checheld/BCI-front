@@ -4,7 +4,7 @@ import { format, parseISO } from 'date-fns';
 import LocationRow from './LocationRow/LocationRow';
 import * as styled from './ShiftSchedulerStyles';
 import {
-  type Location, type AssignedShift, type ScheduleData, type DayInfo,
+  type AssignedShift, type ScheduleData, type DayInfo,
   type LocationShift, type DropResult,
 } from '@/types/location';
 import api from '@/services/api/admin';
@@ -52,7 +52,7 @@ const ShiftScheduler: React.FC<ShiftSchedulerProps> = React.memo(({ locations, o
 
     setSchedule(initialSchedule);
     setWeekDays(getCurrentWeekFormatted());
-  }, [locations]); // Dependencia principal: locations
+  }, [locations]);
 
   const onDragEnd = async (result: DropResult) => {
     const { source, destination, draggableId } = result;

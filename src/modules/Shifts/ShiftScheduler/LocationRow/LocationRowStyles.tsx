@@ -1,4 +1,5 @@
 import styled from 'styled-components';
+import { Box } from '@mui/material';
 
 export const LocationRowContainer = styled.div`
   display: flex;
@@ -36,6 +37,13 @@ export const DayColumnContainer = styled.div<{ isDraggingOver: boolean; isEmpty?
 `;
 
 export const EmptyDropMessage = styled.div`
-  /* Ya no es necesario, la lógica de "celda vacía" está en DayColumnContainer */
   display: none;
+`;
+
+export const TimeInfo = styled(Box)`
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  text-align: left;
+  align-items: center;
 `;

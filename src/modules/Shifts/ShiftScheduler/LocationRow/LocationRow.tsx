@@ -2,6 +2,7 @@ import React from 'react';
 import { Droppable, type DroppableProvided, type DroppableState } from 'react-beautiful-dnd';
 import { IconButton, Typography, Box } from '@mui/material';
 import AddIcon from '@mui/icons-material/AddCircleOutlineOutlined';
+import AccessTimeIcon from '@mui/icons-material/AccessTime';
 import { differenceInMinutes } from 'date-fns';
 import ShiftCard from '../ShiftCard/ShiftCard';
 import * as styled from './LocationRowStyles';
@@ -40,9 +41,12 @@ const LocationRow: React.FC<LocationRowProps> = React.memo(({ location, days, sh
       <styled.LocationNameColumn>
         <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
           <Typography variant='subtitle1' fontWeight='bold'>{location.name}</Typography>
-          <Typography variant='caption' color='text.secondary'>
-            {`Total: ${totalHours}h ${remainingMinutes}m`}
-          </Typography>
+          <styled.TimeInfo>
+            <AccessTimeIcon sx={{ mr: '0.4rem', fontSize: 'inherit' }} />
+            <Typography variant='caption' sx={{ mt: '0.4rem' }}>
+              {`${totalHours}h ${remainingMinutes}m`}
+            </Typography>
+          </styled.TimeInfo>
         </Box>
       </styled.LocationNameColumn>
 
