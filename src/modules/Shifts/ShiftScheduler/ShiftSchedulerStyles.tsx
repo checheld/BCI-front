@@ -2,7 +2,7 @@ import styled from 'styled-components';
 
 export const SchedulerContainer = styled.div`
   font-size: 2rem;
-  padding: 20px;
+  padding: 1.6rem;
   font-family: Arial, sans-serif;
 `;
 
@@ -20,8 +20,8 @@ export const HeaderRow = styled.div`
 `;
 
 export const HeaderCell = styled.div`
-  width: 150px;
-  padding: 10px;
+  width: 15rem;
+  padding: 0.8rem;
   border-right: 1px solid #ccc;
 
   &:last-child {
@@ -31,9 +31,9 @@ export const HeaderCell = styled.div`
 
 export const DayHeaderCell = styled.div`
   flex: 1;
-  padding: 10px;
+  padding: 0.8rem;
   border-right: 1px solid #ccc;
-  min-width: 120px;
+  min-width: 7.2rem;
   text-align: center;
 
   div:first-child {
@@ -42,7 +42,7 @@ export const DayHeaderCell = styled.div`
 
   div:last-child {
     color: #888;
-    font-size: 0.9em;
+    font-size: 1.6rem;
   }
 
   &:last-child {
@@ -51,8 +51,8 @@ export const DayHeaderCell = styled.div`
 `;
 
 export const AvailableShiftsContainer = styled.div`
-  margin-top: 20px;
-  padding: 10px;
+  margin-top: 1.6rem;
+  padding: 0.8rem;
   border: 1px dashed #ccc;
 
   h3 {

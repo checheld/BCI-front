@@ -107,7 +107,7 @@ const ShiftScheduler: React.FC<ShiftSchedulerProps> = React.memo(({ locations, o
       <styled.SchedulerContainer>
         <styled.ScheduleWrapper>
           <styled.HeaderRow>
-            <styled.HeaderCell>Location</styled.HeaderCell>
+            <styled.HeaderCell>Place</styled.HeaderCell>
             {weekDays.map(day => (
               <styled.DayHeaderCell key={day.formattedDate}>
                 <div>{day.day}</div>
