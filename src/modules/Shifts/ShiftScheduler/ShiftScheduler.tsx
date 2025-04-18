@@ -1,7 +1,7 @@
 import React from 'react';
 import { DragDropContext } from 'react-beautiful-dnd';
 import { format, parseISO } from 'date-fns';
-import LocationRow from './LocationRow';
+import LocationRow from './LocationRow/LocationRow';
 import * as styled from './ShiftSchedulerStyles';
 import {
   type Location, type AssignedShift, type ScheduleData, type DayInfo,
