@@ -1,6 +1,7 @@
 import {
   type IshiftResponse, type Ishift, type IlocationResponse, type IlocationDetails, type IlocationDetailsResponse,
 } from './shift.types';
+import { converArrayToCamelCase, convertKeysToCamelCase } from '@/services/utils/convertKeysToCamelCase';
 
 export const unpackShiftsResponse = (data: IshiftResponse[]): Ishift[] => {
   return data.map(item => unpackSingleShiftResponse(item));
@@ -25,7 +26,9 @@ export const unpackLocationsResponse = (data: IlocationResponse): IlocationDetai
   return Object.values(data).map(item => unpackSingleLocationResponse(item));
 };
 
-export const unpackSingleLocationResponse = (data: { locationDetails: IlocationDetailsResponse; shifts: any[] }): IlocationDetails => {
+export const unpackSingleLocationResponse = (data: { locationDetails: IlocationDetailsResponse; shifts: IshiftResponse[] }): IlocationDetails => {
+  const camelCasedShifts: Ishift[] = converArrayToCamelCase(data.shifts);
+  console.log({ camelCasedShifts });
   return {
     _id: data.locationDetails._id,
     name: data.locationDetails.name,
@@ -36,6 +39,6 @@ export const unpackSingleLocationResponse = (data: { locationDetails: IlocationD
     country: data.locationDetails.country,
     companyId: data.locationDetails.company_id,
     createdAt: data.locationDetails.created_at,
-    shifts: data.shifts,
+    shifts: camelCasedShifts,
   };
 };

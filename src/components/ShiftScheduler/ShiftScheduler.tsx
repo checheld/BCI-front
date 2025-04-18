@@ -1,14 +1,14 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { DragDropContext, type DropResult } from 'react-beautiful-dnd';
 import { format, parseISO } from 'date-fns';
 import LocationRow from './LocationRow';
-import {
-  type Location, type AssignedShift, type ScheduleData, type DayInfo,
-} from './types';
 import * as styled from './ShiftSchedulerStyles';
+import {
+  type Location, type AssignedShift, type ScheduleData, type DayInfo, type ShiftData,
+  type LocationShift,
+} from '@/types/location';
 import api from '@/services/api/admin';
 import getCurrentWeekFormatted from '@/utils/generateWeek';
-import { type LocationShift } from '@/types/location';
 
 type ShiftSchedulerProps = {
   locations: LocationShift[];
@@ -16,11 +16,11 @@ type ShiftSchedulerProps = {
 };
 
 const ShiftScheduler: React.FC<ShiftSchedulerProps> = ({ locations, onOpenShiftModal }) => {
-  const [locationList, setLocationList] = useState<Location[]>([]);
-  const [schedule, setSchedule] = useState<ScheduleData>({});
-  const [weekDays, setWeekDays] = useState<DayInfo[]>([]);
+  const [locationList, setLocationList] = React.useState<Location[]>([]);
+  const [schedule, setSchedule] = React.useState<ScheduleData>({});
+  const [weekDays, setWeekDays] = React.useState<DayInfo[]>([]);
 
-  useEffect(() => {
+  React.useEffect(() => {
     const mappedLocations: Location[] = locations.map(location => ({
       id: location._id,
       name: location.name,
@@ -32,16 +32,17 @@ const ShiftScheduler: React.FC<ShiftSchedulerProps> = ({ locations, onOpenShiftM
       if (location.shifts && location.shifts.length > 0) {
         initialSchedule[location._id] = {};
         for (const shift of location.shifts) {
-          const formattedDate = format(parseISO(shift.date), 'yyyy-MM-dd');
+          console.log({ shift });
+          const formattedDate: string = format(parseISO(shift.date), 'yyyy-MM-dd');
           const assignedShift: AssignedShift = {
-            assignmentId: shift._id,
+            assignmentId: shift.id,
             staffId: location._id,
             date: shift.date,
-            startTime: shift.start_time,
-            endTime: shift.end_time,
+            startTime: shift.startTime,
+            endTime: shift.endTime,
             name: shift.name,
-            employeeId: shift.employee_id?._id,
-            employeeName: `${shift.employee_id?.first_name} ${shift.employee_id?.last_name}`,
+            employeeId: shift.employeeId?._id,
+            employeeName: `${shift.employeeId?.first_name} ${shift.employeeId?.last_name}`,
           };
           if (!initialSchedule[location._id][formattedDate]) {
             initialSchedule[location._id][formattedDate] = [];

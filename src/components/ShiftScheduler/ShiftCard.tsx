@@ -1,14 +1,13 @@
-// ShiftCard.tsx
 import React from 'react';
 import { Draggable } from 'react-beautiful-dnd';
 import {
   Avatar, Box, Typography, IconButton,
 } from '@mui/material';
 import ChatBubbleOutlineIcon from '@mui/icons-material/ChatBubbleOutline';
-import { format, differenceInMinutes } from 'date-fns';
+import { differenceInMinutes } from 'date-fns';
 import AccessTimeIcon from '@mui/icons-material/AccessTime';
 import * as S from './ShiftCardStyles';
-import { type AssignedShift } from './types';
+import { type AssignedShift } from '@/types/location';
 import { timeStringToDate } from '@/utils/dateCalculates';
 
 type ShiftCardProps = {

@@ -106,7 +106,7 @@ const ShiftModal: React.FC<ShiftModalProps> = ({
     setErrors(prev => ({ ...prev, [name!]: '' }));
   };
 
-  const handleSelectChange = (event: React.ChangeEvent<HTMLInputElement | { name: string; value: unknown }>) => {
+  const handleSelectChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = event.target;
     setFormData(prev => ({ ...prev, [name]: value }));
     setErrors(prev => ({ ...prev, [name]: '' }));
@@ -177,8 +177,8 @@ const ShiftModal: React.FC<ShiftModalProps> = ({
     if (validateForm()) {
       setIsLoading(true);
       try {
-        const startDateTime = formData.startTime;// parseISO(`${formData.date}T${formData.startTime}:00`);
-        const endDateTime = formData.endTime;// parseISO(`${formData.date}T${formData.endTime}:00`);
+        const startDateTime = formData.startTime;
+        const endDateTime = formData.endTime;
 
         const shiftPayload = {
           ...formData,

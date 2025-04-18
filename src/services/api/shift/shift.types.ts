@@ -46,7 +46,7 @@ export type IlocationDetailsResponse = {
     __v: number;
   };
   created_at: string;
-  shifts: any[];
+  shifts: IshiftResponse[];
 };
 
 export type IlocationDetails = {
@@ -78,3 +78,13 @@ export type IcompanyInfo = {
   __v: number;
 };
 
+export type AssignedShift = {
+  assignmentId: string;
+  staffId: string;
+  date: string;
+  startTime: string;
+  endTime: string;
+  name: string;
+  employeeId: string;
+  employeeName: string;
+};
