@@ -15,7 +15,7 @@ type ShiftCardProps = {
   index: number;
 };
 
-const ShiftCard: React.FC<ShiftCardProps> = ({ shift, index }) => {
+const ShiftCard: React.FC<ShiftCardProps> = React.memo(({ shift, index }) => {
   const handleEdit = () => {
     // TODO: Implement shift editing logic (e.g., open a modal)
     console.log('Editing shift:', shift);
@@ -93,6 +93,6 @@ const ShiftCard: React.FC<ShiftCardProps> = ({ shift, index }) => {
       )}
     </Draggable>
   );
-};
+});
 
 export default ShiftCard;
