@@ -1,7 +1,7 @@
 import styled from 'styled-components';
 import { Box } from '@mui/material';
 
-export const ShiftCardContainer = styled.div<{isDragging: boolean;}>`
+export const ShiftCardContainer = styled.div<{isDragging: boolean}>`
   user-select: none;
   padding: 0.4rem 0.8rem;
   margin: 0 0 0.8rem 0;
@@ -15,7 +15,7 @@ export const ShiftCardContainer = styled.div<{isDragging: boolean;}>`
   flex-direction: column;
   justify-content: space-between;
   cursor: grab;
-  width: -webkit-fill-available;
+  width: 100%;
 
 `;
 
@@ -38,7 +38,7 @@ export const InfoContainer = styled(Box)`
   display: flex;
   flex-direction: column;
   justify-content: center;
-  width: -webkit-fill-available;
+  width: 100%;
   text-align: center;
   margin-left: 0.4rem;
 `;
