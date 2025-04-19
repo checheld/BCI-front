@@ -1,11 +1,7 @@
 import styled from 'styled-components';
 import { Box } from '@mui/material';
 
-type CardProps = {
-  isDragging: boolean;
-};
-
-export const ShiftCardContainer = styled.div<CardProps>`
+export const ShiftCardContainer = styled.div<{isDragging: boolean;}>`
   user-select: none;
   padding: 0.4rem 0.8rem;
   margin: 0 0 0.8rem 0;
