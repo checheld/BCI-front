@@ -40,18 +40,6 @@ type ShiftModalProps = {
   locations: LocationShift[];
 };
 
-const style = {
-  position: 'absolute' as const,
-  top: '50%',
-  left: '50%',
-  transform: 'translate(-50%, -50%)',
-  width: 400,
-  bgcolor: 'background.paper',
-  border: '2px solid #000',
-  boxShadow: 24,
-  p: 4,
-};
-
 const ShiftModal: React.FC<ShiftModalProps> = ({
   open,
   onClose,
@@ -205,12 +193,22 @@ const ShiftModal: React.FC<ShiftModalProps> = ({
       aria-labelledby='shift-modal-title'
       aria-describedby='shift-modal-description'
     >
-      <Box sx={style}>
+      <Box sx={{
+        position: 'absolute' as const,
+        top: '50%',
+        left: '50%',
+        transform: 'translate(-50%, -50%)',
+        width: '40rem',
+        bgcolor: 'background.paper',
+        border: '2px solid #000',
+        boxShadow: '1.4rem',
+        p: '0.4rem',
+      }}>
         <IconButton
           aria-label='close'
           onClick={onClose}
           sx={{
-            position: 'absolute', right: 8, top: 8, color: theme => theme.palette.grey[500],
+            position: 'absolute', right: '0.4rem', top: '0.4rem', color: theme => theme.palette.grey[500],
           }}
         >
           <CloseIcon />
@@ -223,7 +221,7 @@ const ShiftModal: React.FC<ShiftModalProps> = ({
             {format(parseISO(initialDate), 'EEEE')}
           </Typography>
         )}
-        <Box component='form' onSubmit={handleSubmit} noValidate sx={{ mt: 1 }}>
+        <Box component='form' onSubmit={handleSubmit} noValidate sx={{ mt: '0.4rem' }}>
           <TextField
             margin='normal'
             required
@@ -311,7 +309,7 @@ const ShiftModal: React.FC<ShiftModalProps> = ({
             type='submit'
             fullWidth
             variant='contained'
-            sx={{ mt: 3, mb: 2 }}
+            sx={{ mt: '0.8rem', mb: '0.4rem' }}
             disabled={isLoading}
           >
             {isLoading ? <CircularProgress size={24} /> : (shift ? 'Save Changes' : 'Create Shift')}

@@ -90,15 +90,15 @@ const ShiftsPage = () => {
 
   return (
     <PageContainer margin='10rem 0'>
-      <Typography variant='h4' textAlign='center' sx={{ mb: "0.4rem" }}>
+      <Typography variant='h4' textAlign='center' sx={{ mb: '0.4rem' }}>
         Staff Shift Scheduler
       </Typography>
       <Container style={{ maxWidth: 'none' }}>
         <Card
           sx={{
-            borderRadius: "0.4rem",
+            borderRadius: '0.4rem',
             boxShadow: '0 0.4rem 1.2rem rgba(0,0,0,0.1)',
-            p: "0.4rem",
+            p: '0.4rem',
             position: 'relative',
           }}
         >
