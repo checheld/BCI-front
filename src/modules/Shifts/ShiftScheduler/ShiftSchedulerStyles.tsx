@@ -3,7 +3,6 @@ import styled from 'styled-components';
 export const SchedulerContainer = styled.div`
   font-size: 2rem;
   padding: 1.6rem;
-  font-family: Arial, sans-serif;
 `;
 
 export const ScheduleWrapper = styled.div`
