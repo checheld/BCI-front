@@ -7,7 +7,7 @@ import { differenceInMinutes } from 'date-fns';
 import ShiftCard from '../ShiftCard/ShiftCard';
 import * as styled from './LocationRowStyles';
 import { type Location, type AssignedShift, type DayInfo } from '@/types/location';
-import { timeStringToDate } from '@/utils/dateCalculates';
+import { timeStringToDate } from '@/utils/timeStringToDate';
 
 type LocationRowProps = {
   location: Location;

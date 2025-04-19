@@ -4,7 +4,7 @@ import { Box } from '@mui/material';
 export const LocationRowContainer = styled.div`
   display: flex;
   border-bottom: 1px solid #eee;
-  min-height: 80px;
+  min-height: 6rem;
 `;
 
 export const LocationNameColumn = styled.div`
@@ -32,7 +32,7 @@ export const DayColumnContainer = styled.div<{ isDraggingOver: boolean; isEmpty?
   flex-direction: column;
   ${props => props.isEmpty && `
     color: #aaa;
-    font-size: 0.8em;
+    font-size: 0.8rem;
   `}
 `;
 

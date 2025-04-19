@@ -1,4 +1,4 @@
-import React from 'react';
+import * as React from 'react';
 import { Draggable } from 'react-beautiful-dnd';
 import {
   Avatar, Typography, IconButton,
@@ -8,14 +8,14 @@ import AccessTimeIcon from '@mui/icons-material/AccessTime';
 import { differenceInMinutes } from 'date-fns';
 import * as styled from './ShiftCardStyles';
 import { type AssignedShift } from '@/types/location';
-import { timeStringToDate } from '@/utils/dateCalculates';
+import { timeStringToDate } from '@/utils/timeStringToDate';
 
 type ShiftCardProps = {
   shift: AssignedShift;
   index: number;
 };
 
-const ShiftCard: React.FC<ShiftCardProps> = React.memo(({ shift, index }) => {
+const ShiftCard = ({ shift, index }: ShiftCardProps) => {
   const handleEdit = () => {
     // TODO: Implement shift editing logic (e.g., open a modal)
     console.log('Editing shift:', shift);
@@ -83,6 +83,6 @@ const ShiftCard: React.FC<ShiftCardProps> = React.memo(({ shift, index }) => {
       )}
     </Draggable>
   );
-});
+};
 
 export default ShiftCard;

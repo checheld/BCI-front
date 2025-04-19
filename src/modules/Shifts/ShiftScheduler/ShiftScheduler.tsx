@@ -1,4 +1,4 @@
-import React from 'react';
+import * as React from 'react';
 import { DragDropContext } from 'react-beautiful-dnd';
 import { format, parseISO } from 'date-fns';
 import LocationRow from './LocationRow/LocationRow';
