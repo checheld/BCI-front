@@ -245,7 +245,7 @@ const ShiftModal: React.FC<ShiftModalProps> = ({
               label='Employee'
               onChange={handleSelectChange}
             >
-              <MenuItem value=''><em>Select Employee</em></MenuItem>
+              <MenuItem value=''>Select Employee</MenuItem>
               {employees.map(employee => (
                 <MenuItem key={employee.id} value={employee.id}>
                   {`${employee.firstName} ${employee.lastName}`}
@@ -264,7 +264,7 @@ const ShiftModal: React.FC<ShiftModalProps> = ({
               label='Location'
               onChange={handleSelectChange}
             >
-              <MenuItem value=''><em>Select Location</em></MenuItem>
+              <MenuItem value=''>Select Location</MenuItem>
               {locations.map(location => (
                 <MenuItem key={location._id} value={location._id}>
                   {location.name}
