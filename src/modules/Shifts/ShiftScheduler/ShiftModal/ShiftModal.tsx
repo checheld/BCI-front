@@ -15,6 +15,8 @@ import {
 } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import { format, parseISO } from 'date-fns';
+import { toast } from 'react-toastify';
+import { useForm, Controller, type SubmitHandler } from 'react-hook-form';
 import { type Ishift } from '@/services/api/shift/shift.types';
 import { type Iemployee } from '@/services/api/employee/employee.types';
 import { type LocationShift } from '@/types/location';
@@ -51,20 +53,27 @@ const ShiftModal: React.FC<ShiftModalProps> = ({
   initialDate,
   locations,
 }) => {
-  const [formData, setFormData] = React.useState<ShiftForm>({
-    name: '',
-    employeeId: '',
-    locationId: '',
-    date: initialDate ?? '',
-    startTime: '',
-    endTime: '',
+  const {
+    handleSubmit,
+    control,
+    reset,
+    formState: { errors },
+  } = useForm<ShiftForm>({
+    defaultValues: {
+      name: '',
+      employeeId: '',
+      locationId,
+      date: initialDate ?? '',
+      startTime: '',
+      endTime: '',
+    },
   });
+
   const [isLoading, setIsLoading] = React.useState(false);
-  const [errors, setErrors] = React.useState<Partial<ShiftForm>>({});
 
   React.useEffect(() => {
     if (shift) {
-      setFormData({
+      reset({
         name: shift.name || '',
         employeeId: shift.employeeId,
         locationId: shift.locationId,
@@ -73,7 +82,7 @@ const ShiftModal: React.FC<ShiftModalProps> = ({
         endTime: shift.endTime ? format(new Date(shift.endTime), 'HH:mm') : '',
       });
     } else {
-      setFormData({
+      reset({
         name: '',
         employeeId: '',
         locationId,
@@ -82,108 +91,32 @@ const ShiftModal: React.FC<ShiftModalProps> = ({
         endTime: '',
       });
     }
+  }, [shift, open, initialDate, locationId, reset]);
 
-    setErrors({}); // Clear errors on open/shift change
-  }, [shift, open, initialDate]);
-
-  const handleChange = (
-    event: React.ChangeEvent<HTMLInputElement | { name?: string; value: unknown }>,
-  ) => {
-    const { name, value } = event.target;
-    setFormData(prev => ({ ...prev, [name!]: value }));
-    setErrors(prev => ({ ...prev, [name!]: '' }));
-  };
-
-  const handleSelectChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = event.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
-    setErrors(prev => ({ ...prev, [name]: '' }));
-  };
-
-  const validateField = (name: keyof ShiftForm, value: string): string => {
-    switch (name) {
-      case 'name': {
-        return value.trim() ? '' : 'Shift name is required';
-      }
-
-      case 'employeeId': {
-        return value ? '' : 'Employee assignment is required';
-      }
-
-      case 'locationId': {
-        return value ? '' : 'Location assignment is required';
-      }
-
-      case 'date': {
-        return value ? '' : 'Date is required';
-      }
-
-      case 'startTime': {
-        return value ? '' : 'Start time is required';
-      }
-
-      case 'endTime': {
-        return value ? '' : 'End time is required';
-      }
+  const onSubmitHandler: SubmitHandler<ShiftForm> = async data => {
+    setIsLoading(true);
+    try {
+      const shiftPayload = {
+        ...data,
+        id: shift?.id,
+        companyId,
+      };
+      await onSubmit(shiftPayload);
+      onClose();
+    } catch (error) {
+      console.error('Failed to save shift:', error);
+      toast.error('Failed to save shift');
+    } finally {
+      setIsLoading(false);
     }
   };
 
-  const validateTimes = (startTime: string, endTime: string): string => {
+  const validateEndTime = (endTime: string, { startTime }: ShiftForm) => {
     if (startTime && endTime && startTime >= endTime) {
       return 'End time must be after start time';
     }
 
-    return '';
-  };
-
-  const validateForm = (): boolean => {
-    let isValid = true;
-    const newErrors: Partial<ShiftForm> = {};
-
-    for (const key in formData) {
-      if (Object.hasOwn(formData, key)) {
-        const error = validateField(key as keyof ShiftForm, formData[key as keyof ShiftForm]);
-        if (error) {
-          newErrors[key as keyof ShiftForm] = error;
-          isValid = false;
-        }
-      }
-    }
-
-    const timeError = validateTimes(formData.startTime, formData.endTime);
-    if (timeError) {
-      newErrors.endTime = timeError;
-      isValid = false;
-    }
-
-    setErrors(newErrors);
-    return isValid;
-  };
-
-  const handleSubmit = async (event: React.FormEvent) => {
-    event.preventDefault();
-    if (validateForm()) {
-      setIsLoading(true);
-      try {
-        const startDateTime = formData.startTime;
-        const endDateTime = formData.endTime;
-
-        const shiftPayload = {
-          ...formData,
-          id: shift?.id,
-          date: formData.date,
-          startTime: startDateTime,
-          endTime: endDateTime,
-          companyId,
-        };
-        await onSubmit(shiftPayload);
-        onClose();
-      } catch (error) {
-        console.error('Failed to save shift:', error);
-      } finally {
-        setIsLoading(false);
-      }
-    }
+    return true;
   };
 
   return (
@@ -221,89 +154,117 @@ const ShiftModal: React.FC<ShiftModalProps> = ({
             {format(parseISO(initialDate), 'EEEE')}
           </Typography>
         )}
-        <Box component='form' onSubmit={handleSubmit} noValidate sx={{ mt: '0.4rem' }}>
-          <TextField
-            margin='normal'
-            required
-            fullWidth
-            id='name'
-            label='Shift Name'
+        <Box component='form' onSubmit={handleSubmit(onSubmitHandler)} noValidate sx={{ mt: '1rem' }}>
+          <Controller
             name='name'
-            value={formData.name}
-            onChange={handleChange}
-            error={Boolean(errors.name)}
-            helperText={errors.name}
-            disabled={isLoading}
+            control={control}
+            rules={{ required: 'Shift name is required' }}
+            render={({ field }) => (
+              <TextField
+                {...field}
+                margin='normal'
+                required
+                fullWidth
+                id='name'
+                label='Shift Name'
+                error={Boolean(errors.name)}
+                helperText={errors.name?.message}
+                disabled={isLoading}
+              />
+            )}
           />
           <FormControl fullWidth margin='normal' required error={Boolean(errors.employeeId)} disabled={isLoading}>
             <InputLabel id='employee-select-label'>Employee</InputLabel>
-            <Select
-              labelId='employee-select-label'
-              id='employeeId'
+            <Controller
               name='employeeId'
-              value={formData.employeeId}
-              label='Employee'
-              onChange={handleSelectChange}
-            >
-              <MenuItem value=''>Select Employee</MenuItem>
-              {employees.map(employee => (
-                <MenuItem key={employee.id} value={employee.id}>
-                  {`${employee.firstName} ${employee.lastName}`}
-                </MenuItem>
-              ))}
-            </Select>
-            {errors.employeeId && <FormHelperText>{errors.employeeId}</FormHelperText>}
+              control={control}
+              rules={{ required: 'Employee assignment is required' }}
+              render={({ field }) => (
+                <Select
+                  {...field}
+                  labelId='employee-select-label'
+                  id='employeeId'
+                  label='Employee'
+                >
+                  <MenuItem value=''>Select Employee</MenuItem>
+                  {employees.map(employee => (
+                    <MenuItem key={employee.id} value={employee.id}>
+                      {`${employee.firstName} ${employee.lastName}`}
+                    </MenuItem>
+                  ))}
+                </Select>
+              )}
+            />
+            {errors.employeeId && <FormHelperText>{errors.employeeId.message}</FormHelperText>}
           </FormControl>
           <FormControl fullWidth margin='normal' required error={Boolean(errors.locationId)} disabled={isLoading}>
             <InputLabel id='location-select-label'>Location</InputLabel>
-            <Select
-              labelId='location-select-label'
-              id='locationId'
+            <Controller
               name='locationId'
-              value={formData.locationId}
-              label='Location'
-              onChange={handleSelectChange}
-            >
-              <MenuItem value=''>Select Location</MenuItem>
-              {locations.map(location => (
-                <MenuItem key={location._id} value={location._id}>
-                  {location.name}
-                </MenuItem>
-              ))}
-            </Select>
-            {errors.locationId && <FormHelperText>{errors.locationId}</FormHelperText>}
+              control={control}
+              rules={{ required: 'Location assignment is required' }}
+              render={({ field }) => (
+                <Select
+                  {...field}
+                  labelId='location-select-label'
+                  id='locationId'
+                  label='Location'
+                >
+                  <MenuItem value=''>Select Location</MenuItem>
+                  {locations.map(location => (
+                    <MenuItem key={location._id} value={location._id}>
+                      {location.name}
+                    </MenuItem>
+                  ))}
+                </Select>
+              )}
+            />
+            {errors.locationId && <FormHelperText>{errors.locationId.message}</FormHelperText>}
           </FormControl>
-          <TextField
-            margin='normal'
-            required
-            fullWidth
-            id='startTime'
-            label='Start Time'
+          <Controller
             name='startTime'
-            type='time'
-            value={formData.startTime}
-            onChange={handleChange}
-            InputLabelProps={{ shrink: true }}
-            inputProps={{ step: 300 }}
-            error={Boolean(errors.startTime)}
-            helperText={errors.startTime}
-            disabled={isLoading}
+            control={control}
+            rules={{ required: 'Start time is required' }}
+            render={({ field }) => (
+              <TextField
+                {...field}
+                margin='normal'
+                required
+                fullWidth
+                id='startTime'
+                label='Start Time'
+                type='time'
+                InputLabelProps={{ shrink: true }}
+                inputProps={{ step: 300 }}
+                error={Boolean(errors.startTime)}
+                helperText={errors.startTime?.message}
+                disabled={isLoading}
+              />
+            )}
           />
-          <TextField
-            margin='normal'
-            required
-            fullWidth
-            id='endTime'
-            label='End Time'
+          <Controller
             name='endTime'
-            type='time'
-            value={formData.endTime}
-            onChange={handleChange}
-            InputLabelProps={{ shrink: true }}
-            inputProps={{ step: 300 }}
-            error={Boolean(errors.endTime)}
-            helperText={errors.endTime}
-            disabled={isLoading}
+            control={control}
+            rules={{
+              required: 'End time is required',
+              validate: validateEndTime,
+            }}
+            render={({ field }) => (
+              <TextField
+                {...field}
+                margin='normal'
+                required
+                fullWidth
+                id='endTime'
+                label='End Time'
+                type='time'
+                InputLabelProps={{ shrink: true }}
+                inputProps={{ step: 300 }}
+                error={Boolean(errors.endTime)}
+                helperText={errors.endTime?.message}
+                disabled={isLoading}
+              />
+            )}
           />
           <Button
             type='submit'
