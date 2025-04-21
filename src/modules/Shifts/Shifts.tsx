@@ -1,0 +1,139 @@
+import * as React from 'react';
+import {
+  Typography,
+  Container,
+  Card,
+  CircularProgress,
+  Box,
+} from '@mui/material';
+import PageContainer from '@/components/PageContainer';
+import api from '@/services/api/admin';
+import { useAdminStore } from '@/services/store/adminStore/AdminStoreContext';
+import { type Iemployee } from '@/services/api/employee/employee.types';
+import { type LocationShift } from '@/types/location';
+import ShiftScheduler from '@/modules/Shifts/ShiftScheduler/ShiftScheduler';
+import ShiftModal from '@/modules/Shifts/ShiftScheduler/ShiftModal';
+
+type ShiftForm = {
+  name: string;
+  employeeId: string;
+  locationId: string;
+  date: string;
+  startTime: Date;
+  endTime: Date;
+  companyId: string;
+};
+
+const ShiftsPage = () => {
+  const { company } = useAdminStore();
+  const [employees, setEmployees] = React.useState<Iemployee[]>([]);
+  const [isLoading, setIsLoading] = React.useState(true);
+  const [locationsShifts, setLocationsShifts] = React.useState<LocationShift[]>([]);
+
+  const [isShiftModalOpen, setIsShiftModalOpen] = React.useState(false);
+  const [modalInitialDate, setModalInitialDate] = React.useState<string | ''>('');
+  const [modalLocationId, setModalLocationId] = React.useState<string | ''>('');
+
+  const companyId = company?.id ?? '';
+
+  const fetchShiftsAndEmployees = React.useCallback(async () => {
+    try {
+      setIsLoading(true);
+      const [shiftsData, employeesData] = await Promise.all([
+        api.shift.get.weeklyByCompany(companyId),
+        api.employee.get(),
+      ]);
+      setLocationsShifts(shiftsData);
+      setEmployees(employeesData);
+    } catch (error) {
+      if (error instanceof Error) {
+        console.error('Failed to fetch locations shifts:', error.message);
+      } else {
+        console.error('Failed to fetch locations shifts:', 'An unknown error occurred');
+      }
+    } finally {
+      setIsLoading(false);
+    }
+  }, [companyId]);
+
+  const handleOpenShiftModal = (locationId: string, date: string) => {
+    console.log({ locationId, date });
+    setModalLocationId(locationId);
+    setModalInitialDate(date);
+    setIsShiftModalOpen(true);
+  };
+
+  const handleCloseShiftModal = () => {
+    setIsShiftModalOpen(false);
+    setModalInitialDate('');
+    setModalLocationId('');
+  };
+
+  const handleCreateShift = async (shiftData: ShiftForm) => {
+    try {
+      setIsLoading(true);
+      await api.shift.post.create(shiftData);
+      await fetchShiftsAndEmployees();
+      handleCloseShiftModal();
+    } catch (error) {
+      console.error('Failed to create shift:', error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  React.useEffect(() => {
+    if (companyId) {
+      fetchShiftsAndEmployees();
+    }
+  }, [companyId, fetchShiftsAndEmployees]);
+
+  return (
+    <PageContainer margin='10rem 0'>
+      <Typography variant='h4' textAlign='center' sx={{ mb: '0.4rem' }}>
+        Staff Shift Scheduler
+      </Typography>
+      <Container style={{ maxWidth: 'none' }}>
+        <Card
+          sx={{
+            borderRadius: '0.4rem',
+            boxShadow: '0 0.4rem 1.2rem rgba(0,0,0,0.1)',
+            p: '0.4rem',
+            position: 'relative',
+          }}
+        >
+          {isLoading ? (
+            <Box
+              sx={{
+                display: 'flex',
+                justifyContent: 'center',
+                alignItems: 'center',
+                minHeight: '30rem',
+              }}
+            >
+              <CircularProgress />
+            </Box>
+          ) : (
+            <ShiftScheduler
+              locations={locationsShifts}
+              onOpenShiftModal={handleOpenShiftModal}
+            />
+          )}
+        </Card>
+      </Container>
+      <ShiftModal
+        open={isShiftModalOpen}
+        onClose={handleCloseShiftModal}
+        onSubmit={handleCreateShift}
+        employees={employees}
+        companyId={companyId}
+        locationId={modalLocationId}
+        initialDate={modalInitialDate}
+        shift={undefined}
+        locations={locationsShifts}
+      />
+    </PageContainer>
+  );
+};
+
+export default ShiftsPage;

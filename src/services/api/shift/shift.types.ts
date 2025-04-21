@@ -23,3 +23,65 @@ export type Ishift = {
   createdAt: Date;
   updatedAt: Date;
 };
+
+export type IlocationResponse = Record<string, {
+  locationDetails: IlocationDetailsResponse;
+  shifts: any[];
+}>;
+
+export type IlocationDetailsResponse = {
+  _id: string;
+  name: string;
+  lat: string;
+  lng: string;
+  address: string;
+  city: string;
+  country: string;
+  company_id: {
+    _id: string;
+    name: string;
+    description: string;
+    timezone: string;
+    created_at: string;
+  };
+  created_at: string;
+  shifts: IshiftResponse[];
+};
+
+export type IlocationDetails = {
+  _id: string;
+  name: string;
+  lat: string;
+  lng: string;
+  address: string;
+  city: string;
+  country: string;
+  companyId: {
+    _id: string;
+    name: string;
+    description: string;
+    timezone: string;
+    created_at: string;
+  };
+  createdAt: string;
+  shifts: any[];
+};
+
+export type IcompanyInfo = {
+  _id: string;
+  name: string;
+  description: string;
+  timezone: string;
+  created_at: string;
+};
+
+export type AssignedShift = {
+  assignmentId: string;
+  staffId: string;
+  date: string;
+  startTime: string;
+  endTime: string;
+  name: string;
+  employeeId: string;
+  employeeName: string;
+};

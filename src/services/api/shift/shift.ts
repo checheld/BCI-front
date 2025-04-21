@@ -1,11 +1,12 @@
 /* eslint-disable @typescript-eslint/naming-convention */
 import { MpInstances } from '../RequestAxios/RequestAxiosPublic';
-import { unpackShiftsResponse, unpackSingleShiftResponse } from './shift.mapper';
-import { type IshiftResponse } from './shift.types';
+import { unpackShiftsResponse, unpackSingleShiftResponse, unpackLocationsResponse } from './shift.mapper';
+import { type IshiftResponse, type IlocationResponse } from './shift.types';
 
 const shiftsUrl = '/shifts';
 const updateShiftUrl = (id: string) => `${shiftsUrl}/${id}`;
 const shiftsByCompanyUrl = (companyId: string) => `${shiftsUrl}/company/${companyId}`;
+const weeklyShiftByCompanyUrl = (companyId: string) => `${shiftsUrl}/weekly/location-matrix/company/${companyId}`;
 
 export const getShifts = async () => {
   const { data } = await MpInstances.buffedInstances.crm.get<IshiftResponse[]>(shiftsUrl);
@@ -22,22 +23,30 @@ export const getShiftsByCompany = async (companyId: string) => {
   return unpackShiftsResponse(data);
 };
 
+export const getWeeklyShiftMatrixByCompany = async (companyId: string) => {
+  const { data } = await MpInstances.buffedInstances.crm.get<IlocationResponse>(weeklyShiftByCompanyUrl(companyId));
+  return unpackLocationsResponse(data);
+};
+
 export const createShift = async ({
   employeeId,
   locationId,
+  name,
   date,
   startTime,
   endTime,
   companyId,
 }: {
+  name: string;
   employeeId: string;
   locationId: string;
-  date: Date;
+  date: string;
   startTime: Date;
   endTime: Date;
   companyId: string;
 }) => {
   const { data } = await MpInstances.buffedInstances.crm.post<IshiftResponse>(shiftsUrl, {
+    name,
     employee_id: employeeId,
     location_id: locationId,
     date,
@@ -58,12 +67,12 @@ export const updateShift = async ({
   companyId,
 }: {
   id: string;
-  employeeId: string;
+  employeeId?: string;
   locationId: string;
-  date: Date;
-  startTime: Date;
-  endTime: Date;
-  companyId: string;
+  date: string;
+  startTime?: string;
+  endTime?: string;
+  companyId?: string;
 }) => {
   const { data } = await MpInstances.buffedInstances.crm.put<IshiftResponse>(updateShiftUrl(id), {
     employee_id: employeeId,

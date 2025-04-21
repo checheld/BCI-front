@@ -51,6 +51,7 @@ const admin = {
       list: shift.getShifts,
       byId: shift.getShiftById,
       byCompany: shift.getShiftsByCompany,
+      weeklyByCompany: shift.getWeeklyShiftMatrixByCompany,
     },
     post: {
       create: shift.createShift,
