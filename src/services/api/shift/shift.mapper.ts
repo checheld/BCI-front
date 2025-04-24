@@ -14,6 +14,7 @@ export const unpackSingleShiftResponse = (data: IshiftResponse): Ishift => {
     employeeId: data.employee_id,
     locationId: data.location_id,
     date: data.date,
+    dayOfWeek: data.day_of_week,
     startTime: data.start_time,
     endTime: data.end_time,
     companyId: data.company_id,

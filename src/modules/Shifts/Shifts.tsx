@@ -10,7 +10,7 @@ import PageContainer from '@/components/PageContainer';
 import api from '@/services/api/admin';
 import { useAdminStore } from '@/services/store/adminStore/AdminStoreContext';
 import { type Iemployee } from '@/services/api/employee/employee.types';
-import { type LocationShift } from '@/types/location';
+import { type LocationShift } from '@/types/shift';
 import ShiftScheduler from '@/modules/Shifts/ShiftScheduler/ShiftScheduler';
 import ShiftModal from '@/modules/Shifts/ShiftScheduler/ShiftModal';
 
@@ -19,6 +19,7 @@ type ShiftForm = {
   employeeId: string;
   locationId: string;
   date: string;
+  dayOfWeek: string;
   startTime: Date;
   endTime: Date;
   companyId: string;
@@ -32,6 +33,7 @@ const ShiftsPage = () => {
 
   const [isShiftModalOpen, setIsShiftModalOpen] = React.useState(false);
   const [modalInitialDate, setModalInitialDate] = React.useState<string | ''>('');
+  const [modalInitialDay, setModalInitialDay] = React.useState<string | ''>('');
   const [modalLocationId, setModalLocationId] = React.useState<string | ''>('');
 
   const companyId = company?.id ?? '';
@@ -56,21 +58,24 @@ const ShiftsPage = () => {
     }
   }, [companyId]);
 
-  const handleOpenShiftModal = (locationId: string, date: string) => {
+  const handleOpenShiftModal = (locationId: string, date: string, day: string) => {
     console.log({ locationId, date });
     setModalLocationId(locationId);
     setModalInitialDate(date);
+    setModalInitialDay(day);
     setIsShiftModalOpen(true);
   };
 
   const handleCloseShiftModal = () => {
     setIsShiftModalOpen(false);
     setModalInitialDate('');
+    setModalInitialDay('');
     setModalLocationId('');
   };
 
   const handleCreateShift = async (shiftData: ShiftForm) => {
     try {
+      console.log('Creating shift with data:', shiftData);
       setIsLoading(true);
       await api.shift.post.create(shiftData);
       await fetchShiftsAndEmployees();
@@ -79,6 +84,15 @@ const ShiftsPage = () => {
       console.error('Failed to create shift:', error);
     } finally {
       setIsLoading(false);
+    }
+  };
+
+  const handleDeleteShift = async (assignmentId: string) => {
+    try {
+      await api.shift.delete(assignmentId);
+      fetchShiftsAndEmployees();
+    } catch (error) {
+      console.error('Error deleting shift:', error);
     }
   };
 
@@ -117,6 +131,7 @@ const ShiftsPage = () => {
             <ShiftScheduler
               locations={locationsShifts}
               onOpenShiftModal={handleOpenShiftModal}
+              onDelete={handleDeleteShift}
             />
           )}
         </Card>
@@ -129,6 +144,7 @@ const ShiftsPage = () => {
         companyId={companyId}
         locationId={modalLocationId}
         initialDate={modalInitialDate}
+        initialDay={modalInitialDay}
         shift={undefined}
         locations={locationsShifts}
       />

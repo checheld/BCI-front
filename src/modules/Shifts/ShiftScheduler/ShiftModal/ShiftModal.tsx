@@ -19,13 +19,14 @@ import { toast } from 'react-toastify';
 import { useForm, Controller, type SubmitHandler } from 'react-hook-form';
 import { type Ishift } from '@/services/api/shift/shift.types';
 import { type Iemployee } from '@/services/api/employee/employee.types';
-import { type LocationShift } from '@/types/location';
+import { type LocationShift } from '@/types/shift';
 
 type ShiftForm = {
   name: string;
   employeeId: string;
   locationId: string;
   date: string;
+  dayOfWeek: string;
   startTime: string;
   endTime: string;
 };
@@ -39,6 +40,7 @@ type ShiftModalProps = {
   companyId: string;
   locationId: string;
   initialDate?: string | undefined;
+  initialDay?: string | undefined;
   locations: LocationShift[];
 };
 
@@ -51,6 +53,7 @@ const ShiftModal: React.FC<ShiftModalProps> = ({
   companyId,
   locationId,
   initialDate,
+  initialDay,
   locations,
 }) => {
   const {
@@ -64,6 +67,7 @@ const ShiftModal: React.FC<ShiftModalProps> = ({
       employeeId: '',
       locationId,
       date: initialDate ?? '',
+      dayOfWeek: initialDay ?? '',
       startTime: '',
       endTime: '',
     },
@@ -78,6 +82,7 @@ const ShiftModal: React.FC<ShiftModalProps> = ({
         employeeId: shift.employeeId,
         locationId: shift.locationId,
         date: shift.date ? format(new Date(shift.date), 'yyyy-MM-dd') : '',
+        dayOfWeek: shift.date ? format(new Date(shift.date), 'EEEE') : '',
         startTime: shift.startTime ? format(new Date(shift.startTime), 'HH:mm') : '',
         endTime: shift.endTime ? format(new Date(shift.endTime), 'HH:mm') : '',
       });
@@ -87,6 +92,7 @@ const ShiftModal: React.FC<ShiftModalProps> = ({
         employeeId: '',
         locationId,
         date: initialDate ?? '',
+        dayOfWeek: initialDay ?? '',
         startTime: '',
         endTime: '',
       });

@@ -6,16 +6,17 @@ import * as styled from './ShiftSchedulerStyles';
 import {
   type AssignedShift, type ScheduleData, type DayInfo,
   type LocationShift, type DropResult,
-} from '@/types/location';
+} from '@/types/shift';
 import api from '@/services/api/admin';
 import getCurrentWeekFormatted from '@/utils/generateWeek';
 
 type ShiftSchedulerProps = {
   locations: LocationShift[];
-  onOpenShiftModal: (locationId: string, date: string) => void;
+  onOpenShiftModal: (locationId: string, date: string, day: string) => void;
+  onDelete: (assignmentId: string) => void;
 };
 
-const ShiftScheduler: React.FC<ShiftSchedulerProps> = React.memo(({ locations, onOpenShiftModal }) => {
+const ShiftScheduler: React.FC<ShiftSchedulerProps> = React.memo(({ locations, onOpenShiftModal, onDelete }) => {
   const [schedule, setSchedule] = React.useState<ScheduleData>({});
   const [weekDays, setWeekDays] = React.useState<DayInfo[]>([]);
 
@@ -91,10 +92,12 @@ const ShiftScheduler: React.FC<ShiftSchedulerProps> = React.memo(({ locations, o
     try {
       const parsedDestDate = parseISO(destDate);
       const formattedDestDateForApi = format(parsedDestDate, 'yyyy-MM-dd');
+      const dayOfWeek = format(parsedDestDate, 'EEE').toUpperCase();
       await api.shift.put.update({
         id: draggableId,
         locationId: destLocationId,
         date: formattedDestDateForApi,
+        dayOfWeek,
       });
       console.log(`Shift ${draggableId} updated successfully on the backend.`);
     } catch (error: any) {
@@ -122,6 +125,7 @@ const ShiftScheduler: React.FC<ShiftSchedulerProps> = React.memo(({ locations, o
               days={weekDays}
               shifts={schedule[location.id] || {}}
               onOpenShiftModal={onOpenShiftModal}
+              onDelete={onDelete}
             />
           ))}
         </styled.ScheduleWrapper>

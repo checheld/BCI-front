@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { format, parseISO } from 'date-fns';
 import {
   Box,
   CircularProgress,
@@ -25,17 +26,6 @@ import {
   type ClockList,
 } from '@/types/clockList';
 
-const formatTime = (timeString: string | Date) => {
-  const date = typeof timeString === 'string' ? new Date(timeString) : timeString;
-
-  if (Number.isNaN(date.getTime())) {
-    console.error('Invalid date:', timeString);
-    return 'Invalid Date';
-  }
-
-  return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-};
-
 const ClockListPage = () => {
   const { company } = useAdminStore();
   const [isLoading, setIsLoading] = React.useState(true);
@@ -50,7 +40,7 @@ const ClockListPage = () => {
       const shifts = await api.shift.get.byCompany(companyId);
       const options = shifts.map(shift => ({
         value: shift.id,
-        label: `${shift.name} (${formatTime(shift.startTime)} - ${formatTime(shift.endTime)})`,
+        label: `${shift.name} (${shift.dayOfWeek}: ${shift.startTime} - ${shift.endTime})`,
       }));
       setShiftOptions(options);
     } catch (error) {

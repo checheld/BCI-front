@@ -1,4 +1,5 @@
 import * as React from 'react';
+import Image from 'next/image';
 import { useRouter } from 'next/router';
 import * as Styled from './TopbarStyles';
 import { NavbarIcon } from '@/components/icons';
@@ -22,7 +23,9 @@ const Topbar = ({ children, title, onMenuClick }: TopbarProps) => {
       <Styled.MenuButton onClick={onMenuClick}>
         <NavbarIcon />
       </Styled.MenuButton>
-      <Styled.Title>{title}</Styled.Title>
+      <Styled.LogoWrapper>
+        <Image src='/logo-complete.svg' alt='Logo' width={180} height={60} />
+      </Styled.LogoWrapper>
       <Styled.Actions>
         {children}
         <Styled.LogoutButton variant='outlined' onClick={logout}>

@@ -5,20 +5,27 @@ import {
 } from '@mui/material';
 import ChatBubbleOutlineIcon from '@mui/icons-material/ChatBubbleOutline';
 import AccessTimeIcon from '@mui/icons-material/AccessTime';
+import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
 import { differenceInMinutes } from 'date-fns';
 import * as styled from './ShiftCardStyles';
-import { type AssignedShift } from '@/types/location';
+import { type AssignedShift } from '@/types/shift';
 import { timeStringToDate } from '@/utils/timeStringToDate';
 
 type ShiftCardProps = {
   shift: AssignedShift;
   index: number;
+  onDelete: (assignmentId: string) => void;
 };
 
-const ShiftCard = ({ shift, index }: ShiftCardProps) => {
+const ShiftCard = ({ shift, index, onDelete }: ShiftCardProps) => {
   const handleEdit = () => {
     // TODO: Implement shift editing logic (e.g., open a modal)
     console.log('Editing shift:', shift);
+  };
+
+  const handleInternalDelete = (event: React.MouseEvent) => {
+    event.stopPropagation();
+    onDelete(shift.assignmentId);
   };
 
   const openWhatsApp = (phoneNumber: string | undefined) => {
@@ -73,6 +80,9 @@ const ShiftCard = ({ shift, index }: ShiftCardProps) => {
                 {`${hours}h ${minutes}m`}
               </Typography>
             </styled.TimeInfo>
+            <IconButton onClick={handleInternalDelete} aria-label='delete shift' size='small'>
+              <DeleteOutlineIcon />
+            </IconButton>
             <styled.OnTimeInfo>
               <Typography variant='caption'>
                 {'On-time: 25m'}

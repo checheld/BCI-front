@@ -1,6 +1,26 @@
 import { createTheme } from '@mui/material/styles';
 import '@fontsource/roboto';
 
+type ThemeSc = {
+  colors: {
+    main: string;
+    mainLight: string;
+    secondary: string;
+    text: string;
+    background: string;
+  };
+};
+
+export const themeSc: ThemeSc = {
+  colors: {
+    main: '#1f2937',
+    mainLight: '#75859d',
+    secondary: '#0f6f01',
+    text: '#1f2937',
+    background: '#f0f2f5',
+  },
+};
+
 /* eslint-disable @typescript-eslint/naming-convention */
 const theme = createTheme({
   palette: {

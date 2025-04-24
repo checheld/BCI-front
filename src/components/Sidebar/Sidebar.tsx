@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { ListItemIcon } from '@mui/material';
 import * as styled from './SidebarStyles';
 import type { Route } from '@/config/constants';
 
@@ -27,6 +28,11 @@ const Sidebar = ({
           {routes.map(route => (
             <li key={route.label}>
               <styled.NavItem href={route.path} onClick={onClose}>
+                {route.icon && (
+                  <styled.StyledListItemIcon>
+                    <route.icon fontSize='small' />
+                  </styled.StyledListItemIcon>
+                )}
                 {route.label}
               </styled.NavItem>
             </li>

@@ -10,6 +10,7 @@ const TasksPage = () => (
         name='robots'
         content='nofollow, noindex, noimageindex, noarchive, nosnippet'
       />
+      <link rel='icon' href='/favicon.ico' />
     </Head>
     <ClockList />
   </PrivateViews>

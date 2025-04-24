@@ -6,17 +6,18 @@ import AccessTimeIcon from '@mui/icons-material/AccessTime';
 import { differenceInMinutes } from 'date-fns';
 import ShiftCard from '../ShiftCard/ShiftCard';
 import * as styled from './LocationRowStyles';
-import { type Location, type AssignedShift, type DayInfo } from '@/types/location';
+import { type Location, type AssignedShift, type DayInfo } from '@/types/shift';
 import { timeStringToDate } from '@/utils/timeStringToDate';
 
 type LocationRowProps = {
   location: Location;
   days: DayInfo[];
   shifts: Record<string, AssignedShift[]>;
-  onOpenShiftModal: (locationId: string, date: string) => void;
+  onOpenShiftModal: (locationId: string, date: string, day: string) => void;
+  onDelete: (assignmentId: string) => void;
 };
 
-const LocationRow: React.FC<LocationRowProps> = React.memo(({ location, days, shifts, onOpenShiftModal }) => {
+const LocationRow: React.FC<LocationRowProps> = React.memo(({ location, days, shifts, onOpenShiftModal, onDelete }) => {
   const totalMinutes = days.reduce((sum, day) => {
     const dayShifts = shifts[day.formattedDate] || [];
     const dayTotalMinutes = dayShifts.reduce((shiftSum, shift) => {
@@ -69,13 +70,14 @@ const LocationRow: React.FC<LocationRowProps> = React.memo(({ location, days, sh
                     key={shift.assignmentId}
                     shift={shift}
                     index={index}
+                    onDelete={onDelete}
                   />
                 ))}
                 {provided.placeholder}
                 {dayShifts.length === 0 && !snapshot.isDraggingOver && (
                   <IconButton
                     onClick={() => {
-                      onOpenShiftModal(location.id, day.formattedDate);
+                      onOpenShiftModal(location.id, day.formattedDate, day.day);
                     }}
                     aria-label='add new shift'
                   >

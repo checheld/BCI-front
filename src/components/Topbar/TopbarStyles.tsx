@@ -1,19 +1,21 @@
 import Button from '@mui/material/Button';
 import styled from 'styled-components';
+import { themeSc } from '@/theme';
 
 export const TopbarContainer = styled.div`
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
-  background-color: #1f2937;
-  color: white;
+  background-color: ${themeSc.colors.background};
+  color: ${themeSc.colors.main};
   padding: 0.4rem 0.8rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
   z-index: 100;
-  box-shadow: 0px 0.4rem 0.8rem rgba(0, 0, 0, 0.2); 
+  box-shadow: 0px 0.4rem 0.8rem rgba(0, 0, 0, 0.1); 
+  border-bottom: solid;
 
   @media (max-width: 768px) {
     padding: 0.8rem;
@@ -24,7 +26,7 @@ export const MenuButton = styled(Button)`
   background: none;
   border: none;
   cursor: pointer;
-  color: white;
+  color: ${themeSc.colors.main};
   font-size: 1.2rem;
   display: flex;
   align-items: center;
@@ -35,7 +37,7 @@ export const MenuButton = styled(Button)`
   }
 
   &:hover {
-    color: #aaa;
+    color: ${themeSc.colors.mainLight};
   }
 
   @media (max-width: 768px) {
@@ -47,7 +49,6 @@ export const MenuButton = styled(Button)`
 `;
 
 export const Title = styled.h2`
-  flex-grow: 1;
   text-align: center;
   font-size: 1.6rem;
   font-weight: bold;
@@ -57,20 +58,27 @@ export const Title = styled.h2`
   }
 `;
 
+export const LogoWrapper = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+`;
+
 export const Actions = styled.div`
   display: flex;
   align-items: center;
   gap: 0.8rem; 
-  flex-grow: 0.5;
+  flex-grow: 0.01;
 `;
 
 export const LogoutButton = styled(Button)`
-  border-color: white;
-  color: white;
+  border-color: ${themeSc.colors.main};
+  color: ${themeSc.colors.main};
 
   &:hover {
-    border-color: #aaa;
-    color: #aaa;
+    border-color:  ${themeSc.colors.mainLight};
+    color: ${themeSc.colors.mainLight};
   }
 
   @media (max-width: 768px) {

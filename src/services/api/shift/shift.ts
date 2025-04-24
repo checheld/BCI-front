@@ -33,6 +33,7 @@ export const createShift = async ({
   locationId,
   name,
   date,
+  dayOfWeek,
   startTime,
   endTime,
   companyId,
@@ -41,6 +42,7 @@ export const createShift = async ({
   employeeId: string;
   locationId: string;
   date: string;
+  dayOfWeek: string;
   startTime: Date;
   endTime: Date;
   companyId: string;
@@ -50,6 +52,7 @@ export const createShift = async ({
     employee_id: employeeId,
     location_id: locationId,
     date,
+    day_of_week: dayOfWeek,
     start_time: startTime,
     end_time: endTime,
     company_id: companyId,
@@ -62,6 +65,7 @@ export const updateShift = async ({
   employeeId,
   locationId,
   date,
+  dayOfWeek,
   startTime,
   endTime,
   companyId,
@@ -70,6 +74,7 @@ export const updateShift = async ({
   employeeId?: string;
   locationId: string;
   date: string;
+  dayOfWeek: string;
   startTime?: string;
   endTime?: string;
   companyId?: string;
@@ -78,6 +83,7 @@ export const updateShift = async ({
     employee_id: employeeId,
     location_id: locationId,
     date,
+    day_of_week: dayOfWeek,
     start_time: startTime,
     end_time: endTime,
     company_id: companyId,

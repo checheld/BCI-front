@@ -1,4 +1,5 @@
 import * as clockList from '../clockList/clockList';
+import * as place from '../place/place';
 import * as auth from '../auth/auth';
 import * as company from '../company/company';
 import * as employee from '../employee/employee';
@@ -31,6 +32,20 @@ const admin = {
       update: employee.updateEmployee,
     },
     delete: employee.deleteEmployee,
+  },
+  place: {
+    get: {
+      list: place.getPlaces,
+      byId: place.getPlaceById,
+      byCompany: place.getPlacesByCompany,
+    },
+    post: {
+      create: place.createPlace,
+    },
+    put: {
+      update: place.updatePlace,
+    },
+    delete: place.deletePlace,
   },
   clockList: {
     get: {

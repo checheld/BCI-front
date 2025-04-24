@@ -3,9 +3,10 @@ export type IshiftResponse = {
   name: string;
   employee_id: string;
   location_id: string;
-  date: Date;
-  start_time: Date;
-  end_time: Date;
+  date: string;
+  day_of_week: string;
+  start_time: string;
+  end_time: string;
   company_id: string;
   created_at: Date;
   updated_at: Date;
@@ -16,9 +17,10 @@ export type Ishift = {
   name: string;
   employeeId: string;
   locationId: string;
-  date: Date;
-  startTime: Date;
-  endTime: Date;
+  date: string;
+  dayOfWeek: string;
+  startTime: string;
+  endTime: string;
   companyId: string;
   createdAt: Date;
   updatedAt: Date;
