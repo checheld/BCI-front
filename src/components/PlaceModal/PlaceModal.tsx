@@ -119,7 +119,7 @@ const PlaceModal = ({ isOpen, onClose, onSubmit, initialData }: PlaceModalProps)
                 variant='outlined'
                 style={{ marginTop: '0.8rem' }}
               >
-                {ButtonStateType.GoToMaps ? 'Go to Google Maps' : 'Paste Google Maps Link'}
+                {buttonState===ButtonStateType.GoToMaps ? 'Go to Google Maps' : 'Paste Google Maps Link'}
                 {hasLocation ? (
                   <styled.CheckCircleIcon fontSize='small' />
                 ) : (
