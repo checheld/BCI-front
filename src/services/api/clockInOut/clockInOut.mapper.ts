@@ -1,4 +1,3 @@
-import { crmUrl } from '../RequestAxios/RequestAxiosPublic';
 import { type IClockInOutResponse, type IClockInOut, type IClockInOutFull } from './clockInOut.types';
 import { convertKeysToCamelCase } from '@/services/utils/convertKeysToCamelCase';
 
@@ -12,7 +11,7 @@ export const unpackClockInOutsResponse = (data: IClockInOutResponse[]): IClockIn
       phoneNumber: item.phone_number,
       lat: item.lat,
       lng: item.lng,
-      selfieUrl: `${crmUrl}${item.selfie_url}`,
+      selfieUrl: item.selfie_url,
       inOutType: item.in_out_type,
       createdAt: item.created_at,
       createdOn: item.created_on,
