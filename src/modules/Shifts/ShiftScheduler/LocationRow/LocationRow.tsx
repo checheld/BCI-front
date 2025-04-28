@@ -74,12 +74,13 @@ const LocationRow: React.FC<LocationRowProps> = React.memo(({ location, days, sh
                   />
                 ))}
                 {provided.placeholder}
-                {dayShifts.length === 0 && !snapshot.isDraggingOver && (
+                {!snapshot.isDraggingOver && (
                   <IconButton
                     onClick={() => {
                       onOpenShiftModal(location.id, day.formattedDate, day.day);
                     }}
                     aria-label='add new shift'
+                    sx={{ mt: dayShifts.length > 0 ? 1 : 0 }} // Add margin top if shifts exist
                   >
                     <AddIcon fontSize='large' />
                   </IconButton>
