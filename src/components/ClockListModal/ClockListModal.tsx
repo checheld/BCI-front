@@ -9,7 +9,7 @@ import {
   type ClockListModalProps,
 } from './ClockListModal.types';
 
-const MAX_ITEM_LENGTH = 24;
+const maxItemLength = 24;
 
 const ClockListModal = ({ isOpen, onClose, onSubmit, initialData, shiftOptions }: ClockListModalProps) => {
   const [formData, setFormData] = React.useState<ClockListFormData>({
@@ -56,7 +56,7 @@ const ClockListModal = ({ isOpen, onClose, onSubmit, initialData, shiftOptions }
   }, []);
 
   const handleItemChange = React.useCallback((index: number, value: string) => {
-    if (value.length <= MAX_ITEM_LENGTH) {
+    if (value.length <= maxItemLength) {
       const newItems = formData.items.map((item, i) => (i === index ? { ...item, label: value } : item));
       updateFormData({ items: newItems });
 
@@ -64,7 +64,7 @@ const ClockListModal = ({ isOpen, onClose, onSubmit, initialData, shiftOptions }
         inputRefs.current[index]?.focus();
       }, 0);
     } else {
-      toast.warn(`The item cannot be longer than ${MAX_ITEM_LENGTH} characters.`);
+      toast.warn(`The item cannot be longer than ${maxItemLength} characters.`);
     }
   }, [formData.items]);
 
@@ -82,9 +82,9 @@ const ClockListModal = ({ isOpen, onClose, onSubmit, initialData, shiftOptions }
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
-    const hasInvalidItems = formData.items.some(item => item.label.length > MAX_ITEM_LENGTH);
+    const hasInvalidItems = formData.items.some(item => item.label.length > maxItemLength);
     if (hasInvalidItems) {
-      toast.error(`Please make sure all items have a maximum of ${MAX_ITEM_LENGTH} characters.`);
+      toast.error(`Please make sure all items have a maximum of ${maxItemLength} characters.`);
       return;
     }
 
@@ -188,7 +188,7 @@ const ClockListModal = ({ isOpen, onClose, onSubmit, initialData, shiftOptions }
                     }}
                     placeholder='Item label'
                     required
-                    maxLength={MAX_ITEM_LENGTH}
+                    maxLength={maxItemLength}
                   />
                   <IconButton
                     onClick={() => {
