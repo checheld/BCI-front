@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { toast } from 'react-toastify';
 import AddIcon from '@mui/icons-material/Add';
 import RemoveIcon from '@mui/icons-material/RemoveCircleOutlineOutlined';
 import IconButton from '@mui/material/IconButton';
@@ -7,6 +8,8 @@ import {
   type ClockListFormData,
   type ClockListModalProps,
 } from './ClockListModal.types';
+
+const maxItemLength = 24;
 
 const ClockListModal = ({ isOpen, onClose, onSubmit, initialData, shiftOptions }: ClockListModalProps) => {
   const [formData, setFormData] = React.useState<ClockListFormData>({
@@ -53,12 +56,16 @@ const ClockListModal = ({ isOpen, onClose, onSubmit, initialData, shiftOptions }
   }, []);
 
   const handleItemChange = React.useCallback((index: number, value: string) => {
-    const newItems = formData.items.map((item, i) => (i === index ? { ...item, label: value } : item));
-    updateFormData({ items: newItems });
+    if (value.length <= maxItemLength) {
+      const newItems = formData.items.map((item, i) => (i === index ? { ...item, label: value } : item));
+      updateFormData({ items: newItems });
 
-    setTimeout(() => {
-      inputRefs.current[index]?.focus();
-    }, 0);
+      setTimeout(() => {
+        inputRefs.current[index]?.focus();
+      }, 0);
+    } else {
+      toast.warn(`The item cannot be longer than ${maxItemLength} characters.`);
+    }
   }, [formData.items]);
 
   const addItem = React.useCallback(() => {
@@ -74,6 +81,13 @@ const ClockListModal = ({ isOpen, onClose, onSubmit, initialData, shiftOptions }
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+
+    const hasInvalidItems = formData.items.some(item => item.label.length > maxItemLength);
+    if (hasInvalidItems) {
+      toast.error(`Please make sure all items have a maximum of ${maxItemLength} characters.`);
+      return;
+    }
+
     onSubmit(formData);
     setFormData({
       companyId: initialData?.companyId ?? '',
@@ -174,6 +188,7 @@ const ClockListModal = ({ isOpen, onClose, onSubmit, initialData, shiftOptions }
                     }}
                     placeholder='Item label'
                     required
+                    maxLength={maxItemLength}
                   />
                   <IconButton
                     onClick={() => {
