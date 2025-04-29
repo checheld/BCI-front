@@ -80,10 +80,13 @@ const Employees = () => {
 
   const handleEditChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
-    setEditingEmployeeData(prevData => ({
-      ...prevData,
-      [name]: value,
-    }));
+    setEditingEmployeeData(prevData => {
+      if (name === 'phoneNumber') {
+        return { ...prevData, [name]: value.replaceAll(/\D/g, '') };
+      }
+
+      return { ...prevData, [name]: value };
+    });
   };
 
   const handleSave = async (id: string) => {
@@ -105,10 +108,13 @@ const Employees = () => {
 
   const handleNewEmployeeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
-    setNewEmployee(prevData => ({
-      ...prevData,
-      [name]: value,
-    }));
+    setNewEmployee(prevData => {
+      if (name === 'phoneNumber') {
+        return { ...prevData, [name]: value.replaceAll(/\D/g, '') };
+      }
+
+      return { ...prevData, [name]: value };
+    });
   };
 
   const handleCreate = async () => {
@@ -183,6 +189,14 @@ const Employees = () => {
                   variant='outlined'
                   size='small'
                   type='number'
+                  onPaste={e => {
+                    const pastedData = e.clipboardData.getData('text');
+                    if (/\D/.test(pastedData)) {
+                      e.preventDefault();
+                      const numericPastedData = pastedData.replaceAll(/\D/g, '');
+                      setNewEmployee(prev => ({ ...prev, phoneNumber: numericPastedData }));
+                    }
+                  }}
                 />
               </Grid>
               <Grid item xs={3} sx={{ display: 'flex', alignItems: 'center' }}>
@@ -250,6 +264,14 @@ const Employees = () => {
                             value={editingEmployeeData.phoneNumber}
                             onChange={handleEditChange}
                             variant='standard'
+                            onPaste={e => {
+                              const pastedData = e.clipboardData.getData('text');
+                              if (/\D/.test(pastedData)) {
+                                e.preventDefault();
+                                const numericPastedData = pastedData.replaceAll(/\D/g, '');
+                                setNewEmployee(prev => ({ ...prev, phoneNumber: numericPastedData }));
+                              }
+                            }}
                           />
                         ) : (
                           employee.phoneNumber
