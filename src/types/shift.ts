@@ -17,6 +17,34 @@ export type LocationShift = {
   shifts: ShiftData[];
 };
 
+
+ export interface ClockInOutData {
+  _id: string;
+  timestamp: string;
+  time?: string; // Added time property
+  phone_number: string;
+  lat: string;
+  lng: string;
+  selfie_url?: string;
+  in_out_type: 'In' | 'Out';
+  task?: string;
+  location_id: string;
+  shift_id: string;
+  created_at: string;
+  created_on: number;
+  origin: 'WSP' | 'Manual';
+  company_id: string;
+  employee_id: string;
+  differenceMinutes?: number;
+  updated_at: string;
+ }
+
+ export interface InOutRegister {
+  clock_in?: ClockInOutData;
+  clock_out?: ClockInOutData;
+ }
+
+
 export type AssignedShift = {
   assignmentId: string;
   staffId: string;
@@ -27,7 +55,8 @@ export type AssignedShift = {
   employeeId: string;
   employeeName: string;
   phoneNumber: string;
-
+  clockIn?: ClockInOutData;
+  clockOut?: ClockInOutData;
 };
 
 export type Location = {
@@ -91,6 +120,7 @@ export type ShiftData = {
   companyId: CompanyInfo;
   createdAt: string;
   updatedAt: string;
+  inoutRegister: InOutRegister[];
 };
 
 export type ShiftDataArray = ShiftData[];

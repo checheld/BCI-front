@@ -5,7 +5,8 @@ import LocationRow from './LocationRow/LocationRow';
 import * as styled from './ShiftSchedulerStyles';
 import {
   type AssignedShift, type ScheduleData, type DayInfo,
-  type LocationShift, type DropResult,
+  type LocationShift, type DropResult, type ClockInOutData, 
+  type InOutRegister,
 } from '@/types/shift';
 import api from '@/services/api/admin';
 import getCurrentWeekFormatted from '@/utils/generateWeek';
@@ -33,6 +34,17 @@ const ShiftScheduler: React.FC<ShiftSchedulerProps> = React.memo(({ locations, o
       if (location.shifts && location.shifts.length > 0) {
         initialSchedule[location._id] = {};
         for (const shift of location.shifts) {
+
+          let inOutRegister: InOutRegister = {};
+          let clockIn:any = {}
+          let clockOut:any = {}
+
+          if(shift.inoutRegister && shift.inoutRegister.length > 0){
+            inOutRegister = shift.inoutRegister[0]
+            clockIn = inOutRegister.clock_in ?? {}
+            clockOut = inOutRegister.clock_out ?? {}
+          }
+          
           const formattedDate: string = format(parseISO(shift.date), 'yyyy-MM-dd');
           const assignedShift: AssignedShift = {
             assignmentId: shift.id,
@@ -44,7 +56,10 @@ const ShiftScheduler: React.FC<ShiftSchedulerProps> = React.memo(({ locations, o
             employeeId: shift.employeeId?._id,
             employeeName: `${shift.employeeId?.first_name} ${shift.employeeId?.last_name}`,
             phoneNumber: shift.employeeId?.phone_number,
+            clockIn: clockIn,
+            clockOut: clockOut,
           };
+          
           initialSchedule[location._id][formattedDate] ||= [];
           initialSchedule[location._id][formattedDate].push(assignedShift);
         }

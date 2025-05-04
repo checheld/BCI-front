@@ -1,30 +1,37 @@
 import * as React from 'react';
-import { Draggable } from 'react-beautiful-dnd';
-import {
+ import { Draggable } from 'react-beautiful-dnd';
+ import {
   Avatar, Typography, IconButton,
-} from '@mui/material';
-import ChatBubbleOutlineIcon from '@mui/icons-material/ChatBubbleOutline';
-import AccessTimeIcon from '@mui/icons-material/AccessTime';
-import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
-import { differenceInMinutes } from 'date-fns';
-import * as styled from './ShiftCardStyles';
-import { type AssignedShift } from '@/types/shift';
-import { timeStringToDate } from '@/utils/timeStringToDate';
+  Menu, MenuItem,
+ } from '@mui/material';
+ import ChatBubbleOutlineIcon from '@mui/icons-material/ChatBubbleOutline';
+ import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
+ import AccessTimeIcon from '@mui/icons-material/AccessTime';
+ import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
+ import VisibilityIcon from '@mui/icons-material/Visibility';
 
-type ShiftCardProps = {
+ import { differenceInMinutes } from 'date-fns';
+ import * as styled from './ShiftCardStyles';
+ import { type AssignedShift } from '@/types/shift';
+ import { timeStringToDate } from '@/utils/timeStringToDate';
+ import moment from 'moment';
+
+ type ShiftCardProps = {
   shift: AssignedShift;
   index: number;
   onDelete: (assignmentId: string) => void;
+  companyTimezone: string;
 };
 
-const ShiftCard = ({ shift, index, onDelete }: ShiftCardProps) => {
+const ShiftCard = ({ shift, index, onDelete, companyTimezone }: ShiftCardProps) => {
   const handleEdit = () => {
     // TODO: Implement shift editing logic (e.g., open a modal)
     console.log('Editing shift:', shift);
   };
 
-  const handleInternalDelete = (event: React.MouseEvent) => {
+  const handleInternalDelete = (event: React.MouseEvent<HTMLElement>) => {
     event.stopPropagation();
+    handleMenuClose();
     onDelete(shift.assignmentId);
   };
 
@@ -35,12 +42,67 @@ const ShiftCard = ({ shift, index, onDelete }: ShiftCardProps) => {
     }
   };
 
-  // Calculate the difference in hours and minutes
+
+  const handleViewMore = () => {
+    console.log('View more for shift:', shift);
+    // TODO: Implement view more logic (e.g., open a detailed view modal)
+  };
+
+  const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
+  const openMenu = Boolean(anchorEl);
+  const handleMenuClick = (event: React.MouseEvent<HTMLElement>) => {
+    setAnchorEl(event.currentTarget);
+  };
+  const handleMenuClose = () => {
+    setAnchorEl(null);
+  };
+
+
+  // Calculate the difference in hours and minutes for the shift duration
   const startTimeDate = timeStringToDate(shift.startTime);
   const endTimeDate = timeStringToDate(shift.endTime);
   const totalMinutes = differenceInMinutes(endTimeDate, startTimeDate);
   const hours = Math.floor(totalMinutes / 60);
   const minutes = totalMinutes % 60;
+
+  const today = moment().format('YYYY-MM-DD');
+  const shiftDate = moment(shift.date).format('YYYY-MM-DD');
+  const isTodayOrEarlier = moment(shiftDate).isSameOrBefore(today);
+
+  let status: 'late' | 'clockin' | 'ontime' | null = null;
+  let onTimeDifferenceText: string | null = null;
+  const clockIn:any = shift.clockIn
+  const clockOut:any = shift.clockOut
+  console.log({ clockIn })
+
+
+  if (isTodayOrEarlier && shift.clockIn &&  Object.keys(clockIn).length > 0) {
+
+    if (!clockIn) {
+      status = 'late';
+    } else if (clockIn && !clockOut) {
+      status = 'clockin';
+      if (clockIn.differenceMinutes > 0) {
+        onTimeDifferenceText = `Late: ${clockIn.differenceMinutes}m`;
+      } else {
+        onTimeDifferenceText = `On-time: ${Math.abs(clockIn.differenceMinutes)}m`;
+      }
+    } else if (clockIn && clockOut) {
+      status = 'ontime';
+      const clockInDiff = clockIn.differenceMinutes;
+      const clockOutDiff = clockOut.differenceMinutes;
+
+      if (clockInDiff > 0) {
+        onTimeDifferenceText = `Clock In Late: ${clockInDiff}m`;
+      } else if (clockOutDiff < 0) {
+        onTimeDifferenceText = `Clock Out Early: ${Math.abs(clockOutDiff)}m`;
+      } else {
+        onTimeDifferenceText = 'On-time';
+      }
+    }
+  } else if (isTodayOrEarlier && (!shift.clockOut)) {
+    status = 'late';
+  }
 
   return (
     <Draggable draggableId={shift.assignmentId} index={index}>
@@ -50,12 +112,17 @@ const ShiftCard = ({ shift, index, onDelete }: ShiftCardProps) => {
           {...provided.draggableProps}
           {...provided.dragHandleProps}
           isDragging={snapshot.isDragging as boolean}
-          style={provided.draggableProps.style as React.CSSProperties}
+          style={{
+            ...provided.draggableProps.style as React.CSSProperties,
+            backgroundColor: snapshot.isDragging ? '#a5d6a7' : (status === 'late' ? '#ffcdd2' : '#e8f5e9'),
+            color: status === 'late' ? '#b71c1c' : '#1b5e20',
+            border: `1px solid ${status === 'late' ? '#ef9a9a' : '#a5d6a7'}`,
+          }}
           onClick={handleEdit}
         >
           <styled.Header>
             <styled.AvatarContainer>
-              <Avatar sx={{ width: '3rem', height: '3rem', mr: '0.4rem' }}>
+              <Avatar sx={{ width: '3rem', height: '3rem', mr: '0.4rem', backgroundColor: status === 'late' ? '#f44336' : undefined }}>
                 {shift.employeeName ? shift.employeeName.charAt(0).toUpperCase() : 'S'}
               </Avatar>
             </styled.AvatarContainer>
@@ -67,11 +134,31 @@ const ShiftCard = ({ shift, index, onDelete }: ShiftCardProps) => {
                 {shift.employeeName || 'Shift'}
               </Typography>
             </styled.InfoContainer>
-            <IconButton onClick={() => {
-              openWhatsApp(shift.phoneNumber);
-            }} aria-label='chat with employee' size='small'>
-              <ChatBubbleOutlineIcon />
+            <IconButton onClick={handleMenuClick} aria-label='chat with employee' size='small' disabled={!shift.phoneNumber}>
+              <MoreHorizIcon />
             </IconButton>
+            <Menu
+              id={`shift-menu-${shift.assignmentId}`}
+              anchorEl={anchorEl}
+              open={openMenu}
+              onClose={handleMenuClose}
+              MenuListProps={{
+                'aria-labelledby': 'basic-button',
+              }}
+            >
+              <MenuItem onClick={() => { handleMenuClose(); openWhatsApp(shift.phoneNumber); }} disabled={!shift.phoneNumber}>
+                <ChatBubbleOutlineIcon sx={{ mr: 1 }} />
+                Message
+              </MenuItem>
+              <MenuItem onClick={() => { handleMenuClose(); handleViewMore(); }}>
+                <VisibilityIcon sx={{ mr: 1 }} />
+                View more
+              </MenuItem>
+              <MenuItem onClick={handleInternalDelete}>
+                <DeleteOutlineIcon sx={{ mr: 1 }} />
+                Delete
+              </MenuItem>
+            </Menu>
           </styled.Header>
           <styled.Footer>
             <styled.TimeInfo>
@@ -84,8 +171,8 @@ const ShiftCard = ({ shift, index, onDelete }: ShiftCardProps) => {
               <DeleteOutlineIcon />
             </IconButton>
             <styled.OnTimeInfo>
-              <Typography variant='caption'>
-                {'On-time: 25m'}
+              <Typography variant='caption' sx={{ color: status === 'late' ? '#b71c1c' : (onTimeDifferenceText?.startsWith('Late') ? '#f44336' : (onTimeDifferenceText?.startsWith('Clock Out Early') ? '#f44336' : '#1b5e20')) }}>
+                {status === 'late' ? 'No Clock-in' : status === 'clockin' ? onTimeDifferenceText : status === 'ontime' ? onTimeDifferenceText : ''}
               </Typography>
             </styled.OnTimeInfo>
           </styled.Footer>
