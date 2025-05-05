@@ -83,7 +83,7 @@ const ShiftModal: React.FC<ShiftModalProps> = ({
         locationId: shift.locationId,
         date: shift.date ? format(new Date(shift.date), 'yyyy-MM-dd') : '',
         dayOfWeek: shift.date ? format(new Date(shift.date), 'EEEE') : '',
-        startTime: shift.startTime ??  '',
+        startTime: shift.startTime ?? '',
         endTime: shift.endTime ?? '',
       });
     } else {
@@ -125,7 +125,7 @@ const ShiftModal: React.FC<ShiftModalProps> = ({
     return true;
   };
 
-  console.log({ shift })
+  console.log({ shift });
   return (
     <Modal
       open={open}

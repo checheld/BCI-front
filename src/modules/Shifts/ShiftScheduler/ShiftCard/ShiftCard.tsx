@@ -1,39 +1,44 @@
 import * as React from 'react';
- import { Draggable } from 'react-beautiful-dnd';
- import {
+import { Draggable } from 'react-beautiful-dnd';
+import {
   Avatar, Typography, IconButton,
   Menu, MenuItem,
- } from '@mui/material';
- import ChatBubbleOutlineIcon from '@mui/icons-material/ChatBubbleOutline';
- import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
- import AccessTimeIcon from '@mui/icons-material/AccessTime';
- import AccessTimeFilledIcon from '@mui/icons-material/AccessTimeFilled';
- import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
-  import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
- import VisibilityIcon from '@mui/icons-material/Visibility';
- import TimelapseIcon from '@mui/icons-material/Timelapse';
+} from '@mui/material';
+import ChatBubbleOutlineIcon from '@mui/icons-material/ChatBubbleOutline';
+import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
+import AccessTimeIcon from '@mui/icons-material/AccessTime';
+import AccessTimeFilledIcon from '@mui/icons-material/AccessTimeFilled';
+import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
+import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
+import VisibilityIcon from '@mui/icons-material/Visibility';
+import TimelapseIcon from '@mui/icons-material/Timelapse';
+import { differenceInMinutes } from 'date-fns';
+import moment from 'moment';
+import { de } from 'date-fns/locale';
+import * as styled from './ShiftCardStyles';
+import { type AssignedShift, type ClockInOutData } from '@/types/shift';
+import { timeStringToDate } from '@/utils/timeStringToDate';
 
- import { differenceInMinutes } from 'date-fns';
- import * as styled from './ShiftCardStyles';
- import { type AssignedShift } from '@/types/shift';
- import { timeStringToDate } from '@/utils/timeStringToDate';
- import moment from 'moment';
+enum ShiftStatus {
+  Late = 'late',
+  Clockin = 'clockin',
+  Ontime = 'ontime',
+}
 
  type ShiftCardProps = {
-  shift: AssignedShift;
-  index: number;
-  onDelete: (assignmentId: string) => void;
-  onEdit?: (shift: AssignedShift) => void; // Nueva prop para la función de editar
-};
+   shift: AssignedShift;
+   index: number;
+   onDelete: (assignmentId: string) => void;
+   onEdit?: (shift: AssignedShift) => void; // Nueva prop para la función de editar
+ };
 
 const ShiftCard = ({ shift, index, onDelete, onEdit }: ShiftCardProps) => {
-  
   const handleEdit = () => {
     // TODO: Implement shift editing logic (e.g., open a modal)
     console.log('Editing shift:', shift);
-   if (onEdit) {
-     onEdit(shift);
-   }
+    if (onEdit) {
+      onEdit(shift);
+    }
   };
 
   const handleInternalDelete = (event: React.MouseEvent<HTMLElement>) => {
@@ -43,23 +48,24 @@ const ShiftCard = ({ shift, index, onDelete, onEdit }: ShiftCardProps) => {
   };
 
   const openWhatsApp = (phoneNumber: string | undefined) => {
+    handleMenuClose();
     if (phoneNumber) {
       const whatsappUrl = `https://wa.me/${phoneNumber}`;
       window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
     }
   };
 
-
   const handleViewMore = () => {
     console.log('View more for shift:', shift);
     // TODO: Implement view more logic (e.g., open a detailed view modal)
   };
 
-  const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
+  const [anchorEl, setAnchorEl] = React.useState<HTMLElement | undefined>(null);
   const openMenu = Boolean(anchorEl);
   const handleMenuClick = (event: React.MouseEvent<HTMLElement>) => {
     setAnchorEl(event.currentTarget);
   };
+
   const handleMenuClose = () => {
     setAnchorEl(null);
   };
@@ -78,42 +84,81 @@ const ShiftCard = ({ shift, index, onDelete, onEdit }: ShiftCardProps) => {
   const shiftStartTime = moment(`${shiftDate} ${shift.startTime}`, 'YYYY-MM-DD HH:mm');
   const hasStartTimePassed = moment().isSameOrAfter(shiftStartTime);
 
-  let status: 'late' | 'clockin' | 'ontime' | null = null;
-  let onTimeDifferenceText: string | null = null;
-  const clockIn:any = shift.clockIn
-  const clockOut:any = shift.clockOut
+  let status: ShiftStatus | undefined;
+  let onTimeDifferenceText: string | undefined;
+  const clockIn: ClockInOutData | undefined = shift.clockIn;
+  const clockOut: ClockInOutData | undefined = shift.clockOut;
 
-  if (isTodayOrEarlier && shift.clockIn &&  Object.keys(clockIn).length > 0) {
+  if (isTodayOrEarlier && shift.clockIn && clockIn && Object.keys(clockIn).length > 0) {
     if (!clockIn) {
-      status = 'late';
+      status = ShiftStatus.Late;
     } else if (clockIn && !clockOut) {
-      status = 'clockin';
+      status = ShiftStatus.Clockin;
       const isBeforeToday = moment(shiftDate).isBefore(today);
-      if(isBeforeToday){
-        onTimeDifferenceText = `Didn't clock out.`;
-      }else{
-        if (clockIn.differenceMinutes > 0) {
-          onTimeDifferenceText = `Late: ${clockIn.differenceMinutes}m`;
-        } else {
-          onTimeDifferenceText = `On-time: ${Math.abs(clockIn.differenceMinutes)}m`;
-        }
+      if (isBeforeToday) {
+        onTimeDifferenceText = 'Didn\'t clock out.';
+      } else if (clockIn.differenceMinutes !== undefined && clockIn.differenceMinutes > 0) {
+        onTimeDifferenceText = `Late: ${clockIn.differenceMinutes}m`;
+      } else if (clockIn.differenceMinutes !== undefined) {
+        onTimeDifferenceText = `On-time: ${Math.abs(clockIn.differenceMinutes)}m`;
       }
-
     } else if (clockIn && clockOut) {
-      status = 'ontime';
+      status = ShiftStatus.Ontime;
       const clockInDiff = clockIn.differenceMinutes;
       const clockOutDiff = clockOut.differenceMinutes;
 
-      if (clockInDiff > 0) {
+      if (clockInDiff !== undefined && clockInDiff > 0) {
         onTimeDifferenceText = `Clock In Late: ${clockInDiff}m`;
-      } else if (clockOutDiff < 0) {
+      } else if (clockOutDiff !== undefined && clockOutDiff < 0) {
         onTimeDifferenceText = `Clock Out Early: ${Math.abs(clockOutDiff)}m`;
       } else {
         onTimeDifferenceText = 'On-time';
       }
     }
   } else if (isTodayOrEarlier && hasStartTimePassed) {
-    status = 'late';
+    status = ShiftStatus.Late;
+  }
+
+  const getStatusColor = (status: ShiftStatus | undefined, onTimeDifferenceText: string | undefined): string => {
+    if (status === ShiftStatus.Late) {
+      return '#b71c1c';
+    }
+
+    if (onTimeDifferenceText?.startsWith('Late')) {
+      return '#f44336';
+    }
+
+    if (onTimeDifferenceText?.startsWith('Clock Out Early')) {
+      return '#f44336';
+    }
+
+    return '#1b5e20';
+  };
+
+  let statusText = '';
+  switch (status) {
+    case ShiftStatus.Late: {
+      statusText = 'Late';
+
+      break;
+    }
+
+    case ShiftStatus.Clockin: {
+      statusText = 'Clocking In';
+
+      break;
+    }
+
+    case ShiftStatus.Ontime: {
+      statusText = 'On Time';
+
+      break;
+    }
+
+    default: {
+      statusText = 'No Status';
+      break;
+    } // No default
   }
 
   return (
@@ -126,15 +171,17 @@ const ShiftCard = ({ shift, index, onDelete, onEdit }: ShiftCardProps) => {
           isDragging={snapshot.isDragging as boolean}
           style={{
             ...provided.draggableProps.style as React.CSSProperties,
-            backgroundColor: snapshot.isDragging ? '#a5d6a7' : (status === 'late' ? '#ffcdd2' : '#e8f5e9'),
-            color: status === 'late' ? '#b71c1c' : '#1b5e20',
-            border: `1px solid ${status === 'late' ? '#ef9a9a' : '#a5d6a7'}`,
+            backgroundColor: snapshot.isDragging ? '#a5d6a7' : (status === ShiftStatus.Late ? '#ffcdd2' : '#e8f5e9'),
+            color: status === ShiftStatus.Late ? '#b71c1c' : '#1b5e20',
+            border: `1px solid ${status === ShiftStatus.Late ? '#ef9a9a' : '#a5d6a7'}`,
           }}
         //  onClick={handleEdit}
         >
           <styled.Header>
             <styled.AvatarContainer>
-              <Avatar sx={{ width: '3rem', height: '3rem', mr: '0.4rem', backgroundColor: status === 'late' ? '#f44336' : undefined }}>
+              <Avatar sx={{
+                width: '3rem', height: '3rem', mr: '0.4rem', backgroundColor: status === ShiftStatus.Late ? '#f44336' : undefined,
+              }}>
                 {shift.employeeName ? shift.employeeName.charAt(0).toUpperCase() : 'S'}
               </Avatar>
             </styled.AvatarContainer>
@@ -158,11 +205,13 @@ const ShiftCard = ({ shift, index, onDelete, onEdit }: ShiftCardProps) => {
                 'aria-labelledby': 'basic-button',
               }}
             >
-             {/* <MenuItem onClick={() => { handleMenuClose(); handleEdit(); }}>
+              {/* <MenuItem onClick={() => { handleMenuClose(); handleEdit(); }}>
                 <EditOutlinedIcon sx={{ mr: 1 }} />
                 Edit
               </MenuItem> */}
-              <MenuItem onClick={() => { handleMenuClose(); openWhatsApp(shift.phoneNumber); }} disabled={!shift.phoneNumber}>
+              <MenuItem onClick={() => {
+                openWhatsApp(shift.phoneNumber);
+              }} disabled={!shift.phoneNumber}>
                 <ChatBubbleOutlineIcon sx={{ mr: 1 }} />
                 Message
               </MenuItem>
@@ -184,25 +233,25 @@ const ShiftCard = ({ shift, index, onDelete, onEdit }: ShiftCardProps) => {
               </Typography>
             </styled.TimeInfo>
             <styled.OnTimeInfo>
-              <Typography variant='caption' sx={{ color: status === 'late' ? '#b71c1c' : (onTimeDifferenceText?.startsWith('Late') ? '#f44336' : (onTimeDifferenceText?.startsWith('Clock Out Early') ? '#f44336' : '#1b5e20')) }}>
-                {status === 'late' ? 'Late' : status === 'clockin' ? onTimeDifferenceText : status === 'ontime' ? onTimeDifferenceText : ''}
+              <Typography variant='caption' sx={{ color: getStatusColor(status, onTimeDifferenceText) }}>
+                {statusText}
               </Typography>
             </styled.OnTimeInfo>
           </styled.Footer>
-          {clockOut?.time &&  !isAfter &&(
+          {clockOut?.time && !isAfter && (
             <styled.Footer>
               <styled.TimeInfo>
-                <Typography variant='caption' sx={{ mt: '0.4rem', color:  clockIn?.differenceMinutes>10  ? '#b71c1c' : '#1b5e20' }}>
-               <AccessTimeIcon  sx={{ mr: '0.4rem', fontSize: 'inherit' }} />
-                {status === 'ontime' && clockIn?.time ? `${clockIn.time}` : ''}
+                <Typography variant='caption' sx={{ mt: '0.4rem', color: clockIn?.differenceMinutes !== undefined && clockIn?.differenceMinutes > 10 ? '#b71c1c' : '#1b5e20' }}>
+                  <AccessTimeIcon sx={{ mr: '0.4rem', fontSize: 'inherit' }} />
+                  {status === ShiftStatus.Ontime && clockIn?.time ? `${clockIn.time}` : ''}
                 </Typography>
               </styled.TimeInfo>
               <styled.OnTimeInfo>
                 <Typography
                   variant='caption'
-                  sx={{ mt: '0.4rem', color:  clockOut?.differenceMinutes<-10  ? '#b71c1c' : '#1b5e20' }}>
-                  <AccessTimeFilledIcon  sx={{ mr: '0.8rem', fontSize: 'inherit' }} />
-                  {status === 'ontime' && clockOut?.time ? `${clockOut.time}` : ''}
+                  sx={{ mt: '0.4rem', color: clockOut.differenceMinutes !== undefined && clockOut?.differenceMinutes < -10 ? '#b71c1c' : '#1b5e20' }}>
+                  <AccessTimeFilledIcon sx={{ mr: '0.8rem', fontSize: 'inherit' }} />
+                  {status === ShiftStatus.Ontime && clockOut?.time ? `${clockOut.time}` : ''}
                 </Typography>
               </styled.OnTimeInfo>
             </styled.Footer>
