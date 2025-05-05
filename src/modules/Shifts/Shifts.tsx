@@ -103,7 +103,6 @@ const ShiftsPage = () => {
     setShiftToEdit(shift);
     setModalLocationId(shift.staffId);
     setModalInitialDate(shift.date);
-    // No necesitamos setModalInitialDay ya que la fecha ya está definida
     setIsShiftModalOpen(true);
   };
 
