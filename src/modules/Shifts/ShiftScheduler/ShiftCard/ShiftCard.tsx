@@ -166,10 +166,10 @@ const ShiftCard = ({ shift, index, onDelete, onEdit }: ShiftCardProps) => {
                 <ChatBubbleOutlineIcon sx={{ mr: 1 }} />
                 Message
               </MenuItem>
-              <MenuItem onClick={() => { handleMenuClose(); handleViewMore(); }}>
+              {/* <MenuItem onClick={() => { handleMenuClose(); handleViewMore(); }}>
                 <VisibilityIcon sx={{ mr: 1 }} />
                 View more
-              </MenuItem>
+              </MenuItem> */}
               <MenuItem onClick={handleInternalDelete}>
                 <DeleteOutlineIcon sx={{ mr: 1 }} />
                 Delete
