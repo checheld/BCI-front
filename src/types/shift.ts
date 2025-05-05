@@ -44,6 +44,7 @@ export type InOutRegister = {
 };
 
 export type AssignedShift = {
+  id?: string;
   assignmentId: string;
   staffId: string;
   date: string;
@@ -53,6 +54,7 @@ export type AssignedShift = {
   employeeId: string;
   employeeName: string;
   phoneNumber: string;
+  locationId?: string;
   clockIn?: ClockInOutData;
   clockOut?: ClockInOutData;
 };

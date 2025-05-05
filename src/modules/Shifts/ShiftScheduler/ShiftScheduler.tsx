@@ -15,9 +15,10 @@ type ShiftSchedulerProps = {
   locations: LocationShift[];
   onOpenShiftModal: (locationId: string, date: string, day: string) => void;
   onDelete: (assignmentId: string) => void;
+  onEditShift: (shift: AssignedShift) => void;
 };
 
-const ShiftScheduler: React.FC<ShiftSchedulerProps> = React.memo(({ locations, onOpenShiftModal, onDelete }) => {
+const ShiftScheduler: React.FC<ShiftSchedulerProps> = React.memo(({ locations, onOpenShiftModal, onDelete, onEditShift }) => {
   const [schedule, setSchedule] = React.useState<ScheduleData>({});
   const [weekDays, setWeekDays] = React.useState<DayInfo[]>([]);
 
@@ -140,6 +141,7 @@ const ShiftScheduler: React.FC<ShiftSchedulerProps> = React.memo(({ locations, o
               shifts={schedule[location.id] || {}}
               onOpenShiftModal={onOpenShiftModal}
               onDelete={onDelete}
+              onEdit={onEditShift}
             />
           ))}
         </styled.ScheduleWrapper>

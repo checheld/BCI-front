@@ -15,9 +15,10 @@ type LocationRowProps = {
   shifts: Record<string, AssignedShift[]>;
   onOpenShiftModal: (locationId: string, date: string, day: string) => void;
   onDelete: (assignmentId: string) => void;
+  onEdit: (shift: AssignedShift) => void;
 };
 
-const LocationRow: React.FC<LocationRowProps> = React.memo(({ location, days, shifts, onOpenShiftModal, onDelete }) => {
+const LocationRow: React.FC<LocationRowProps> = React.memo(({ location, days, shifts, onOpenShiftModal, onDelete, onEdit }) => {
   const totalMinutes = days.reduce((sum, day) => {
     const dayShifts = shifts[day.formattedDate] || [];
     const dayTotalMinutes = dayShifts.reduce((shiftSum, shift) => {
@@ -71,6 +72,7 @@ const LocationRow: React.FC<LocationRowProps> = React.memo(({ location, days, sh
                     shift={shift}
                     index={index}
                     onDelete={onDelete}
+                    onEdit={onEdit}
                   />
                 ))}
                 {provided.placeholder}

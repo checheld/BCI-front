@@ -9,6 +9,7 @@ import * as React from 'react';
  import AccessTimeIcon from '@mui/icons-material/AccessTime';
  import AccessTimeFilledIcon from '@mui/icons-material/AccessTimeFilled';
  import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
+  import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
  import VisibilityIcon from '@mui/icons-material/Visibility';
  import TimelapseIcon from '@mui/icons-material/Timelapse';
 
@@ -22,13 +23,17 @@ import * as React from 'react';
   shift: AssignedShift;
   index: number;
   onDelete: (assignmentId: string) => void;
-  companyTimezone: string;
+  onEdit?: (shift: AssignedShift) => void; // Nueva prop para la función de editar
 };
 
-const ShiftCard = ({ shift, index, onDelete, companyTimezone }: ShiftCardProps) => {
+const ShiftCard = ({ shift, index, onDelete, onEdit }: ShiftCardProps) => {
+  
   const handleEdit = () => {
     // TODO: Implement shift editing logic (e.g., open a modal)
     console.log('Editing shift:', shift);
+   if (onEdit) {
+     onEdit(shift);
+   }
   };
 
   const handleInternalDelete = (event: React.MouseEvent<HTMLElement>) => {
@@ -125,7 +130,7 @@ const ShiftCard = ({ shift, index, onDelete, companyTimezone }: ShiftCardProps) 
             color: status === 'late' ? '#b71c1c' : '#1b5e20',
             border: `1px solid ${status === 'late' ? '#ef9a9a' : '#a5d6a7'}`,
           }}
-          onClick={handleEdit}
+        //  onClick={handleEdit}
         >
           <styled.Header>
             <styled.AvatarContainer>
@@ -153,6 +158,10 @@ const ShiftCard = ({ shift, index, onDelete, companyTimezone }: ShiftCardProps) 
                 'aria-labelledby': 'basic-button',
               }}
             >
+             <MenuItem onClick={() => { handleMenuClose(); handleEdit(); }}>
+                <EditOutlinedIcon sx={{ mr: 1 }} />
+                Edit
+              </MenuItem>
               <MenuItem onClick={() => { handleMenuClose(); openWhatsApp(shift.phoneNumber); }} disabled={!shift.phoneNumber}>
                 <ChatBubbleOutlineIcon sx={{ mr: 1 }} />
                 Message
