@@ -389,5 +389,5 @@ export const gmtOptions = [
   { value: 'Pacific/Tongatapu', label: 'Pacific/Tongatapu (Tongatapu)' },
   { value: 'Pacific/Wake', label: 'Pacific/Wake (Wake)' },
   { value: 'Pacific/Wallis', label: 'Pacific/Wallis (Wallis)' },
-  { value: 'UTC', label: 'UTC (Default)' }
+  { value: 'UTC', label: 'UTC (Default)' },
 ];

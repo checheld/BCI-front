@@ -74,13 +74,13 @@ const CompanyInfo = ({ setFormStep, companyData, setCompanyData }: IcompanyInfo)
         />
         <Autocomplete
           options={gmtOptions}
-          getOptionLabel={(option) => option.label}
-          value={gmtOptions.find(option => option.value === companyData.timezone) || null}
+          getOptionLabel={option => option.label}
+          value={gmtOptions.find(option => option.value === companyData.timezone) ?? null}
           onChange={(_, newValue) => {
-            setCompanyData(prev => ({ ...prev, timezone: newValue?.value || '' }));
+            setCompanyData(prev => ({ ...prev, timezone: newValue?.value ?? '' }));
             setErrors(prev => ({ ...prev, timezone: '' }));
           }}
-          renderInput={(params) => (
+          renderInput={params => (
             <TextField
               {...params}
               label='Timezone'
