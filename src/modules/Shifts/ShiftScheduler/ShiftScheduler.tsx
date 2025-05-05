@@ -36,13 +36,13 @@ const ShiftScheduler: React.FC<ShiftSchedulerProps> = React.memo(({ locations, o
         initialSchedule[location._id] = {};
         for (const shift of location.shifts) {
           let inOutRegister: InOutRegister = {};
-          let clockIn;
-          let clockOut;
+          let clockIn: ClockInOutData | undefined;
+          let clockOut: ClockInOutData | undefined;
 
           if (shift.inoutRegister && shift.inoutRegister.length > 0) {
             inOutRegister = shift.inoutRegister[0];
-            clockIn = inOutRegister.clock_in ?? {};
-            clockOut = inOutRegister.clock_out ?? {};
+            clockIn = inOutRegister.clock_in;
+            clockOut = inOutRegister.clock_out;
           }
 
           const formattedDate: string = format(parseISO(shift.date), 'yyyy-MM-dd');

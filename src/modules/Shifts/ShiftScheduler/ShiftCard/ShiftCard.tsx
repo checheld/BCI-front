@@ -14,7 +14,6 @@ import VisibilityIcon from '@mui/icons-material/Visibility';
 import TimelapseIcon from '@mui/icons-material/Timelapse';
 import { differenceInMinutes } from 'date-fns';
 import moment from 'moment';
-import { de } from 'date-fns/locale';
 import * as styled from './ShiftCardStyles';
 import { type AssignedShift, type ClockInOutData } from '@/types/shift';
 import { timeStringToDate } from '@/utils/timeStringToDate';
@@ -29,65 +28,19 @@ enum ShiftStatus {
    shift: AssignedShift;
    index: number;
    onDelete: (assignmentId: string) => void;
-   onEdit?: (shift: AssignedShift) => void; // Nueva prop para la función de editar
+   onEdit?: (shift: AssignedShift) => void;
  };
 
-const ShiftCard = ({ shift, index, onDelete, onEdit }: ShiftCardProps) => {
-  const handleEdit = () => {
-    // TODO: Implement shift editing logic (e.g., open a modal)
-    console.log('Editing shift:', shift);
-    if (onEdit) {
-      onEdit(shift);
-    }
-  };
-
-  const handleInternalDelete = (event: React.MouseEvent<HTMLElement>) => {
-    event.stopPropagation();
-    handleMenuClose();
-    onDelete(shift.assignmentId);
-  };
-
-  const openWhatsApp = (phoneNumber: string | undefined) => {
-    handleMenuClose();
-    if (phoneNumber) {
-      const whatsappUrl = `https://wa.me/${phoneNumber}`;
-      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
-    }
-  };
-
-  const handleViewMore = () => {
-    console.log('View more for shift:', shift);
-    // TODO: Implement view more logic (e.g., open a detailed view modal)
-  };
-
-  const [anchorEl, setAnchorEl] = React.useState<HTMLElement | undefined>(null);
-  const openMenu = Boolean(anchorEl);
-  const handleMenuClick = (event: React.MouseEvent<HTMLElement>) => {
-    setAnchorEl(event.currentTarget);
-  };
-
-  const handleMenuClose = () => {
-    setAnchorEl(null);
-  };
-
-  // Calculate the difference in hours and minutes for the shift duration
-  const startTimeDate = timeStringToDate(shift.startTime);
-  const endTimeDate = timeStringToDate(shift.endTime);
-  const totalMinutes = differenceInMinutes(endTimeDate, startTimeDate);
-  const hours = Math.floor(totalMinutes / 60);
-  const minutes = totalMinutes % 60;
-
+const getShiftStatusInfo = (shift: AssignedShift): { status?: ShiftStatus; onTimeDifferenceText?: string } => {
   const today = moment().format('YYYY-MM-DD');
   const shiftDate = moment(shift.date).format('YYYY-MM-DD');
   const isTodayOrEarlier = moment(shiftDate).isSameOrBefore(today);
-  const isAfter = moment(shiftDate).isAfter(today);
   const shiftStartTime = moment(`${shiftDate} ${shift.startTime}`, 'YYYY-MM-DD HH:mm');
   const hasStartTimePassed = moment().isSameOrAfter(shiftStartTime);
-
+  const clockIn = shift.clockIn;
+  const clockOut = shift.clockOut;
   let status: ShiftStatus | undefined;
   let onTimeDifferenceText: string | undefined;
-  const clockIn: ClockInOutData | undefined = shift.clockIn;
-  const clockOut: ClockInOutData | undefined = shift.clockOut;
 
   if (isTodayOrEarlier && shift.clockIn && clockIn && Object.keys(clockIn).length > 0) {
     if (!clockIn) {
@@ -119,6 +72,84 @@ const ShiftCard = ({ shift, index, onDelete, onEdit }: ShiftCardProps) => {
     status = ShiftStatus.Late;
   }
 
+  return { status, onTimeDifferenceText };
+};
+
+const getStatusText = (status: ShiftStatus | undefined): string => {
+  switch (status) {
+    case ShiftStatus.Late: {
+      return 'Late';
+    }
+
+    case ShiftStatus.Clockin: {
+      return 'Clocking In';
+    }
+
+    case ShiftStatus.Ontime: {
+      return 'On Time';
+    }
+
+    default: {
+      return 'No Status';
+    }
+  }
+};
+
+const ShiftCard = ({ shift, index, onDelete, onEdit }: ShiftCardProps) => {
+  const handleEdit = () => {
+    // TODO: Implement shift editing logic (e.g., open a modal)
+    console.log('Editing shift:', shift);
+    if (onEdit) {
+      onEdit(shift);
+    }
+  };
+
+  const handleInternalDelete = (event: React.MouseEvent<HTMLElement>) => {
+    event.stopPropagation();
+    handleMenuClose();
+    onDelete(shift.assignmentId);
+  };
+
+  const openWhatsApp = (phoneNumber: string | undefined) => {
+    handleMenuClose();
+    if (phoneNumber) {
+      const whatsappUrl = `https://wa.me/${phoneNumber}`;
+      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    }
+  };
+
+  const handleViewMore = () => {
+    console.log('View more for shift:', shift);
+    // TODO: Implement view more logic (e.g., open a detailed view modal)
+  };
+
+  const [anchorEl, setAnchorEl] = React.useState<HTMLElement | undefined >(undefined);
+  const openMenu = Boolean(anchorEl);
+  const handleMenuClick = (event: React.MouseEvent<HTMLElement>) => {
+    setAnchorEl(event.currentTarget);
+  };
+
+  const handleMenuClose = () => {
+    setAnchorEl(undefined);
+  };
+
+  // Calculate the difference in hours and minutes for the shift duration
+  const startTimeDate = timeStringToDate(shift.startTime);
+  const endTimeDate = timeStringToDate(shift.endTime);
+  const totalMinutes = differenceInMinutes(endTimeDate, startTimeDate);
+  const hours = Math.floor(totalMinutes / 60);
+  const minutes = totalMinutes % 60;
+
+  const today = moment().format('YYYY-MM-DD');
+  const shiftDate = moment(shift.date).format('YYYY-MM-DD');
+  const isAfter = moment(shiftDate).isAfter(today);
+
+  const clockIn: ClockInOutData | undefined = shift.clockIn;
+  const clockOut: ClockInOutData | undefined = shift.clockOut;
+
+  const { status, onTimeDifferenceText } = React.useMemo(() => getShiftStatusInfo(shift), [shift]);
+  const statusText = React.useMemo(() => getStatusText(status), [status]);
+
   const getStatusColor = (status: ShiftStatus | undefined, onTimeDifferenceText: string | undefined): string => {
     if (status === ShiftStatus.Late) {
       return '#b71c1c';
@@ -135,32 +166,6 @@ const ShiftCard = ({ shift, index, onDelete, onEdit }: ShiftCardProps) => {
     return '#1b5e20';
   };
 
-  let statusText = '';
-  switch (status) {
-    case ShiftStatus.Late: {
-      statusText = 'Late';
-
-      break;
-    }
-
-    case ShiftStatus.Clockin: {
-      statusText = 'Clocking In';
-
-      break;
-    }
-
-    case ShiftStatus.Ontime: {
-      statusText = 'On Time';
-
-      break;
-    }
-
-    default: {
-      statusText = 'No Status';
-      break;
-    } // No default
-  }
-
   return (
     <Draggable draggableId={shift.assignmentId} index={index}>
       {(provided, snapshot) => (
@@ -175,7 +180,6 @@ const ShiftCard = ({ shift, index, onDelete, onEdit }: ShiftCardProps) => {
             color: status === ShiftStatus.Late ? '#b71c1c' : '#1b5e20',
             border: `1px solid ${status === ShiftStatus.Late ? '#ef9a9a' : '#a5d6a7'}`,
           }}
-        //  onClick={handleEdit}
         >
           <styled.Header>
             <styled.AvatarContainer>
