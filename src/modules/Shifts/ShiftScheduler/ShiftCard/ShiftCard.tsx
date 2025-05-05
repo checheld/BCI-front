@@ -59,7 +59,6 @@ const ShiftCard = ({ shift, index, onDelete, companyTimezone }: ShiftCardProps) 
     setAnchorEl(null);
   };
 
-
   // Calculate the difference in hours and minutes for the shift duration
   const startTimeDate = timeStringToDate(shift.startTime);
   const endTimeDate = timeStringToDate(shift.endTime);
@@ -70,6 +69,7 @@ const ShiftCard = ({ shift, index, onDelete, companyTimezone }: ShiftCardProps) 
   const today = moment().format('YYYY-MM-DD');
   const shiftDate = moment(shift.date).format('YYYY-MM-DD');
   const isTodayOrEarlier = moment(shiftDate).isSameOrBefore(today);
+  const isAfter = moment(shiftDate).isAfter(today);
   const shiftStartTime = moment(`${shiftDate} ${shift.startTime}`, 'YYYY-MM-DD HH:mm');
   const hasStartTimePassed = moment().isSameOrAfter(shiftStartTime);
 
@@ -79,7 +79,6 @@ const ShiftCard = ({ shift, index, onDelete, companyTimezone }: ShiftCardProps) 
   const clockOut:any = shift.clockOut
 
   if (isTodayOrEarlier && shift.clockIn &&  Object.keys(clockIn).length > 0) {
-
     if (!clockIn) {
       status = 'late';
     } else if (clockIn && !clockOut) {
@@ -181,7 +180,7 @@ const ShiftCard = ({ shift, index, onDelete, companyTimezone }: ShiftCardProps) 
               </Typography>
             </styled.OnTimeInfo>
           </styled.Footer>
-          {clockOut?.time && (
+          {clockOut?.time &&  !isAfter &&(
             <styled.Footer>
               <styled.TimeInfo>
                 <Typography variant='caption' sx={{ mt: '0.4rem', color:  clockIn?.differenceMinutes>10  ? '#b71c1c' : '#1b5e20' }}>
