@@ -210,21 +210,21 @@ const ShiftCard = ({ shift, index, onDelete, onEdit }: ShiftCardProps) => {
               }}
             >
               {/* <MenuItem onClick={() => { handleMenuClose(); handleEdit(); }}>
-                <EditOutlinedIcon sx={{ mr: 1 }} />
+                <EditOutlinedIcon sx={{ mr: '0.4rem' }} />
                 Edit
               </MenuItem> */}
               <MenuItem onClick={() => {
                 openWhatsApp(shift.phoneNumber);
               }} disabled={!shift.phoneNumber}>
-                <ChatBubbleOutlineIcon sx={{ mr: 1 }} />
+                <ChatBubbleOutlineIcon sx={{ mr: '0.4rem' }} />
                 Message
               </MenuItem>
               {/* <MenuItem onClick={() => { handleMenuClose(); handleViewMore(); }}>
-                <VisibilityIcon sx={{ mr: 1 }} />
+                <VisibilityIcon sx={{ mr: '0.4rem' }} />
                 View more
               </MenuItem> */}
               <MenuItem onClick={handleInternalDelete}>
-                <DeleteOutlineIcon sx={{ mr: 1 }} />
+                <DeleteOutlineIcon sx={{ mr: '0.4rem' }} />
                 Delete
               </MenuItem>
             </Menu>
