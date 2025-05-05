@@ -7,8 +7,10 @@ import * as React from 'react';
  import ChatBubbleOutlineIcon from '@mui/icons-material/ChatBubbleOutline';
  import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
  import AccessTimeIcon from '@mui/icons-material/AccessTime';
+ import AccessTimeFilledIcon from '@mui/icons-material/AccessTimeFilled';
  import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
  import VisibilityIcon from '@mui/icons-material/Visibility';
+ import TimelapseIcon from '@mui/icons-material/Timelapse';
 
  import { differenceInMinutes } from 'date-fns';
  import * as styled from './ShiftCardStyles';
@@ -73,6 +75,7 @@ const ShiftCard = ({ shift, index, onDelete, companyTimezone }: ShiftCardProps) 
   let onTimeDifferenceText: string | null = null;
   const clockIn:any = shift.clockIn
   const clockOut:any = shift.clockOut
+
   console.log({ clockIn })
 
 
@@ -103,6 +106,8 @@ const ShiftCard = ({ shift, index, onDelete, companyTimezone }: ShiftCardProps) 
   } else if (isTodayOrEarlier && (!shift.clockOut)) {
     status = 'late';
   }
+
+  console.log({ status })
 
   return (
     <Draggable draggableId={shift.assignmentId} index={index}>
@@ -162,20 +167,40 @@ const ShiftCard = ({ shift, index, onDelete, companyTimezone }: ShiftCardProps) 
           </styled.Header>
           <styled.Footer>
             <styled.TimeInfo>
-              <AccessTimeIcon sx={{ mr: '0.4rem', fontSize: 'inherit' }} />
+              <TimelapseIcon sx={{ mr: '0.4rem', fontSize: 'inherit' }} />
               <Typography variant='caption' sx={{ mt: '0.4rem' }}>
                 {`${hours}h ${minutes}m`}
               </Typography>
             </styled.TimeInfo>
-            <IconButton onClick={handleInternalDelete} aria-label='delete shift' size='small'>
-              <DeleteOutlineIcon />
-            </IconButton>
             <styled.OnTimeInfo>
               <Typography variant='caption' sx={{ color: status === 'late' ? '#b71c1c' : (onTimeDifferenceText?.startsWith('Late') ? '#f44336' : (onTimeDifferenceText?.startsWith('Clock Out Early') ? '#f44336' : '#1b5e20')) }}>
                 {status === 'late' ? 'No Clock-in' : status === 'clockin' ? onTimeDifferenceText : status === 'ontime' ? onTimeDifferenceText : ''}
               </Typography>
             </styled.OnTimeInfo>
           </styled.Footer>
+          {clockOut?.time && (
+            <styled.Footer>
+              <styled.TimeInfo>
+                <Typography variant='caption' sx={{ mt: '0.4rem' }}>
+               <AccessTimeIcon  sx={{ mr: '0.4rem', fontSize: 'inherit' }} />
+                {status === 'ontime' && clockIn?.time ? `${clockIn.time}` : ''}
+                </Typography>
+              </styled.TimeInfo>
+              <styled.OnTimeInfo>
+                <Typography
+                  variant='caption'
+                  sx={{
+                    color: onTimeDifferenceText?.startsWith('Clock Out Early')
+                      ? '#f44336'
+                      : '#1b5e20',
+                  }}
+                >
+                  <AccessTimeFilledIcon  sx={{ mr: '0.8rem', fontSize: 'inherit' }} />
+                  {status === 'ontime' && clockOut?.time ? `${clockOut.time}` : ''}
+                </Typography>
+              </styled.OnTimeInfo>
+            </styled.Footer>
+          )}
         </styled.ShiftCardContainer>
       )}
     </Draggable>

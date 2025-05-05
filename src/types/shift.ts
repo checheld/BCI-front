@@ -17,8 +17,7 @@ export type LocationShift = {
   shifts: ShiftData[];
 };
 
-
- export interface ClockInOutData {
+export type ClockInOutData = {
   _id: string;
   timestamp: string;
   time?: string; // Added time property
@@ -37,13 +36,12 @@ export type LocationShift = {
   employee_id: string;
   differenceMinutes?: number;
   updated_at: string;
- }
+};
 
- export interface InOutRegister {
+export type InOutRegister = {
   clock_in?: ClockInOutData;
   clock_out?: ClockInOutData;
- }
-
+};
 
 export type AssignedShift = {
   assignmentId: string;
