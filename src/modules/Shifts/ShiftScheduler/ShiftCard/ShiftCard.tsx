@@ -70,14 +70,13 @@ const ShiftCard = ({ shift, index, onDelete, companyTimezone }: ShiftCardProps) 
   const today = moment().format('YYYY-MM-DD');
   const shiftDate = moment(shift.date).format('YYYY-MM-DD');
   const isTodayOrEarlier = moment(shiftDate).isSameOrBefore(today);
+  const shiftStartTime = moment(`${shiftDate} ${shift.startTime}`, 'YYYY-MM-DD HH:mm');
+  const hasStartTimePassed = moment().isSameOrAfter(shiftStartTime);
 
   let status: 'late' | 'clockin' | 'ontime' | null = null;
   let onTimeDifferenceText: string | null = null;
   const clockIn:any = shift.clockIn
   const clockOut:any = shift.clockOut
-
-  console.log({ clockIn })
-
 
   if (isTodayOrEarlier && shift.clockIn &&  Object.keys(clockIn).length > 0) {
 
@@ -85,11 +84,17 @@ const ShiftCard = ({ shift, index, onDelete, companyTimezone }: ShiftCardProps) 
       status = 'late';
     } else if (clockIn && !clockOut) {
       status = 'clockin';
-      if (clockIn.differenceMinutes > 0) {
-        onTimeDifferenceText = `Late: ${clockIn.differenceMinutes}m`;
-      } else {
-        onTimeDifferenceText = `On-time: ${Math.abs(clockIn.differenceMinutes)}m`;
+      const isBeforeToday = moment(shiftDate).isBefore(today);
+      if(isBeforeToday){
+        onTimeDifferenceText = `Didn't clock out.`;
+      }else{
+        if (clockIn.differenceMinutes > 0) {
+          onTimeDifferenceText = `Late: ${clockIn.differenceMinutes}m`;
+        } else {
+          onTimeDifferenceText = `On-time: ${Math.abs(clockIn.differenceMinutes)}m`;
+        }
       }
+
     } else if (clockIn && clockOut) {
       status = 'ontime';
       const clockInDiff = clockIn.differenceMinutes;
@@ -103,11 +108,9 @@ const ShiftCard = ({ shift, index, onDelete, companyTimezone }: ShiftCardProps) 
         onTimeDifferenceText = 'On-time';
       }
     }
-  } else if (isTodayOrEarlier && (!shift.clockOut)) {
+  } else if (isTodayOrEarlier && hasStartTimePassed) {
     status = 'late';
   }
-
-  console.log({ status })
 
   return (
     <Draggable draggableId={shift.assignmentId} index={index}>
@@ -174,14 +177,14 @@ const ShiftCard = ({ shift, index, onDelete, companyTimezone }: ShiftCardProps) 
             </styled.TimeInfo>
             <styled.OnTimeInfo>
               <Typography variant='caption' sx={{ color: status === 'late' ? '#b71c1c' : (onTimeDifferenceText?.startsWith('Late') ? '#f44336' : (onTimeDifferenceText?.startsWith('Clock Out Early') ? '#f44336' : '#1b5e20')) }}>
-                {status === 'late' ? 'No Clock-in' : status === 'clockin' ? onTimeDifferenceText : status === 'ontime' ? onTimeDifferenceText : ''}
+                {status === 'late' ? 'Late' : status === 'clockin' ? onTimeDifferenceText : status === 'ontime' ? onTimeDifferenceText : ''}
               </Typography>
             </styled.OnTimeInfo>
           </styled.Footer>
           {clockOut?.time && (
             <styled.Footer>
               <styled.TimeInfo>
-                <Typography variant='caption' sx={{ mt: '0.4rem' }}>
+                <Typography variant='caption' sx={{ mt: '0.4rem', color:  clockIn?.differenceMinutes>10  ? '#b71c1c' : '#1b5e20' }}>
                <AccessTimeIcon  sx={{ mr: '0.4rem', fontSize: 'inherit' }} />
                 {status === 'ontime' && clockIn?.time ? `${clockIn.time}` : ''}
                 </Typography>
@@ -189,12 +192,7 @@ const ShiftCard = ({ shift, index, onDelete, companyTimezone }: ShiftCardProps) 
               <styled.OnTimeInfo>
                 <Typography
                   variant='caption'
-                  sx={{
-                    color: onTimeDifferenceText?.startsWith('Clock Out Early')
-                      ? '#f44336'
-                      : '#1b5e20',
-                  }}
-                >
+                  sx={{ mt: '0.4rem', color:  clockOut?.differenceMinutes<-10  ? '#b71c1c' : '#1b5e20' }}>
                   <AccessTimeFilledIcon  sx={{ mr: '0.8rem', fontSize: 'inherit' }} />
                   {status === 'ontime' && clockOut?.time ? `${clockOut.time}` : ''}
                 </Typography>
