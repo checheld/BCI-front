@@ -158,10 +158,10 @@ const ShiftCard = ({ shift, index, onDelete, onEdit }: ShiftCardProps) => {
                 'aria-labelledby': 'basic-button',
               }}
             >
-             <MenuItem onClick={() => { handleMenuClose(); handleEdit(); }}>
+             {/* <MenuItem onClick={() => { handleMenuClose(); handleEdit(); }}>
                 <EditOutlinedIcon sx={{ mr: 1 }} />
                 Edit
-              </MenuItem>
+              </MenuItem> */}
               <MenuItem onClick={() => { handleMenuClose(); openWhatsApp(shift.phoneNumber); }} disabled={!shift.phoneNumber}>
                 <ChatBubbleOutlineIcon sx={{ mr: 1 }} />
                 Message
