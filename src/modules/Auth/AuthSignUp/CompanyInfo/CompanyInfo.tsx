@@ -35,7 +35,7 @@ const CompanyInfo = ({ setFormStep, companyData, setCompanyData }: IcompanyInfo)
     }
   };
 
-  const isButtonDisabled = !companyData.name.trim() || !gmtOptions.includes(companyData.timezone.trim());
+  const isButtonDisabled = !companyData.name.trim() || !gmtOptions.some(option => option.value === companyData.timezone?.trim());
 
   const moveToNextStep = () => {
     setFormStep(2);
@@ -73,20 +73,18 @@ const CompanyInfo = ({ setFormStep, companyData, setCompanyData }: IcompanyInfo)
           fullWidth
         />
         <Autocomplete
-          freeSolo
           options={gmtOptions}
-          value={companyData.timezone}
-          onInputChange={(_, newInputValue) => {
-            setCompanyData(prev => ({ ...prev, timezone: newInputValue }));
-            if (errors.timezone) {
-              setErrors(prev => ({ ...prev, timezone: '' }));
-            }
+          getOptionLabel={option => option.label}
+          value={gmtOptions.find(option => option.value === companyData.timezone) ?? null}
+          onChange={(_, newValue) => {
+            setCompanyData(prev => ({ ...prev, timezone: newValue?.value ?? '' }));
+            setErrors(prev => ({ ...prev, timezone: '' }));
           }}
           renderInput={params => (
             <TextField
               {...params}
               label='Timezone'
-              placeholder='e.g., America/New_York'
+              placeholder='Select a timezone'
               size='small'
               required
               error={Boolean(errors.timezone)}

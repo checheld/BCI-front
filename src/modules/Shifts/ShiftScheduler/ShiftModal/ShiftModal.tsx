@@ -19,7 +19,7 @@ import { toast } from 'react-toastify';
 import { useForm, Controller, type SubmitHandler } from 'react-hook-form';
 import { type Ishift } from '@/services/api/shift/shift.types';
 import { type Iemployee } from '@/services/api/employee/employee.types';
-import { type LocationShift } from '@/types/shift';
+import { type LocationShift, type AssignedShift } from '@/types/shift';
 
 type ShiftForm = {
   name: string;
@@ -35,7 +35,7 @@ type ShiftModalProps = {
   open: boolean;
   onClose: () => void;
   onSubmit: (shiftData: any) => Promise<void>;
-  shift?: Ishift | undefined;
+  shift?: AssignedShift | undefined;
   employees: Iemployee[];
   companyId: string;
   locationId: string;
@@ -83,8 +83,8 @@ const ShiftModal: React.FC<ShiftModalProps> = ({
         locationId: shift.locationId,
         date: shift.date ? format(new Date(shift.date), 'yyyy-MM-dd') : '',
         dayOfWeek: shift.date ? format(new Date(shift.date), 'EEEE') : '',
-        startTime: shift.startTime ? format(new Date(shift.startTime), 'HH:mm') : '',
-        endTime: shift.endTime ? format(new Date(shift.endTime), 'HH:mm') : '',
+        startTime: shift.startTime ?? '',
+        endTime: shift.endTime ?? '',
       });
     } else {
       reset({
@@ -125,6 +125,7 @@ const ShiftModal: React.FC<ShiftModalProps> = ({
     return true;
   };
 
+  console.log({ shift });
   return (
     <Modal
       open={open}

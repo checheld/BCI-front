@@ -10,7 +10,7 @@ import PageContainer from '@/components/PageContainer';
 import api from '@/services/api/admin';
 import { useAdminStore } from '@/services/store/adminStore/AdminStoreContext';
 import { type Iemployee } from '@/services/api/employee/employee.types';
-import { type LocationShift } from '@/types/shift';
+import { type LocationShift, type AssignedShift } from '@/types/shift';
 import ShiftScheduler from '@/modules/Shifts/ShiftScheduler/ShiftScheduler';
 import ShiftModal from '@/modules/Shifts/ShiftScheduler/ShiftModal';
 
@@ -35,6 +35,8 @@ const ShiftsPage = () => {
   const [modalInitialDate, setModalInitialDate] = React.useState<string | ''>('');
   const [modalInitialDay, setModalInitialDay] = React.useState<string | ''>('');
   const [modalLocationId, setModalLocationId] = React.useState<string | ''>('');
+
+  const [shiftToEdit, setShiftToEdit] = React.useState<AssignedShift | undefined>(undefined);
 
   const companyId = company?.id ?? '';
 
@@ -96,6 +98,14 @@ const ShiftsPage = () => {
     }
   };
 
+  const handleEditShift = (shift: AssignedShift) => {
+    console.log('Editando turno:', shift);
+    setShiftToEdit(shift);
+    setModalLocationId(shift.staffId);
+    setModalInitialDate(shift.date);
+    setIsShiftModalOpen(true);
+  };
+
   React.useEffect(() => {
     if (companyId) {
       fetchShiftsAndEmployees();
@@ -132,6 +142,7 @@ const ShiftsPage = () => {
               locations={locationsShifts}
               onOpenShiftModal={handleOpenShiftModal}
               onDelete={handleDeleteShift}
+              onEditShift={handleEditShift}
             />
           )}
         </Card>
@@ -145,7 +156,7 @@ const ShiftsPage = () => {
         locationId={modalLocationId}
         initialDate={modalInitialDate}
         initialDay={modalInitialDay}
-        shift={undefined}
+        shift={shiftToEdit}
         locations={locationsShifts}
       />
     </PageContainer>
