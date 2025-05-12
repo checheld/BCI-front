@@ -11,6 +11,11 @@ import {
 import api from '@/services/api/admin';
 import getCurrentWeekFormatted from '@/utils/generateWeek';
 
+
+import { differenceInMinutes } from 'date-fns';
+import { timeStringToDate } from '@/utils/timeStringToDate';
+
+
 type ShiftSchedulerProps = {
   locations: LocationShift[];
   onOpenShiftModal: (locationId: string, date: string, day: string) => void;
@@ -28,6 +33,35 @@ const ShiftScheduler: React.FC<ShiftSchedulerProps> = React.memo(({ locations, o
       name: location.name,
     }));
   }, [locations]);
+
+
+    const weeklyHoursAccumulated = React.useMemo(() => {
+      const totals: Record<string, number> = {}; // employeeId -> totalMinutes
+
+      // Iterate through the schedule structure (locations -> dates -> shifts)
+      for (const locationId in schedule) {
+        if (Object.prototype.hasOwnProperty.call(schedule, locationId)) {
+          const datesSchedule = schedule[locationId];
+          for (const date in datesSchedule) {
+            if (Object.prototype.hasOwnProperty.call(datesSchedule, date)) {
+              const shiftsForDay = datesSchedule[date];
+              for (const shift of shiftsForDay) {
+                if (shift.employeeId) { // Only calculate for assigned shifts
+                  try {
+                    const startTime = timeStringToDate(shift.startTime);
+                    const endTime = timeStringToDate(shift.endTime);
+                    const duration = differenceInMinutes(endTime, startTime);
+                    console.log({ employeeId: shift.employeeId, duration, startTime, endTime });
+                    totals[shift.employeeId] = (totals[shift.employeeId] || 0) + duration;
+                  } catch (error) { /* Handle potential date parsing errors silently */ }
+                }
+              }
+            }
+          }
+        }
+      }
+      return totals;
+    }, [schedule]); // Recalculate when the schedule state changes
 
   React.useEffect(() => {
     const initialSchedule: ScheduleData = {};
@@ -120,6 +154,10 @@ const ShiftScheduler: React.FC<ShiftSchedulerProps> = React.memo(({ locations, o
     }
   };
 
+  console.log({
+    weeklyHoursAccumulated
+  })
+
   return (
     <DragDropContext onDragEnd={onDragEnd}>
       <styled.SchedulerContainer>
@@ -139,6 +177,7 @@ const ShiftScheduler: React.FC<ShiftSchedulerProps> = React.memo(({ locations, o
               location={location}
               days={weekDays}
               shifts={schedule[location.id] || {}}
+              weeklyHoursAccumulated={weeklyHoursAccumulated}
               onOpenShiftModal={onOpenShiftModal}
               onDelete={onDelete}
               onEdit={onEditShift}
