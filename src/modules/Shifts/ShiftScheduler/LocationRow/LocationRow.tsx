@@ -3,7 +3,7 @@ import { Droppable, type DroppableProvided, type DroppableState } from 'react-be
 import { IconButton, Typography, Box } from '@mui/material';
 import AddIcon from '@mui/icons-material/AddCircleOutlineOutlined';
 import AccessTimeIcon from '@mui/icons-material/AccessTime';
-import { differenceInMinutes } from 'date-fns';
+import { differenceInMinutes, isToday, parseISO } from 'date-fns';
 import ShiftCard from '../ShiftCard/ShiftCard';
 import * as styled from './LocationRowStyles';
 import { type Location, type AssignedShift, type DayInfo } from '@/types/shift';
@@ -56,6 +56,7 @@ const LocationRow: React.FC<LocationRowProps> = React.memo(({ location, days, sh
       {days.map(day => {
         const droppableId = `${location.id}@${day.formattedDate}`;
         const dayShifts = shifts[day.formattedDate] || [];
+        const isTodayColumn = isToday(parseISO(day.formattedDate));
 
         return (
           <Droppable key={day.formattedDate} droppableId={droppableId}>
@@ -65,6 +66,7 @@ const LocationRow: React.FC<LocationRowProps> = React.memo(({ location, days, sh
                 {...provided.droppableProps}
                 isDraggingOver={snapshot.isDraggingOver as boolean}
                 isEmpty={dayShifts.length === 0 && !snapshot.isDraggingOver}
+                isToday={isTodayColumn}
               >
                 {dayShifts.map((shift, index) => (
                   <ShiftCard

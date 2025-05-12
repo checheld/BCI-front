@@ -18,12 +18,12 @@ export const LocationNameColumn = styled.div`
   align-items: center;
 `;
 
-export const DayColumnContainer = styled.div<{ isDraggingOver: boolean; isEmpty?: boolean }>`
+export const DayColumnContainer = styled.div<{ isDraggingOver: boolean; isEmpty?: boolean; isToday?: boolean }>`
   flex: 1;
   padding: 0.8rem;
   border-right: 1px solid #eee;
   min-width: 12rem;
-  background-color: ${props => (props.isDraggingOver ? '#e3f2fd' : '#fff')};
+  background-color: ${props => (props.isToday ? '#ebf6fd' : (props.isDraggingOver ? '#e3f2fd' : '#fff'))};
   transition: background-color 0.2s ease;
   min-height: 6rem;
   display: flex;
