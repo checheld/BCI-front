@@ -11,6 +11,9 @@ import AccessTimeFilledIcon from '@mui/icons-material/AccessTimeFilled';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
 import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
 import VisibilityIcon from '@mui/icons-material/Visibility';
+import QueueIcon from '@mui/icons-material/QueueOutlined';
+import DashboardIcon from '@mui/icons-material/DashboardOutlined';
+import AddIcon from '@mui/icons-material/AddOutlined';
 import TimelapseIcon from '@mui/icons-material/Timelapse';
 import { differenceInMinutes } from 'date-fns';
 import moment from 'moment';
@@ -217,12 +220,24 @@ const ShiftCard = ({ shift, index, onDelete, onEdit }: ShiftCardProps) => {
                 openWhatsApp(shift.phoneNumber);
               }} disabled={!shift.phoneNumber}>
                 <ChatBubbleOutlineIcon sx={{ mr: '0.4rem' }} />
-                Message
+                Chat
               </MenuItem>
               {/* <MenuItem onClick={() => { handleMenuClose(); handleViewMore(); }}>
                 <VisibilityIcon sx={{ mr: '0.4rem' }} />
                 View more
               </MenuItem> */}
+              <MenuItem onClick={() => { handleMenuClose(); handleEdit(); }}>
+                <AddIcon sx={{ mr: '0.4rem' }} />
+                Add task - wip
+              </MenuItem>
+              <MenuItem onClick={() => { handleMenuClose(); handleEdit(); }}>
+                <QueueIcon sx={{ mr: '0.4rem' }} />
+                Copy to tomorrow - wip
+              </MenuItem>
+              <MenuItem onClick={() => { handleMenuClose(); handleEdit(); }}>
+                <DashboardIcon sx={{ mr: '0.4rem' }} />
+                Get Report - wip
+              </MenuItem>
               <MenuItem onClick={handleInternalDelete}>
                 <DeleteOutlineIcon sx={{ mr: '0.4rem' }} />
                 Delete
