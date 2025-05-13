@@ -50,33 +50,55 @@ const getShiftStatusInfo = (shift: AssignedShift): { status?: ShiftStatus; onTim
   getShiftBasicStatusColor('clockin', shift);
 
   if (isTodayOrEarlier && shift.clockIn && clockIn && Object.keys(clockIn).length > 0) {
-    if (!clockIn) {
-      status = ShiftStatus.Late;
-    } else if (clockIn && !clockOut) {
-      status = ShiftStatus.Clockin;
-      const isBeforeToday = moment(shiftDate).isBefore(today);
-      if (isBeforeToday) {
-        onTimeDifferenceText = 'Didn\'t clock out.';
-      } else if (clockIn.differenceMinutes !== undefined && clockIn.differenceMinutes > 0) {
-        onTimeDifferenceText = `Late: ${clockIn.differenceMinutes}m`;
-      } else if (clockIn.differenceMinutes !== undefined) {
-        onTimeDifferenceText = `On-time: ${Math.abs(clockIn.differenceMinutes)}m`;
-      }
-    } else if (clockIn && clockOut) {
-      status = ShiftStatus.Ontime;
-      const clockInDiff = clockIn.differenceMinutes;
-      const clockOutDiff = clockOut.differenceMinutes;
+    status = ShiftStatus.Ontime;
+    onTimeDifferenceText = ShiftStatus.Ontime;
 
-      if (clockInDiff !== undefined && clockInDiff > 0) {
-        onTimeDifferenceText = `Clock In Late: ${clockInDiff}m`;
-      } else if (clockOutDiff !== undefined && clockOutDiff < 0) {
-        onTimeDifferenceText = `Clock Out Early: ${Math.abs(clockOutDiff)}m`;
-      } else {
-        onTimeDifferenceText = 'On-time';
+    if (!clockIn && !clockOut) {
+      status = ShiftStatus.Late;
+      onTimeDifferenceText = ShiftStatus.Late;
+    } else if (clockIn && clockOut) {
+      const clockInDiff = clockIn.differenceMinutes === undefined ? 0 : clockIn.differenceMinutes;
+      const clockOutDiff = clockOut.differenceMinutes === undefined ? 0 : clockOut.differenceMinutes;
+      console.log({
+        clockOutDiff,
+        clockInDiff,
+      });
+      if (clockInDiff > 0 && clockOutDiff < 0) {
+        status = ShiftStatus.Late;
+        onTimeDifferenceText = 'Late';
       }
     }
+
+    // if (!clockIn) {
+    //   status = ShiftStatus.Late;
+    // } else if (clockIn && !clockOut) {
+
+    //   status = ShiftStatus.Clockin;
+    //   const isBeforeToday = moment(shiftDate).isBefore(today);
+    //   if (isBeforeToday) {
+    //     onTimeDifferenceText = 'Didn\'t clock out.';
+    //   } else if (clockIn.differenceMinutes !== undefined && clockIn.differenceMinutes > 0) {
+    //     onTimeDifferenceText = `Late: ${clockIn.differenceMinutes}m`;
+    //   } else if (clockIn.differenceMinutes !== undefined) {
+    //     onTimeDifferenceText = `On-time: ${Math.abs(clockIn.differenceMinutes)}m`;
+    //   }
+
+    // } else if (clockIn && clockOut) {
+    //   status = ShiftStatus.Ontime;
+    //   const clockInDiff = clockIn.differenceMinutes;
+    //   const clockOutDiff = clockOut.differenceMinutes;
+
+    //   if (clockInDiff !== undefined && clockInDiff > 0) {
+    //     onTimeDifferenceText = `Clock In Late: ${clockInDiff}m`;
+    //   } else if (clockOutDiff !== undefined && clockOutDiff < 0) {
+    //     onTimeDifferenceText = `Clock Out Early: ${Math.abs(clockOutDiff)}m`;
+    //   } else {
+    //     onTimeDifferenceText = 'On-time';
+    //   }
+    // }
   } else if (isTodayOrEarlier && hasStartTimePassed) {
     status = ShiftStatus.Late;
+    onTimeDifferenceText = ShiftStatus.Late;
   }
 
   return { status, onTimeDifferenceText };
@@ -178,6 +200,10 @@ const ShiftCard = ({ shift, index, weeklyHoursAccumulated, onDelete, onEdit }: S
     ? weeklyHoursAccumulated[shift.employeeId] || 0
     : 0; // 0 if no employee assigned
 
+  shift.weeklyHoursAccumulated = employeeWeeklyTotalMinutes;
+
+  console.log({ shift });
+
   return (
     <Draggable draggableId={shift.assignmentId} index={index}>
       {(provided, snapshot) => (
@@ -195,30 +221,33 @@ const ShiftCard = ({ shift, index, weeklyHoursAccumulated, onDelete, onEdit }: S
         >
           <styled.Header>
             <styled.AvatarContainer>
-              <Avatar sx={{
-                width: '3rem', height: '3rem', mr: '0.4rem', backgroundColor: status === ShiftStatus.Late ? '#f44336' : undefined,
-              }}>
-                {shift.employeeName ? shift.employeeName.charAt(0).toUpperCase() : 'S'}
+              <Avatar
+                alt='Picture'
+                src={shift.employeePicture ?? undefined}
+                sx={{
+                  width: '3rem', height: '3rem', mr: '0.4rem', backgroundColor: status === ShiftStatus.Late ? '#f44336' : undefined,
+                }}>
+                {shift.employeePicture ? null : shift.employeeName.charAt(0).toUpperCase()}
               </Avatar>
             </styled.AvatarContainer>
             <styled.InfoContainer>
 
               <Typography variant='body2'>
-              Plan:<span style={{ fontWeight: 'bold' }}>{`${shift.startTime} - ${shift.endTime}`}</span>{' PST'}
+                <styled.SmallLabel>Plan:</styled.SmallLabel><span style={{ fontWeight: 'bold' }}>{`${shift.startTime} - ${shift.endTime}`}</span><styled.SmallLabel>{' PST'}</styled.SmallLabel>
               </Typography>
 
-              <Typography variant='body2'  style={{opacity:0.7}}>
-              Real:<span style={{ fontWeight: 'bold' }}>{clockIn ? (
+              <Typography variant='body2' style={{ opacity: 0.7 }}>
+                <styled.SmallLabel>Real:</styled.SmallLabel><span style={{ fontWeight: 'bold' }}>{clockIn ? (
                   <span style={{ color: getShiftBasicStatusColor('clockin', shift) }}>
-                    {status === ShiftStatus.Ontime && clockIn?.time ? `${clockIn.time}` : ''}
+                    {clockIn?.time ? `${clockIn.time}` : ''}
                   </span>) : ''}
                 {' - '}
                 {clockOut ? (
                   <span style={{ color: getShiftBasicStatusColor('clockout', shift) }}>
-                    {status === ShiftStatus.Ontime && clockOut?.time ? `${clockOut.time}` : ''}
+                    {clockOut?.time ? `${clockOut.time}` : ''}
                   </span>
                 ) : ''}
-                </span>{' PST'}
+                </span> <styled.SmallLabel>{' PST'}</styled.SmallLabel>
               </Typography>
 
             </styled.InfoContainer>
@@ -287,37 +316,22 @@ const ShiftCard = ({ shift, index, weeklyHoursAccumulated, onDelete, onEdit }: S
           <styled.Footer>
             <styled.TimeInfo>
               <Typography variant='caption' sx={{ mt: '0.4rem' }}>
-                Total day:
+                {'Total '}
                 <span style={{ color: getShiftBasicStatusColor('total-day', shift) }}>
-                  {`${hours}h ${minutes}m`}
+                Day:<b>{`${hours}h ${minutes}m`}</b>
                 </span>
               </Typography>
             </styled.TimeInfo>
             <styled.OnTimeInfo>
               <styled.TimeInfo>
-                {/* Display Total Week Hours */}
-                <Typography variant='caption' sx={{ mt: '0.4rem' }}>Total Week: {`${Math.floor(employeeWeeklyTotalMinutes / 60)}h ${employeeWeeklyTotalMinutes % 60}m`}</Typography>
-                </styled.TimeInfo>
-            </styled.OnTimeInfo>
-          </styled.Footer>
-          {clockOut?.time && !isAfter && (
-            <styled.Footer>
-              <styled.TimeInfo>
-                <Typography variant='caption' sx={{ mt: '0.4rem', color: clockIn?.differenceMinutes !== undefined && clockIn?.differenceMinutes > 10 ? '#b71c1c' : '#1b5e20' }}>
-                  <AccessTimeIcon sx={{ mr: '0.4rem', fontSize: 'inherit' }} />
-                  {status === ShiftStatus.Ontime && clockIn?.time ? `${clockIn.time}` : ''}
+                <Typography variant='caption' sx={{ mt: '0.4rem' }}>
+                  <span style={{ color: getShiftBasicStatusColor('total-week', shift) }}>
+                  Week: <b>{`${Math.floor(employeeWeeklyTotalMinutes / 60)}h`}</b>
+                  </span>
                 </Typography>
               </styled.TimeInfo>
-              <styled.OnTimeInfo>
-                <Typography
-                  variant='caption'
-                  sx={{ mt: '0.4rem', color: clockOut.differenceMinutes !== undefined && clockOut?.differenceMinutes < -10 ? '#b71c1c' : '#1b5e20' }}>
-                  <AccessTimeFilledIcon sx={{ mr: '0.8rem', fontSize: 'inherit' }} />
-                  {status === ShiftStatus.Ontime && clockOut?.time ? `${clockOut.time}` : ''}
-                </Typography>
-              </styled.OnTimeInfo>
-            </styled.Footer>
-          )}
+            </styled.OnTimeInfo>
+          </styled.Footer>
         </styled.ShiftCardContainer>
       )}
     </Draggable>
@@ -326,13 +340,11 @@ const ShiftCard = ({ shift, index, weeklyHoursAccumulated, onDelete, onEdit }: S
 
 export default ShiftCard;
 
-
 /* Add Real Day time here if needed, using clockIn and clockOut times */
 /* Example (simplified): */
 /* {clockIn && clockOut && (
   ` | Real Day: ${calculateRealDuration(clockIn.time, clockOut.time)}h ${calculateRealDuration(clockIn.time, clockOut.time)}m`
 )} */
-
 
 // Helper function (optional, you can add this or similar logic elsewhere)
 // Example: Calculate real duration if clock-in/out times are available

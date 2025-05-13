@@ -3,7 +3,7 @@ import { differenceInMinutes } from 'date-fns';
 import { type AssignedShift } from '@/types/shift';
 import { timeStringToDate } from '@/utils/timeStringToDate';
 
-type ShiftBasicStatusKey = 'clockin' | 'clockout' | 'total-day' | 'late';
+type ShiftBasicStatusKey = 'clockin' | 'clockout' | 'total-day' | 'total-week' | 'late';
 
 export function getShiftBasicStatusColor(key: ShiftBasicStatusKey, shift: AssignedShift): string {
   switch (key) {
@@ -38,6 +38,16 @@ export function getShiftBasicStatusColor(key: ShiftBasicStatusKey, shift: Assign
       const hours = Math.floor(totalMinutes / 60);
 
       if (hours > 8) {
+        return '#b71c1c';
+      }
+
+      return '#1b5e20';
+    }
+
+    case 'total-week': {
+      const weeklyHoursAccumulated = shift.weeklyHoursAccumulated ? shift.weeklyHoursAccumulated / 60 : 0;
+
+      if (weeklyHoursAccumulated > 40) {
         return '#b71c1c';
       }
 

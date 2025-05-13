@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { DragDropContext } from 'react-beautiful-dnd';
-import { format, parseISO } from 'date-fns';
+import { format, parseISO, differenceInMinutes } from 'date-fns';
 import LocationRow from './LocationRow/LocationRow';
 import * as styled from './ShiftSchedulerStyles';
 import {
@@ -10,11 +10,7 @@ import {
 } from '@/types/shift';
 import api from '@/services/api/admin';
 import getCurrentWeekFormatted from '@/utils/generateWeek';
-
-
-import { differenceInMinutes } from 'date-fns';
 import { timeStringToDate } from '@/utils/timeStringToDate';
-
 
 type ShiftSchedulerProps = {
   locations: LocationShift[];
@@ -34,34 +30,58 @@ const ShiftScheduler: React.FC<ShiftSchedulerProps> = React.memo(({ locations, o
     }));
   }, [locations]);
 
+  // Memoized map to quickly look up clock-in/out data by employee ID and date
+  const employeeClockDataMap = React.useMemo(() => {
+    const clockData: Record<string, Record<string, { clockIn?: ClockInOutData; clockOut?: ClockInOutData }>> = {}; // employeeId (string) -> date (yyyy-MM-dd) -> clockData
 
-    const weeklyHoursAccumulated = React.useMemo(() => {
-      const totals: Record<string, number> = {}; // employeeId -> totalMinutes
+    for (const location of locations) {
+      if (location.shifts && location.shifts.length > 0) {
+        for (const shift of location.shifts) {
+          if (shift.employeeId?._id && shift.inoutRegister && shift.inoutRegister.length > 0) {
+            const employeeIdString = shift.employeeId._id;
+            const inOutRegister = shift.inoutRegister[0];
+            const formattedDate: string = format(parseISO(shift.date), 'yyyy-MM-dd');
 
-      // Iterate through the schedule structure (locations -> dates -> shifts)
-      for (const locationId in schedule) {
-        if (Object.prototype.hasOwnProperty.call(schedule, locationId)) {
-          const datesSchedule = schedule[locationId];
-          for (const date in datesSchedule) {
-            if (Object.prototype.hasOwnProperty.call(datesSchedule, date)) {
-              const shiftsForDay = datesSchedule[date];
-              for (const shift of shiftsForDay) {
-                if (shift.employeeId) { // Only calculate for assigned shifts
-                  try {
-                    const startTime = timeStringToDate(shift.startTime);
-                    const endTime = timeStringToDate(shift.endTime);
-                    const duration = differenceInMinutes(endTime, startTime);
-                    console.log({ employeeId: shift.employeeId, duration, startTime, endTime });
-                    totals[shift.employeeId] = (totals[shift.employeeId] || 0) + duration;
-                  } catch (error) { /* Handle potential date parsing errors silently */ }
-                }
+            clockData[employeeIdString] ||= {};
+
+            clockData[employeeIdString][formattedDate] = {
+              clockIn: inOutRegister.clock_in,
+              clockOut: inOutRegister.clock_out,
+            };
+          }
+        }
+      }
+    }
+
+    return clockData;
+  }, [locations]); // Recreate when the initial locations prop changes
+
+  const weeklyHoursAccumulated = React.useMemo(() => {
+    const totals: Record<string, number> = {}; // employeeId -> totalMinutes
+
+    for (const locationId in schedule) {
+      if (Object.hasOwn(schedule, locationId)) {
+        const datesSchedule = schedule[locationId];
+        for (const date in datesSchedule) {
+          if (Object.hasOwn(datesSchedule, date)) {
+            const shiftsForDay = datesSchedule[date];
+            for (const shift of shiftsForDay) {
+              if (shift.employeeId) {
+                try {
+                  const startTime = timeStringToDate(shift.startTime);
+                  const endTime = timeStringToDate(shift.endTime);
+                  const duration = differenceInMinutes(endTime, startTime);
+                  totals[shift.employeeId] = (totals[shift.employeeId] || 0) + duration;
+                } catch { /* Handle potential date parsing errors silently */ }
               }
             }
           }
         }
       }
-      return totals;
-    }, [schedule]); // Recalculate when the schedule state changes
+    }
+
+    return totals;
+  }, [schedule]);
 
   React.useEffect(() => {
     const initialSchedule: ScheduleData = {};
@@ -89,6 +109,7 @@ const ShiftScheduler: React.FC<ShiftSchedulerProps> = React.memo(({ locations, o
             name: shift.name,
             employeeId: shift.employeeId?._id,
             employeeName: `${shift.employeeId?.first_name} ${shift.employeeId?.last_name}`,
+            employeePicture: shift.employeeId?.picture,
             phoneNumber: shift.employeeId?.phone_number,
             clockIn,
             clockOut,
@@ -127,11 +148,26 @@ const ShiftScheduler: React.FC<ShiftSchedulerProps> = React.memo(({ locations, o
       }
 
       if (movingShift) {
+        const oldDate = movingShift.date;
         movingShift.staffId = destLocationId;
         movingShift.date = destDate;
+
+        movingShift.clockIn = undefined;
+        movingShift.clockOut = undefined;
+
+        if (movingShift.employeeId) {
+          const employeeClockDataForDestDate = employeeClockDataMap?.[movingShift.employeeId]?.[destDate];
+          if (employeeClockDataForDestDate) {
+            movingShift.clockIn = employeeClockDataForDestDate.clockIn;
+            movingShift.clockOut = employeeClockDataForDestDate.clockOut;
+            console.log(`Shift ${draggableId} moved. Found and attached clock data for employee ${movingShift.employeeId} from ${oldDate}  on ${destDate}.`);
+          }
+        }
+
         newSchedule[destLocationId] ||= {};
         newSchedule[destLocationId][destDate] ||= [];
         newSchedule[destLocationId][destDate].splice(destination.index, 0, movingShift);
+        console.log({ movingShift });
         return newSchedule;
       }
 
@@ -153,10 +189,6 @@ const ShiftScheduler: React.FC<ShiftSchedulerProps> = React.memo(({ locations, o
       console.error('Failed to update shift on the backend:', error);
     }
   };
-
-  console.log({
-    weeklyHoursAccumulated
-  })
 
   return (
     <DragDropContext onDragEnd={onDragEnd}>

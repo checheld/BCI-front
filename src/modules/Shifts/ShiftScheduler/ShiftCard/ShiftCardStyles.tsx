@@ -65,3 +65,7 @@ export const OnTimeInfo = styled(Box)`
   flex-direction: row;
   justify-content: flex-end;
 `;
+
+export const SmallLabel = styled.span`
+  font-size: 1.2rem;
+`;
