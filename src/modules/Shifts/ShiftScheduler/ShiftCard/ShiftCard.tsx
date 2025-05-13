@@ -6,15 +6,10 @@ import {
 } from '@mui/material';
 import ChatBubbleOutlineIcon from '@mui/icons-material/ChatBubbleOutline';
 import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
-import AccessTimeIcon from '@mui/icons-material/AccessTime';
-import AccessTimeFilledIcon from '@mui/icons-material/AccessTimeFilled';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
-import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
-import VisibilityIcon from '@mui/icons-material/Visibility';
 import QueueIcon from '@mui/icons-material/QueueOutlined';
 import DashboardIcon from '@mui/icons-material/DashboardOutlined';
 import AddIcon from '@mui/icons-material/AddOutlined';
-import TimelapseIcon from '@mui/icons-material/Timelapse';
 import { differenceInMinutes } from 'date-fns';
 import moment from 'moment';
 import * as styled from './ShiftCardStyles';
@@ -57,45 +52,14 @@ const getShiftStatusInfo = (shift: AssignedShift): { status?: ShiftStatus; onTim
       status = ShiftStatus.Late;
       onTimeDifferenceText = ShiftStatus.Late;
     } else if (clockIn && clockOut) {
-      const clockInDiff = clockIn.differenceMinutes === undefined ? 0 : clockIn.differenceMinutes;
-      const clockOutDiff = clockOut.differenceMinutes === undefined ? 0 : clockOut.differenceMinutes;
-      console.log({
-        clockOutDiff,
-        clockInDiff,
-      });
+      const clockInDiff = clockIn.differenceMinutes ?? 0;
+      const clockOutDiff = clockOut.differenceMinutes ?? 0;
+
       if (clockInDiff > 0 && clockOutDiff < 0) {
         status = ShiftStatus.Late;
         onTimeDifferenceText = 'Late';
       }
     }
-
-    // if (!clockIn) {
-    //   status = ShiftStatus.Late;
-    // } else if (clockIn && !clockOut) {
-
-    //   status = ShiftStatus.Clockin;
-    //   const isBeforeToday = moment(shiftDate).isBefore(today);
-    //   if (isBeforeToday) {
-    //     onTimeDifferenceText = 'Didn\'t clock out.';
-    //   } else if (clockIn.differenceMinutes !== undefined && clockIn.differenceMinutes > 0) {
-    //     onTimeDifferenceText = `Late: ${clockIn.differenceMinutes}m`;
-    //   } else if (clockIn.differenceMinutes !== undefined) {
-    //     onTimeDifferenceText = `On-time: ${Math.abs(clockIn.differenceMinutes)}m`;
-    //   }
-
-    // } else if (clockIn && clockOut) {
-    //   status = ShiftStatus.Ontime;
-    //   const clockInDiff = clockIn.differenceMinutes;
-    //   const clockOutDiff = clockOut.differenceMinutes;
-
-    //   if (clockInDiff !== undefined && clockInDiff > 0) {
-    //     onTimeDifferenceText = `Clock In Late: ${clockInDiff}m`;
-    //   } else if (clockOutDiff !== undefined && clockOutDiff < 0) {
-    //     onTimeDifferenceText = `Clock Out Early: ${Math.abs(clockOutDiff)}m`;
-    //   } else {
-    //     onTimeDifferenceText = 'On-time';
-    //   }
-    // }
   } else if (isTodayOrEarlier && hasStartTimePassed) {
     status = ShiftStatus.Late;
     onTimeDifferenceText = ShiftStatus.Late;
@@ -202,8 +166,6 @@ const ShiftCard = ({ shift, index, weeklyHoursAccumulated, onDelete, onEdit }: S
 
   shift.weeklyHoursAccumulated = employeeWeeklyTotalMinutes;
 
-  console.log({ shift });
-
   return (
     <Draggable draggableId={shift.assignmentId} index={index}>
       {(provided, snapshot) => (
@@ -263,34 +225,26 @@ const ShiftCard = ({ shift, index, weeklyHoursAccumulated, onDelete, onEdit }: S
                 'aria-labelledby': 'basic-button',
               }}
             >
-              {/* <MenuItem onClick={() => { handleMenuClose(); handleEdit(); }}>
-                <EditOutlinedIcon sx={{ mr: '0.4rem' }} />
-                Edit
-              </MenuItem> */}
               <MenuItem onClick={() => {
                 openWhatsApp(shift.phoneNumber);
               }} disabled={!shift.phoneNumber}>
                 <ChatBubbleOutlineIcon sx={{ mr: '0.4rem' }} />
                 Chat
               </MenuItem>
-              {/* <MenuItem onClick={() => { handleMenuClose(); handleViewMore(); }}>
-                <VisibilityIcon sx={{ mr: '0.4rem' }} />
-                View more
-              </MenuItem> */}
               <MenuItem onClick={() => {
-                handleMenuClose(); handleEdit();
+                handleMenuClose();
               }}>
                 <AddIcon sx={{ mr: '0.4rem' }} />
                 Add task - wip
               </MenuItem>
               <MenuItem onClick={() => {
-                handleMenuClose(); handleEdit();
+                handleMenuClose();
               }}>
                 <QueueIcon sx={{ mr: '0.4rem' }} />
                 Copy to tomorrow - wip
               </MenuItem>
               <MenuItem onClick={() => {
-                handleMenuClose(); handleEdit();
+                handleMenuClose();
               }}>
                 <DashboardIcon sx={{ mr: '0.4rem' }} />
                 Get Report - wip

@@ -53,9 +53,5 @@ export function getShiftBasicStatusColor(key: ShiftBasicStatusKey, shift: Assign
 
       return '#1b5e20';
     }
-
-    default: {
-      return '#9e9e9e';
-    }
   }
 }
