@@ -6,17 +6,16 @@ import {
 } from '@mui/material';
 import ChatBubbleOutlineIcon from '@mui/icons-material/ChatBubbleOutline';
 import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
-import AccessTimeIcon from '@mui/icons-material/AccessTime';
-import AccessTimeFilledIcon from '@mui/icons-material/AccessTimeFilled';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
-import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
-import VisibilityIcon from '@mui/icons-material/Visibility';
-import TimelapseIcon from '@mui/icons-material/Timelapse';
+import QueueIcon from '@mui/icons-material/QueueOutlined';
+import DashboardIcon from '@mui/icons-material/DashboardOutlined';
+import AddIcon from '@mui/icons-material/AddOutlined';
 import { differenceInMinutes } from 'date-fns';
 import moment from 'moment';
 import * as styled from './ShiftCardStyles';
 import { type AssignedShift, type ClockInOutData } from '@/types/shift';
 import { timeStringToDate } from '@/utils/timeStringToDate';
+import { getShiftBasicStatusColor } from '@/utils/statusColorShifts';
 
 enum ShiftStatus {
   Late = 'late',
@@ -27,6 +26,7 @@ enum ShiftStatus {
  type ShiftCardProps = {
    shift: AssignedShift;
    index: number;
+   weeklyHoursAccumulated?: Record<string, number>;
    onDelete: (assignmentId: string) => void;
    onEdit?: (shift: AssignedShift) => void;
  };
@@ -42,34 +42,27 @@ const getShiftStatusInfo = (shift: AssignedShift): { status?: ShiftStatus; onTim
   let status: ShiftStatus | undefined;
   let onTimeDifferenceText: string | undefined;
 
-  if (isTodayOrEarlier && shift.clockIn && clockIn && Object.keys(clockIn).length > 0) {
-    if (!clockIn) {
-      status = ShiftStatus.Late;
-    } else if (clockIn && !clockOut) {
-      status = ShiftStatus.Clockin;
-      const isBeforeToday = moment(shiftDate).isBefore(today);
-      if (isBeforeToday) {
-        onTimeDifferenceText = 'Didn\'t clock out.';
-      } else if (clockIn.differenceMinutes !== undefined && clockIn.differenceMinutes > 0) {
-        onTimeDifferenceText = `Late: ${clockIn.differenceMinutes}m`;
-      } else if (clockIn.differenceMinutes !== undefined) {
-        onTimeDifferenceText = `On-time: ${Math.abs(clockIn.differenceMinutes)}m`;
-      }
-    } else if (clockIn && clockOut) {
-      status = ShiftStatus.Ontime;
-      const clockInDiff = clockIn.differenceMinutes;
-      const clockOutDiff = clockOut.differenceMinutes;
+  getShiftBasicStatusColor('clockin', shift);
 
-      if (clockInDiff !== undefined && clockInDiff > 0) {
-        onTimeDifferenceText = `Clock In Late: ${clockInDiff}m`;
-      } else if (clockOutDiff !== undefined && clockOutDiff < 0) {
-        onTimeDifferenceText = `Clock Out Early: ${Math.abs(clockOutDiff)}m`;
-      } else {
-        onTimeDifferenceText = 'On-time';
+  if (isTodayOrEarlier && shift.clockIn && clockIn && Object.keys(clockIn).length > 0) {
+    status = ShiftStatus.Ontime;
+    onTimeDifferenceText = ShiftStatus.Ontime;
+
+    if (!clockIn && !clockOut) {
+      status = ShiftStatus.Late;
+      onTimeDifferenceText = ShiftStatus.Late;
+    } else if (clockIn && clockOut) {
+      const clockInDiff = clockIn.differenceMinutes ?? 0;
+      const clockOutDiff = clockOut.differenceMinutes ?? 0;
+
+      if (clockInDiff > 0 && clockOutDiff < 0) {
+        status = ShiftStatus.Late;
+        onTimeDifferenceText = 'Late';
       }
     }
   } else if (isTodayOrEarlier && hasStartTimePassed) {
     status = ShiftStatus.Late;
+    onTimeDifferenceText = ShiftStatus.Late;
   }
 
   return { status, onTimeDifferenceText };
@@ -95,7 +88,7 @@ const getStatusText = (status: ShiftStatus | undefined): string => {
   }
 };
 
-const ShiftCard = ({ shift, index, onDelete, onEdit }: ShiftCardProps) => {
+const ShiftCard = ({ shift, index, weeklyHoursAccumulated, onDelete, onEdit }: ShiftCardProps) => {
   const handleEdit = () => {
     // TODO: Implement shift editing logic (e.g., open a modal)
     console.log('Editing shift:', shift);
@@ -166,6 +159,13 @@ const ShiftCard = ({ shift, index, onDelete, onEdit }: ShiftCardProps) => {
     return '#1b5e20';
   };
 
+  // Get the accumulated weekly hours for this employee
+  const employeeWeeklyTotalMinutes = shift.employeeId && weeklyHoursAccumulated
+    ? weeklyHoursAccumulated[shift.employeeId] || 0
+    : 0; // 0 if no employee assigned
+
+  shift.weeklyHoursAccumulated = employeeWeeklyTotalMinutes;
+
   return (
     <Draggable draggableId={shift.assignmentId} index={index}>
       {(provided, snapshot) => (
@@ -183,19 +183,35 @@ const ShiftCard = ({ shift, index, onDelete, onEdit }: ShiftCardProps) => {
         >
           <styled.Header>
             <styled.AvatarContainer>
-              <Avatar sx={{
-                width: '3rem', height: '3rem', mr: '0.4rem', backgroundColor: status === ShiftStatus.Late ? '#f44336' : undefined,
-              }}>
-                {shift.employeeName ? shift.employeeName.charAt(0).toUpperCase() : 'S'}
+              <Avatar
+                alt='Picture'
+                src={shift.employeePicture ?? undefined}
+                sx={{
+                  width: '3rem', height: '3rem', mr: '0.4rem', backgroundColor: status === ShiftStatus.Late ? '#f44336' : undefined,
+                }}>
+                {shift.employeePicture ? null : shift.employeeName.charAt(0).toUpperCase()}
               </Avatar>
             </styled.AvatarContainer>
             <styled.InfoContainer>
-              <Typography variant='body2' fontWeight='bold'>
-                {`${shift.startTime} - ${shift.endTime}`}
+
+              <Typography variant='body2'>
+                <styled.SmallLabel>Plan:</styled.SmallLabel><span style={{ fontWeight: 'bold' }}>{`${shift.startTime} - ${shift.endTime}`}</span><styled.SmallLabel>{' PST'}</styled.SmallLabel>
               </Typography>
-              <Typography variant='caption'>
-                {shift.employeeName || 'Shift'}
+
+              <Typography variant='body2' style={{ opacity: 0.7 }}>
+                <styled.SmallLabel>Real:</styled.SmallLabel><span style={{ fontWeight: 'bold' }}>{clockIn ? (
+                  <span style={{ color: getShiftBasicStatusColor('clockin', shift) }}>
+                    {clockIn?.time ? `${clockIn.time}` : ''}
+                  </span>) : ''}
+                {' - '}
+                {clockOut ? (
+                  <span style={{ color: getShiftBasicStatusColor('clockout', shift) }}>
+                    {clockOut?.time ? `${clockOut.time}` : ''}
+                  </span>
+                ) : ''}
+                </span> <styled.SmallLabel>{' PST'}</styled.SmallLabel>
               </Typography>
+
             </styled.InfoContainer>
             <IconButton onClick={handleMenuClick} aria-label='chat with employee' size='small' disabled={!shift.phoneNumber}>
               <MoreHorizIcon />
@@ -209,20 +225,30 @@ const ShiftCard = ({ shift, index, onDelete, onEdit }: ShiftCardProps) => {
                 'aria-labelledby': 'basic-button',
               }}
             >
-              {/* <MenuItem onClick={() => { handleMenuClose(); handleEdit(); }}>
-                <EditOutlinedIcon sx={{ mr: '0.4rem' }} />
-                Edit
-              </MenuItem> */}
               <MenuItem onClick={() => {
                 openWhatsApp(shift.phoneNumber);
               }} disabled={!shift.phoneNumber}>
                 <ChatBubbleOutlineIcon sx={{ mr: '0.4rem' }} />
-                Message
+                Chat
               </MenuItem>
-              {/* <MenuItem onClick={() => { handleMenuClose(); handleViewMore(); }}>
-                <VisibilityIcon sx={{ mr: '0.4rem' }} />
-                View more
-              </MenuItem> */}
+              <MenuItem onClick={() => {
+                handleMenuClose();
+              }}>
+                <AddIcon sx={{ mr: '0.4rem' }} />
+                Add task - wip
+              </MenuItem>
+              <MenuItem onClick={() => {
+                handleMenuClose();
+              }}>
+                <QueueIcon sx={{ mr: '0.4rem' }} />
+                Copy to tomorrow - wip
+              </MenuItem>
+              <MenuItem onClick={() => {
+                handleMenuClose();
+              }}>
+                <DashboardIcon sx={{ mr: '0.4rem' }} />
+                Get Report - wip
+              </MenuItem>
               <MenuItem onClick={handleInternalDelete}>
                 <DeleteOutlineIcon sx={{ mr: '0.4rem' }} />
                 Delete
@@ -231,9 +257,8 @@ const ShiftCard = ({ shift, index, onDelete, onEdit }: ShiftCardProps) => {
           </styled.Header>
           <styled.Footer>
             <styled.TimeInfo>
-              <TimelapseIcon sx={{ mr: '0.4rem', fontSize: 'inherit' }} />
-              <Typography variant='caption' sx={{ mt: '0.4rem' }}>
-                {`${hours}h ${minutes}m`}
+              <Typography variant='caption'>
+                {shift.employeeName || 'Shift'}
               </Typography>
             </styled.TimeInfo>
             <styled.OnTimeInfo>
@@ -242,24 +267,25 @@ const ShiftCard = ({ shift, index, onDelete, onEdit }: ShiftCardProps) => {
               </Typography>
             </styled.OnTimeInfo>
           </styled.Footer>
-          {clockOut?.time && !isAfter && (
-            <styled.Footer>
+          <styled.Footer>
+            <styled.TimeInfo>
+              <Typography variant='caption' sx={{ mt: '0.4rem' }}>
+                {'Total '}
+                <span style={{ color: getShiftBasicStatusColor('total-day', shift) }}>
+                Day:<b>{`${hours}h ${minutes}m`}</b>
+                </span>
+              </Typography>
+            </styled.TimeInfo>
+            <styled.OnTimeInfo>
               <styled.TimeInfo>
-                <Typography variant='caption' sx={{ mt: '0.4rem', color: clockIn?.differenceMinutes !== undefined && clockIn?.differenceMinutes > 10 ? '#b71c1c' : '#1b5e20' }}>
-                  <AccessTimeIcon sx={{ mr: '0.4rem', fontSize: 'inherit' }} />
-                  {status === ShiftStatus.Ontime && clockIn?.time ? `${clockIn.time}` : ''}
+                <Typography variant='caption' sx={{ mt: '0.4rem' }}>
+                  <span style={{ color: getShiftBasicStatusColor('total-week', shift) }}>
+                  Week: <b>{`${Math.floor(employeeWeeklyTotalMinutes / 60)}h`}</b>
+                  </span>
                 </Typography>
               </styled.TimeInfo>
-              <styled.OnTimeInfo>
-                <Typography
-                  variant='caption'
-                  sx={{ mt: '0.4rem', color: clockOut.differenceMinutes !== undefined && clockOut?.differenceMinutes < -10 ? '#b71c1c' : '#1b5e20' }}>
-                  <AccessTimeFilledIcon sx={{ mr: '0.8rem', fontSize: 'inherit' }} />
-                  {status === ShiftStatus.Ontime && clockOut?.time ? `${clockOut.time}` : ''}
-                </Typography>
-              </styled.OnTimeInfo>
-            </styled.Footer>
-          )}
+            </styled.OnTimeInfo>
+          </styled.Footer>
         </styled.ShiftCardContainer>
       )}
     </Draggable>

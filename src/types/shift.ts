@@ -53,10 +53,12 @@ export type AssignedShift = {
   name: string;
   employeeId: string;
   employeeName: string;
+  employeePicture: string;
   phoneNumber: string;
   locationId?: string;
   clockIn?: ClockInOutData;
   clockOut?: ClockInOutData;
+  weeklyHoursAccumulated?: number;
 };
 
 export type Location = {
@@ -84,6 +86,7 @@ export type EmployeeInfo = {
   _id: string;
   first_name: string;
   last_name: string;
+  picture: string;
   phone_number: string;
   company_id: string;
   created_at: string;
