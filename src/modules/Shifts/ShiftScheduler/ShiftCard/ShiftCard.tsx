@@ -293,19 +293,3 @@ const ShiftCard = ({ shift, index, weeklyHoursAccumulated, onDelete, onEdit }: S
 };
 
 export default ShiftCard;
-
-/* Add Real Day time here if needed, using clockIn and clockOut times */
-/* Example (simplified): */
-/* {clockIn && clockOut && (
-  ` | Real Day: ${calculateRealDuration(clockIn.time, clockOut.time)}h ${calculateRealDuration(clockIn.time, clockOut.time)}m`
-)} */
-
-// Helper function (optional, you can add this or similar logic elsewhere)
-// Example: Calculate real duration if clock-in/out times are available
-// const calculateRealDuration = (clockInTime: string, clockOutTime: string) => {
-//   try {
-//     const start = timeStringToDate(clockInTime);
-//     const end = timeStringToDate(clockOutTime);
-//     return differenceInMinutes(end, start);
-//   } catch (error) { return 0; }
-// };
