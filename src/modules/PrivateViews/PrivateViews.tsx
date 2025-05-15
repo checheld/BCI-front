@@ -73,7 +73,7 @@ const PrivateViews = ({ children }: { children: any }) => {
           setSidebarOpen(false);
         }}
         routes={privateRoutes}
-        title='Navigation Panel'
+        title=''
       />
 
       <Topbar
