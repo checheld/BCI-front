@@ -19,10 +19,10 @@ const Sidebar = ({
   isOpen,
   onClose,
 }: SidebarProps) => {
-  const [openModal, setOpenModal] = React.useState<string | undefined>(null);
+  const [openModal, setOpenModal] = React.useState<string | undefined >('');
 
   const handleCloseModal = () => {
-    setOpenModal(null);
+    setOpenModal('');
   };
 
   const handleClick = (
