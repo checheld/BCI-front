@@ -4,7 +4,7 @@ import TimerIcon from '@mui/icons-material/Timer';
 import TaskIcon from '@mui/icons-material/Task';
 import AssessmentIcon from '@mui/icons-material/Assessment';
 import SettingsIcon from '@mui/icons-material/SettingsOutlined';
-import StartIcon from '@mui/icons-material/StartOutlined';
+import StarIcon from '@mui/icons-material/StarBorderOutlined';
 import HelpIcon from '@mui/icons-material/Help';
 import { type SvgIconComponent } from '@mui/icons-material';
 import type React from 'react';
@@ -57,7 +57,7 @@ export const privateRoutes: Route[] = [
   {
     label: 'Support',
     path: '/support',
-    icon: StartIcon,
+    icon: StarIcon,
   },
 
   {
