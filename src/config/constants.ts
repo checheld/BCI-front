@@ -34,7 +34,7 @@ export const privateRoutes: Route[] = [
   },
   {
     label: 'Whatsapp Chat',
-    path: '/staff',
+    path: 'https://web.whatsapp.com/',
     icon: WhatsAppIcon,
   },
   {

@@ -27,7 +27,16 @@ const Sidebar = ({
         <styled.NavList>
           {routes.map(route => (
             <li key={route.label}>
-              <styled.NavItem href={route.path} onClick={onClose}>
+              <styled.NavItem
+                href={route.path}
+                onClick={onClose}
+                target={route.path.startsWith('http') ? '_blank' : undefined}
+                rel={
+                  route.path.startsWith('http')
+                    ? 'noopener noreferrer'
+                    : undefined
+                }
+              >
                 {route.icon && (
                   <styled.StyledListItemIcon>
                     <route.icon fontSize='small' />
