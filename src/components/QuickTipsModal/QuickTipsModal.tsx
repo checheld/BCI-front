@@ -21,14 +21,14 @@ const quickTipsContent = (
     <p>
       Then either:
       <br />
-      a) Send Invite messages directly to their WhatsApp, or
+      a) Send <b>Invite</b> messages directly to their WhatsApp, or
       <br />
-      b) Create shifts for new staff to confirm their schedule.
+      b) <b>Create shifts</b> for new staff to confirm their schedule.
     </p>
     <p>
       Staff accepts terms and privacy policy before system use.
       <br />
-      Profile images update automatically with first clock-in selfie.
+      <b>Profile images</b> update automatically with first clock-in selfie.
     </p>
     <p>
       <strong>No WhatsApp Yet?</strong>

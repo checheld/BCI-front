@@ -2,6 +2,7 @@ import * as React from 'react';
 import * as styled from './SidebarStyles';
 import type { Route } from '@/config/constants';
 import { QuickTipsModal } from '@/components/QuickTipsModal';
+import { SettingsModal } from '@/components/SettingsModal';
 
 type SidebarProps = {
   children?: React.ReactNode;
@@ -18,10 +19,22 @@ const Sidebar = ({
   isOpen,
   onClose,
 }: SidebarProps) => {
-  const [isQuickTipsModalOpen, setIsQuickTipsModalOpen] = React.useState(false);
+  const [openModal, setOpenModal] = React.useState<string | undefined>(null);
 
-  const handleCloseQuickTipsModal = () => {
-    setIsQuickTipsModalOpen(false);
+  const handleCloseModal = () => {
+    setOpenModal(null);
+  };
+
+  const handleClick = (
+    event: React.MouseEvent<HTMLAnchorElement>,
+    route: Route,
+  ) => {
+    onClose();
+
+    if (route.isModal && route.componentName) {
+      event.preventDefault();
+      setOpenModal(route.componentName);
+    }
   };
 
   return (
@@ -32,27 +45,19 @@ const Sidebar = ({
       <nav>
         <styled.NavList>
           {routes.map(route => {
-            const isModalTrigger = Boolean(route.isModal);
             const isExternalLink = route.path?.startsWith('http') ?? false;
-
-            const handleClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
-              onClose();
-
-              if (isModalTrigger) {
-                event.preventDefault();
-                setIsQuickTipsModalOpen(true);
-              }
-            };
 
             return (
               <li key={route.label}>
                 <styled.NavItem
-                  href={isModalTrigger ? '' : route.path}
-                  onClick={handleClick}
-                  target={!isModalTrigger && isExternalLink ? '_blank' : undefined}
-                  rel={!isModalTrigger && isExternalLink ? 'noopener noreferrer' : undefined}
-                  role={isModalTrigger ? 'button' : 'link'}
-                  aria-haspopup={isModalTrigger ? 'dialog' : undefined}
+                  href={route.isModal ? '' : route.path}
+                  onClick={e => {
+                    handleClick(e, route);
+                  }}
+                  target={!route.isModal && isExternalLink ? '_blank' : undefined}
+                  rel={!route.isModal && isExternalLink ? 'noopener noreferrer' : undefined}
+                  role={route.isModal ? 'button' : 'link'}
+                  aria-haspopup={route.isModal ? 'dialog' : undefined}
                 >
                   {route.icon && (
                     <styled.StyledListItemIcon>
@@ -67,11 +72,13 @@ const Sidebar = ({
         </styled.NavList>
       </nav>
 
-      {/* Render the QuickTipsModal  */}
-      <QuickTipsModal
-        open={isQuickTipsModalOpen}
-        onClose={handleCloseQuickTipsModal}
-      />
+      {/* Render dinámico de modales */}
+      {openModal === 'QuickTipsModal' && (
+        <QuickTipsModal open={true} onClose={handleCloseModal} />
+      )}
+      {openModal === 'SettingsModal' && (
+        <SettingsModal isOpen={true} onClose={handleCloseModal} />
+      )}
     </styled.SidebarContainer>
   );
 };

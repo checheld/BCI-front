@@ -15,6 +15,7 @@ export type Route = {
   label: string;
   icon?: SvgIconComponent | React.ComponentType<React.SVGAttributes<SVGSVGElement>>;
   isModal?: boolean;
+  componentName?: 'QuickTipsModal' | 'SettingsModal';
 };
 
 export const privateRoutes: Route[] = [
@@ -52,6 +53,8 @@ export const privateRoutes: Route[] = [
     label: 'Settings',
     path: '/settings',
     icon: SettingsIcon,
+    isModal: true,
+    componentName: 'SettingsModal',
   },
   {
     label: 'Support',
@@ -63,5 +66,6 @@ export const privateRoutes: Route[] = [
     path: '/quick-tips',
     icon: HelpIcon,
     isModal: true,
+    componentName: 'QuickTipsModal',
   },
 ];
