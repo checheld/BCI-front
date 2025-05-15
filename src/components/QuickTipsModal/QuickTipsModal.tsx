@@ -1,5 +1,6 @@
 import * as React from 'react';
 import Modal from '../Modal/Modal';
+import * as styled from './QuickTipsModalStyles';
 
 type QuickTipsModalProps = {
   open: boolean;
@@ -7,39 +8,39 @@ type QuickTipsModalProps = {
 };
 
 const quickTipsContent = (
-  <React.Fragment>
+  <styled.ModalContent>
     <p>
       <strong>Adding Staff - It's FREE!</strong>
-      <br/><br/>
+      <br /><br />
       Monthly fee applies when staff clock-ins or confirms shifts.
-      <br/>
+      <br />
       No charges for inactive staff members.
-      <br/>
+      <br />
       Add staff with a name &amp; WhatsApp number (use country code).
     </p>
     <p>
       Then either:
-      <br/>
+      <br />
       a) Send Invite messages directly to their WhatsApp, or
-      <br/>
+      <br />
       b) Create shifts for new staff to confirm their schedule.
     </p>
     <p>
       Staff accepts terms and privacy policy before system use.
-      <br/>
+      <br />
       Profile images update automatically with first clock-in selfie.
     </p>
     <p>
       <strong>No WhatsApp Yet?</strong>
-      <br/>
+      <br />
       Add staff members now even if they don’t have WhatsApp. Simply text them later to download the free app from their app store. They can install WhatsApp either before or after being added to your staff list.
     </p>
     <p>
       <strong>What is WhatsApp?</strong>
-      <br/>
+      <br />
       WhatsApp, owned by Facebook, has over 2 billion active users worldwide and is the most used messaging app globally. It’s considered a secure messenger due to its end-to-end encryption, which protects messages from being read by anyone other than the sender and recipient, including WhatsApp itself.
     </p>
-  </React.Fragment>
+  </styled.ModalContent>
 );
 
 const QuickTipsModal: React.FC<QuickTipsModalProps> = ({ open, onClose }) => {
@@ -47,7 +48,7 @@ const QuickTipsModal: React.FC<QuickTipsModalProps> = ({ open, onClose }) => {
     <Modal
       open={open}
       onClose={onClose}
-      title='QUICK TIPS' // Hardcoded title for this specific modal
+      title='QUICK TIPS'
       // actions={...} // Add actions here if needed for the modal footer
     >
       {quickTipsContent} {/* Use the predefined content */}
