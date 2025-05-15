@@ -1,3 +1,4 @@
+import type * as React from 'react';
 import PeopleIcon from '@mui/icons-material/People';
 import PlaceIcon from '@mui/icons-material/Place';
 import TimerIcon from '@mui/icons-material/Timer';
@@ -7,13 +8,13 @@ import SettingsIcon from '@mui/icons-material/SettingsOutlined';
 import StarIcon from '@mui/icons-material/StarBorderOutlined';
 import HelpIcon from '@mui/icons-material/Help';
 import { type SvgIconComponent } from '@mui/icons-material';
-import type React from 'react';
 import WhatsAppIcon from '@/components/icons/whatsapp-icon';
 
 export type Route = {
   path: string;
   label: string;
-  icon?: SvgIconComponent | React.FC<React.SVGAttributes<SVGSVGElement>>;
+  icon?: SvgIconComponent | React.ComponentType<React.SVGAttributes<SVGSVGElement>>;
+  isModal?: boolean;
 };
 
 export const privateRoutes: Route[] = [
@@ -47,22 +48,20 @@ export const privateRoutes: Route[] = [
     path: '/reports',
     icon: AssessmentIcon,
   },
-
   {
     label: 'Settings',
     path: '/settings',
     icon: SettingsIcon,
   },
-
   {
     label: 'Support',
     path: '/support',
     icon: StarIcon,
   },
-
   {
     label: 'Quick Tips',
-    path: '/help',
+    path: '/quick-tips',
     icon: HelpIcon,
+    isModal: true,
   },
 ];
