@@ -16,16 +16,14 @@ import {
   TextField,
   Grid,
 } from '@mui/material';
+import HelpIcon from '@mui/icons-material/Help';
+import IconButton from '@mui/material/IconButton';
+import Tooltip from '@mui/material/Tooltip';
 import PageContainer from '@/components/PageContainer';
 import { type Iemployee } from '@/services/api/employee/employee.types';
 import api from '@/services/api/admin';
 import { useAdminStore } from '@/services/store/adminStore/AdminStoreContext';
-
-import HelpIcon from '@mui/icons-material/Help';
-import IconButton from '@mui/material/IconButton';
-import Tooltip from '@mui/material/Tooltip';
 import { QuickTipsModal } from '@/components/QuickTipsModal';
-
 
 const Employees = () => {
   const { company, user } = useAdminStore();
@@ -148,12 +146,18 @@ const Employees = () => {
 
   return (
     <PageContainer margin='10rem'>
-      <Box display='flex' justifyContent='center' alignItems='center' sx={{ mb: 2 }}>
-        <Typography variant='h4' sx={{ mr: 1 }}>
+      <Box display='flex' justifyContent='center' alignItems='flex-start' sx={{ mb: '2rem' }}>
+        <Typography variant='h4' sx={{ mr: '0.8rem' }}>
           Staff
         </Typography>
         <Tooltip title='Quick Tips' arrow>
-          <IconButton size='small' onClick={() => setIsQuickTipsOpen(true)}>
+          <IconButton
+            size='small'
+            onClick={() => {
+              setIsQuickTipsOpen(true);
+            }}
+            sx={{ mt: '-0.8rem' }}
+          >
             <HelpIcon fontSize='small' color='primary' />
           </IconButton>
         </Tooltip>
@@ -334,7 +338,9 @@ const Employees = () => {
           )}
         </Card>
       </Container>
-      <QuickTipsModal open={isQuickTipsOpen} onClose={() => setIsQuickTipsOpen(false)} />
+      <QuickTipsModal open={isQuickTipsOpen} onClose={() => {
+        setIsQuickTipsOpen(false);
+      }} />
     </PageContainer>
   );
 };
