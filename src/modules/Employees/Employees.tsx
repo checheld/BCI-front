@@ -21,9 +21,16 @@ import { type Iemployee } from '@/services/api/employee/employee.types';
 import api from '@/services/api/admin';
 import { useAdminStore } from '@/services/store/adminStore/AdminStoreContext';
 
+import HelpIcon from '@mui/icons-material/Help';
+import IconButton from '@mui/material/IconButton';
+import Tooltip from '@mui/material/Tooltip';
+import { QuickTipsModal } from '@/components/QuickTipsModal';
+
+
 const Employees = () => {
   const { company, user } = useAdminStore();
   const [isLoading, setIsLoading] = React.useState(true);
+  const [isQuickTipsOpen, setIsQuickTipsOpen] = React.useState(false);
   const [employees, setEmployees] = React.useState<Iemployee[]>([]);
   const [editingEmployeeId, setEditingEmployeeId] = React.useState<string | undefined>(undefined);
   const [editingEmployeeData, setEditingEmployeeData] = React.useState<{
@@ -141,9 +148,16 @@ const Employees = () => {
 
   return (
     <PageContainer margin='10rem'>
-      <Typography variant='h4' textAlign='center' sx={{ mb: 2 }}>
-        Staff
-      </Typography>
+      <Box display='flex' justifyContent='center' alignItems='center' sx={{ mb: 2 }}>
+        <Typography variant='h4' sx={{ mr: 1 }}>
+          Staff
+        </Typography>
+        <Tooltip title='Quick Tips' arrow>
+          <IconButton size='small' onClick={() => setIsQuickTipsOpen(true)}>
+            <HelpIcon fontSize='small' color='primary' />
+          </IconButton>
+        </Tooltip>
+      </Box>
       <Container maxWidth='sm' sx={{ minWidth: '80rem' }}>
         <Card
           sx={{
@@ -320,6 +334,7 @@ const Employees = () => {
           )}
         </Card>
       </Container>
+      <QuickTipsModal open={isQuickTipsOpen} onClose={() => setIsQuickTipsOpen(false)} />
     </PageContainer>
   );
 };
