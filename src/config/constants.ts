@@ -3,25 +3,20 @@ import PlaceIcon from '@mui/icons-material/Place';
 import TimerIcon from '@mui/icons-material/Timer';
 import TaskIcon from '@mui/icons-material/Task';
 import AssessmentIcon from '@mui/icons-material/Assessment';
+import SettingsIcon from '@mui/icons-material/SettingsOutlined';
+import StartIcon from '@mui/icons-material/StartOutlined';
+import HelpIcon from '@mui/icons-material/Help';
 import { type SvgIconComponent } from '@mui/icons-material';
+import type React from 'react';
+import WhatsAppIcon from '@/components/icons/whatsapp-icon';
 
 export type Route = {
   path: string;
   label: string;
-  icon?: SvgIconComponent;
+  icon?: SvgIconComponent | React.FC<React.SVGAttributes<SVGSVGElement>>;
 };
 
 export const privateRoutes: Route[] = [
-  {
-    label: 'Staff',
-    path: '/staff',
-    icon: PeopleIcon,
-  },
-  {
-    label: 'Places',
-    path: '/places',
-    icon: PlaceIcon,
-  },
   {
     label: 'Shifts',
     path: '/shifts',
@@ -33,8 +28,41 @@ export const privateRoutes: Route[] = [
     icon: TaskIcon,
   },
   {
+    label: 'Places',
+    path: '/places',
+    icon: PlaceIcon,
+  },
+  {
+    label: 'Whatsapp Chat',
+    path: '/staff',
+    icon: WhatsAppIcon,
+  },
+  {
+    label: 'Staff',
+    path: '/staff',
+    icon: PeopleIcon,
+  },
+  {
     label: 'Reports',
     path: '/reports',
     icon: AssessmentIcon,
+  },
+
+  {
+    label: 'Settings',
+    path: '/settings',
+    icon: SettingsIcon,
+  },
+
+  {
+    label: 'Support',
+    path: '/support',
+    icon: StartIcon,
+  },
+
+  {
+    label: 'Quick Tips',
+    path: '/help',
+    icon: HelpIcon,
   },
 ];
