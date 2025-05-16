@@ -23,6 +23,22 @@ export const createEmployee = async ({ firstName, lastName, phoneNumber, company
   return unpackSingleEmployeeResponse(data);
 };
 
+export const bulkCreateEmployees = async (
+  formData: FormData,
+): Promise<Iemployee[]> => {
+  const { data } = await MpInstances.buffedInstances.crm.post<IemployeeResponse[]>(
+    `${employeesUrl}/upload-csv`,
+    formData,
+    {
+      headers: {
+        'Content-Type': 'multipart/form-data',
+      },
+    },
+  );
+
+  return unpackEmployeesResponse(data);
+};
+
 export const updateEmployee = async ({ id, firstName, lastName, phoneNumber }: { id: string; firstName: string; lastName: string; phoneNumber: string }) => {
   const { data } = await MpInstances.buffedInstances.crm.put<IemployeeResponse>(updateEmployeeUrl(id), {
     first_name: firstName,
