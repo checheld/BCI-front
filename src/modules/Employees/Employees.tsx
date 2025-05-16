@@ -371,9 +371,7 @@ const Employees = () => {
                             <Button
                               variant='outlined'
                               color='success'
-                              onClick={() => {
-                                
-                              }}
+                              // onClick={() => {}}
                             >
                               Send Invite
                             </Button>

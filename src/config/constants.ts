@@ -7,6 +7,7 @@ import AssessmentIcon from '@mui/icons-material/Assessment';
 import SettingsIcon from '@mui/icons-material/SettingsOutlined';
 import StarIcon from '@mui/icons-material/StarBorderOutlined';
 import HelpIcon from '@mui/icons-material/Help';
+import GavelIcon from '@mui/icons-material/Gavel';
 import { type SvgIconComponent } from '@mui/icons-material';
 import WhatsAppIcon from '@/components/icons/whatsapp-icon';
 
@@ -67,5 +68,10 @@ export const privateRoutes: Route[] = [
     icon: HelpIcon,
     isModal: true,
     componentName: 'QuickTipsModal',
+  },
+  {
+    label: 'Staff Terms',
+    path: '/staff-terms',
+    icon: GavelIcon,
   },
 ];
