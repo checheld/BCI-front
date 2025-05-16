@@ -135,7 +135,8 @@ const ShiftCard = ({ shift, index, weeklyHoursAccumulated, onDelete, onEdit }: S
 
   const today = moment().format('YYYY-MM-DD');
   const shiftDate = moment(shift.date).format('YYYY-MM-DD');
-  const isAfter = moment(shiftDate).isAfter(today);
+  const isToday = moment(shiftDate).isSame(today)
+
 
   const clockIn: ClockInOutData | undefined = shift.clockIn;
   const clockOut: ClockInOutData | undefined = shift.clockOut;
@@ -176,9 +177,9 @@ const ShiftCard = ({ shift, index, weeklyHoursAccumulated, onDelete, onEdit }: S
           isDragging={snapshot.isDragging as boolean}
           style={{
             ...provided.draggableProps.style as React.CSSProperties,
-            backgroundColor: snapshot.isDragging ? '#a5d6a7' : (status === ShiftStatus.Late ? '#ffcdd2' : '#e8f5e9'),
-            color: status === ShiftStatus.Late ? '#b71c1c' : '#1b5e20',
-            border: `1px solid ${status === ShiftStatus.Late ? '#ef9a9a' : '#a5d6a7'}`,
+            backgroundColor: snapshot.isDragging ? '#a5d6a7' : (status === ShiftStatus.Late && isToday ? '#ffcdd2' : '#e8f5e9'),
+            color: status === ShiftStatus.Late && isToday ? '#b71c1c' : '#1b5e20',
+            border: `1px solid ${status === ShiftStatus.Late && isToday ? '#ef9a9a' : '#a5d6a7'}`,
           }}
         >
           <styled.Header>
