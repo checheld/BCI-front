@@ -193,8 +193,8 @@ const Employees = () => {
             <Typography variant='h6' sx={{ mb: 1 }}>
               Add New Staff
             </Typography>
-            <Grid container spacing={2}>
-              <Grid item xs={12} sm={6} md={3}>
+            <Grid container spacing={1}>
+              <Grid item xs={3}>
                 <TextField
                   fullWidth
                   label='First Name'
@@ -206,7 +206,7 @@ const Employees = () => {
                 />
               </Grid>
 
-              <Grid item xs={12} sm={6} md={3}>
+              <Grid item xs={3}>
                 <TextField
                   fullWidth
                   label='Last Name'
@@ -218,7 +218,7 @@ const Employees = () => {
                 />
               </Grid>
 
-              <Grid item xs={12} sm={6} md={3}>
+              <Grid item xs={3}>
                 <TextField
                   fullWidth
                   label='Phone Number'
@@ -239,7 +239,7 @@ const Employees = () => {
                 />
               </Grid>
 
-              <Grid item xs={12} sm={6} md={3} sx={{ display: 'flex', alignItems: 'center' }}>
+              <Grid item xs={3} sx={{ display: 'flex', alignItems: 'center' }}>
                 <Button
                   fullWidth
                   variant='contained'
@@ -251,7 +251,7 @@ const Employees = () => {
                 </Button>
               </Grid>
 
-              <Grid item xs={12} sm={6} md={3} sx={{ display: 'flex', alignItems: 'center' }}>
+              <Grid item xs={3} sm={3} md={3} sx={{ display: 'flex', alignItems: 'center' }}>
                 <Button fullWidth variant='outlined' component='label'>
                 Upload CSV
                   <input
@@ -364,8 +364,18 @@ const Employees = () => {
                               onClick={() => {
                                 handleDelete(employee.id);
                               }}
+                              sx={{ mr: 1 }}
                             >
                               Delete
+                            </Button>
+                            <Button
+                              variant='outlined'
+                              color='success'
+                              onClick={() => {
+                                
+                              }}
+                            >
+                              Send Invite
                             </Button>
                           </>
                         )}
