@@ -1,1454 +1,1454 @@
 export const countryCodesList = [
-    {
-        "name": "Afghanistan",
-        "dial_code": "+93",
-        "emoji": "🇦🇫",
-        "code": "AF"
-    },
-    {
-        "name": "Aland Islands",
-        "dial_code": "+358",
-        "emoji": "🇦🇽",
-        "code": "AX"
-    },
-    {
-        "name": "Albania",
-        "dial_code": "+355",
-        "emoji": "🇦🇱",
-        "code": "AL"
-    },
-    {
-        "name": "Algeria",
-        "dial_code": "+213",
-        "emoji": "🇩🇿",
-        "code": "DZ"
-    },
-    {
-        "name": "American Samoa",
-        "dial_code": "+1684",
-        "emoji": "🇦🇸",
-        "code": "AS"
-    },
-    {
-        "name": "Andorra",
-        "dial_code": "+376",
-        "emoji": "🇦🇩",
-        "code": "AD"
-    },
-    {
-        "name": "Angola",
-        "dial_code": "+244",
-        "emoji": "🇦🇴",
-        "code": "AO"
-    },
-    {
-        "name": "Anguilla",
-        "dial_code": "+1264",
-        "emoji": "🇦🇮",
-        "code": "AI"
-    },
-    {
-        "name": "Antarctica",
-        "dial_code": "+672",
-        "emoji": "🇦🇶",
-        "code": "AQ"
-    },
-    {
-        "name": "Antigua & Barbuda",
-        "dial_code": "+1268",
-        "emoji": "🇦🇬",
-        "code": "AG"
-    },
-    {
-        "name": "Argentina",
-        "dial_code": "+54",
-        "emoji": "🇦🇷",
-        "code": "AR"
-    },
-    {
-        "name": "Armenia",
-        "dial_code": "+374",
-        "emoji": "🇦🇲",
-        "code": "AM"
-    },
-    {
-        "name": "Aruba",
-        "dial_code": "+297",
-        "emoji": "🇦🇼",
-        "code": "AW"
-    },
-    {
-        "name": "Australia",
-        "dial_code": "+61",
-        "emoji": "🇦🇺",
-        "code": "AU"
-    },
-    {
-        "name": "Austria",
-        "dial_code": "+43",
-        "emoji": "🇦🇹",
-        "code": "AT"
-    },
-    {
-        "name": "Azerbaijan",
-        "dial_code": "+994",
-        "emoji": "🇦🇿",
-        "code": "AZ"
-    },
-    {
-        "name": "Bahamas",
-        "dial_code": "+1242",
-        "emoji": "🇧🇸",
-        "code": "BS"
-    },
-    {
-        "name": "Bahrain",
-        "dial_code": "+973",
-        "emoji": "🇧🇭",
-        "code": "BH"
-    },
-    {
-        "name": "Bangladesh",
-        "dial_code": "+880",
-        "emoji": "🇧🇩",
-        "code": "BD"
-    },
-    {
-        "name": "Barbados",
-        "dial_code": "+1246",
-        "emoji": "🇧🇧",
-        "code": "BB"
-    },
-    {
-        "name": "Belarus",
-        "dial_code": "+375",
-        "emoji": "🇧🇾",
-        "code": "BY"
-    },
-    {
-        "name": "Belgium",
-        "dial_code": "+32",
-        "emoji": "🇧🇪",
-        "code": "BE"
-    },
-    {
-        "name": "Belize",
-        "dial_code": "+501",
-        "emoji": "🇧🇿",
-        "code": "BZ"
-    },
-    {
-        "name": "Benin",
-        "dial_code": "+229",
-        "emoji": "🇧🇯",
-        "code": "BJ"
-    },
-    {
-        "name": "Bermuda",
-        "dial_code": "+1441",
-        "emoji": "🇧🇲",
-        "code": "BM"
-    },
-    {
-        "name": "Bhutan",
-        "dial_code": "+975",
-        "emoji": "🇧🇹",
-        "code": "BT"
-    },
-    {
-        "name": "Bolivia",
-        "dial_code": "+591",
-        "emoji": "🇧🇴",
-        "code": "BO"
-    },
-    {
-        "name": "Bosnia & Herzegovina",
-        "dial_code": "+387",
-        "emoji": "🇧🇦",
-        "code": "BA"
-    },
-    {
-        "name": "Botswana",
-        "dial_code": "+267",
-        "emoji": "🇧🇼",
-        "code": "BW"
-    },
-    {
-        "name": "Brazil",
-        "dial_code": "+55",
-        "emoji": "🇧🇷",
-        "code": "BR"
-    },
-    {
-        "name": "British Indian Ocean Territory",
-        "dial_code": "+246",
-        "emoji": "🇮🇴",
-        "code": "IO"
-    },
-    {
-        "name": "Brunei Darussalam",
-        "dial_code": "+673",
-        "emoji": "🇧🇳",
-        "code": "BN"
-    },
-    {
-        "name": "Bulgaria",
-        "dial_code": "+359",
-        "emoji": "🇧🇬",
-        "code": "BG"
-    },
-    {
-        "name": "Burkina Faso",
-        "dial_code": "+226",
-        "emoji": "🇧🇫",
-        "code": "BF"
-    },
-    {
-        "name": "Burundi",
-        "dial_code": "+257",
-        "emoji": "🇧🇮",
-        "code": "BI"
-    },
-    {
-        "name": "Cambodia",
-        "dial_code": "+855",
-        "emoji": "🇰🇭",
-        "code": "KH"
-    },
-    {
-        "name": "Cameroon",
-        "dial_code": "+237",
-        "emoji": "🇨🇲",
-        "code": "CM"
-    },
-    {
-        "name": "Canada",
-        "dial_code": "+1",
-        "emoji": "🇨🇦",
-        "code": "CA"
-    },
-    {
-        "name": "Cape Verde",
-        "dial_code": "+238",
-        "emoji": "🇨🇻",
-        "code": "CV"
-    },
-    {
-        "name": "Cayman Islands",
-        "dial_code": "+345",
-        "emoji": "🇰🇾",
-        "code": "KY"
-    },
-    {
-        "name": "Central African Republic",
-        "dial_code": "+236",
-        "emoji": "🇨🇫",
-        "code": "CF"
-    },
-    {
-        "name": "Chad",
-        "dial_code": "+235",
-        "emoji": "🇹🇩",
-        "code": "TD"
-    },
-    {
-        "name": "Chile",
-        "dial_code": "+56",
-        "emoji": "🇨🇱",
-        "code": "CL"
-    },
-    {
-        "name": "China",
-        "dial_code": "+86",
-        "emoji": "🇨🇳",
-        "code": "CN"
-    },
-    {
-        "name": "Christmas Island",
-        "dial_code": "+61",
-        "emoji": "🇨🇽",
-        "code": "CX"
-    },
-    {
-        "name": "Cocos (Keeling) Islands",
-        "dial_code": "+61",
-        "emoji": "🇨🇨",
-        "code": "CC"
-    },
-    {
-        "name": "Colombia",
-        "dial_code": "+57",
-        "emoji": "🇨🇴",
-        "code": "CO"
-    },
-    {
-        "name": "Comoros",
-        "dial_code": "+269",
-        "emoji": "🇰🇲",
-        "code": "KM"
-    },
-    {
-        "name": "Congo - Brazzaville",
-        "dial_code": "+242",
-        "emoji": "🇨🇬",
-        "code": "CG"
-    },
-    {
-        "name": "Congo - Kinshasa",
-        "dial_code": "+243",
-        "emoji": "🇨🇩",
-        "code": "CD"
-    },
-    {
-        "name": "Cook Islands",
-        "dial_code": "+682",
-        "emoji": "🇨🇰",
-        "code": "CK"
-    },
-    {
-        "name": "Costa Rica",
-        "dial_code": "+506",
-        "emoji": "🇨🇷",
-        "code": "CR"
-    },
-    {
-        "name": "Cote d'Ivoire",
-        "dial_code": "+225",
-        "emoji": "🇨🇮",
-        "code": "CI"
-    },
-    {
-        "name": "Croatia",
-        "dial_code": "+385",
-        "emoji": "🇭🇷",
-        "code": "HR"
-    },
-    {
-        "name": "Cuba",
-        "dial_code": "+53",
-        "emoji": "🇨🇺",
-        "code": "CU"
-    },
-    {
-        "name": "Cyprus",
-        "dial_code": "+357",
-        "emoji": "🇨🇾",
-        "code": "CY"
-    },
-    {
-        "name": "Czech Republic",
-        "dial_code": "+420",
-        "emoji": "🇨🇿",
-        "code": "CZ"
-    },
-    {
-        "name": "Denmark",
-        "dial_code": "+45",
-        "emoji": "🇩🇰",
-        "code": "DK"
-    },
-    {
-        "name": "Djibouti",
-        "dial_code": "+253",
-        "emoji": "🇩🇯",
-        "code": "DJ"
-    },
-    {
-        "name": "Dominica",
-        "dial_code": "+1767",
-        "emoji": "🇩🇲",
-        "code": "DM"
-    },
-    {
-        "name": "Dominican Republic",
-        "dial_code": "+1849",
-        "emoji": "🇩🇴",
-        "code": "DO"
-    },
-    {
-        "name": "Ecuador",
-        "dial_code": "+593",
-        "emoji": "🇪🇨",
-        "code": "EC"
-    },
-    {
-        "name": "Egypt",
-        "dial_code": "+20",
-        "emoji": "🇪🇬",
-        "code": "EG"
-    },
-    {
-        "name": "El Salvador",
-        "dial_code": "+503",
-        "emoji": "🇸🇻",
-        "code": "SV"
-    },
-    {
-        "name": "Equatorial Guinea",
-        "dial_code": "+240",
-        "emoji": "🇬🇶",
-        "code": "GQ"
-    },
-    {
-        "name": "Eritrea",
-        "dial_code": "+291",
-        "emoji": "🇪🇷",
-        "code": "ER"
-    },
-    {
-        "name": "Estonia",
-        "dial_code": "+372",
-        "emoji": "🇪🇪",
-        "code": "EE"
-    },
-    {
-        "name": "Ethiopia",
-        "dial_code": "+251",
-        "emoji": "🇪🇹",
-        "code": "ET"
-    },
-    {
-        "name": "Falkland Islands (Malvinas)",
-        "dial_code": "+500",
-        "emoji": "🇫🇰",
-        "code": "FK"
-    },
-    {
-        "name": "Faroe Islands",
-        "dial_code": "+298",
-        "emoji": "🇫🇴",
-        "code": "FO"
-    },
-    {
-        "name": "Fiji",
-        "dial_code": "+679",
-        "emoji": "🇫🇯",
-        "code": "FJ"
-    },
-    {
-        "name": "Finland",
-        "dial_code": "+358",
-        "emoji": "🇫🇮",
-        "code": "FI"
-    },
-    {
-        "name": "France",
-        "dial_code": "+33",
-        "emoji": "🇫🇷",
-        "code": "FR"
-    },
-    {
-        "name": "French Guiana",
-        "dial_code": "+594",
-        "emoji": "🇬🇫",
-        "code": "GF"
-    },
-    {
-        "name": "French Polynesia",
-        "dial_code": "+689",
-        "emoji": "🇵🇫",
-        "code": "PF"
-    },
-    {
-        "name": "Gabon",
-        "dial_code": "+241",
-        "emoji": "🇬🇦",
-        "code": "GA"
-    },
-    {
-        "name": "Gambia",
-        "dial_code": "+220",
-        "emoji": "🇬🇲",
-        "code": "GM"
-    },
-    {
-        "name": "Georgia",
-        "dial_code": "+995",
-        "emoji": "🇬🇪",
-        "code": "GE"
-    },
-    {
-        "name": "Germany",
-        "dial_code": "+49",
-        "emoji": "🇩🇪",
-        "code": "DE"
-    },
-    {
-        "name": "Ghana",
-        "dial_code": "+233",
-        "emoji": "🇬🇭",
-        "code": "GH"
-    },
-    {
-        "name": "Gibraltar",
-        "dial_code": "+350",
-        "emoji": "🇬🇮",
-        "code": "GI"
-    },
-    {
-        "name": "Greece",
-        "dial_code": "+30",
-        "emoji": "🇬🇷",
-        "code": "GR"
-    },
-    {
-        "name": "Greenland",
-        "dial_code": "+299",
-        "emoji": "🇬🇱",
-        "code": "GL"
-    },
-    {
-        "name": "Grenada",
-        "dial_code": "+1473",
-        "emoji": "🇬🇩",
-        "code": "GD"
-    },
-    {
-        "name": "Guadeloupe",
-        "dial_code": "+590",
-        "emoji": "🇬🇵",
-        "code": "GP"
-    },
-    {
-        "name": "Guam",
-        "dial_code": "+1671",
-        "emoji": "🇬🇺",
-        "code": "GU"
-    },
-    {
-        "name": "Guatemala",
-        "dial_code": "+502",
-        "emoji": "🇬🇹",
-        "code": "GT"
-    },
-    {
-        "name": "Guernsey",
-        "dial_code": "+44",
-        "emoji": "🇬🇬",
-        "code": "GG"
-    },
-    {
-        "name": "Guinea",
-        "dial_code": "+224",
-        "emoji": "🇬🇳",
-        "code": "GN"
-    },
-    {
-        "name": "Guinea-Bissau",
-        "dial_code": "+245",
-        "emoji": "🇬🇼",
-        "code": "GW"
-    },
-    {
-        "name": "Guyana",
-        "dial_code": "+595",
-        "emoji": "🇬🇾",
-        "code": "GY"
-    },
-    {
-        "name": "Haiti",
-        "dial_code": "+509",
-        "emoji": "🇭🇹",
-        "code": "HT"
-    },
-    {
-        "name": "Holy See (Vatican City State)",
-        "dial_code": "+379",
-        "emoji": "🇻🇦",
-        "code": "VA"
-    },
-    {
-        "name": "Honduras",
-        "dial_code": "+504",
-        "emoji": "🇭🇳",
-        "code": "HN"
-    },
-    {
-        "name": "Hong Kong",
-        "dial_code": "+852",
-        "emoji": "🇭🇰",
-        "code": "HK"
-    },
-    {
-        "name": "Hungary",
-        "dial_code": "+36",
-        "emoji": "🇭🇺",
-        "code": "HU"
-    },
-    {
-        "name": "Iceland",
-        "dial_code": "+354",
-        "emoji": "🇮🇸",
-        "code": "IS"
-    },
-    {
-        "name": "India",
-        "dial_code": "+91",
-        "emoji": "🇮🇳",
-        "code": "IN"
-    },
-    {
-        "name": "Indonesia",
-        "dial_code": "+62",
-        "emoji": "🇮🇩",
-        "code": "ID"
-    },
-    {
-        "name": "Iran",
-        "dial_code": "+98",
-        "emoji": "🇮🇷",
-        "code": "IR"
-    },
-    {
-        "name": "Iraq",
-        "dial_code": "+964",
-        "emoji": "🇮🇷",
-        "code": "IQ"
-    },
-    {
-        "name": "Ireland",
-        "dial_code": "+353",
-        "emoji": "🇮🇪",
-        "code": "IE"
-    },
-    {
-        "name": "Isle of Man",
-        "dial_code": "+44",
-        "emoji": "🇮🇲",
-        "code": "IM"
-    },
-    {
-        "name": "Israel",
-        "dial_code": "+972",
-        "emoji": "🇮🇱",
-        "code": "IL"
-    },
-    {
-        "name": "Italy",
-        "dial_code": "+39",
-        "emoji": "🇮🇹",
-        "code": "IT"
-    },
-    {
-        "name": "Jamaica",
-        "dial_code": "+1876",
-        "emoji": "🇯🇲",
-        "code": "JM"
-    },
-    {
-        "name": "Japan",
-        "dial_code": "+81",
-        "emoji": "🇯🇵",
-        "code": "JP"
-    },
-    {
-        "name": "Jersey",
-        "dial_code": "+44",
-        "emoji": "🇯🇪",
-        "code": "JE"
-    },
-    {
-        "name": "Jordan",
-        "dial_code": "+962",
-        "emoji": "🇯🇴",
-        "code": "JO"
-    },
-    {
-        "name": "Kazakhstan",
-        "dial_code": "+77",
-        "emoji": "🇰🇿",
-        "code": "KZ"
-    },
-    {
-        "name": "Kenya",
-        "dial_code": "+254",
-        "emoji": "🇰🇪",
-        "code": "KE"
-    },
-    {
-        "name": "Kiribati",
-        "dial_code": "+686",
-        "emoji": "🇰🇮",
-        "code": "KI"
-    },
-    {
-        "name": "Korea (North)",
-        "dial_code": "+850",
-        "emoji": "🇰🇵",
-        "code": "KP"
-    },
-    {
-        "name": "Korea (South)",
-        "dial_code": "+82",
-        "emoji": "🇰🇷",
-        "code": "KR"
-    },
-    {
-        "name": "Kuwait",
-        "dial_code": "+965",
-        "emoji": "🇰🇼",
-        "code": "KW"
-    },
-    {
-        "name": "Kyrgyzstan",
-        "dial_code": "+996",
-        "emoji": "🇰🇬",
-        "code": "KG"
-    },
-    {
-        "name": "Laos",
-        "dial_code": "+856",
-        "emoji": "🇱🇦",
-        "code": "LA"
-    },
-    {
-        "name": "Latvia",
-        "dial_code": "+371",
-        "emoji": "🇱🇻",
-        "code": "LV"
-    },
-    {
-        "name": "Lebanon",
-        "dial_code": "+961",
-        "emoji": "🇱🇧",
-        "code": "LB"
-    },
-    {
-        "name": "Lesotho",
-        "dial_code": "+266",
-        "emoji": "🇱🇸",
-        "code": "LS"
-    },
-    {
-        "name": "Liberia",
-        "dial_code": "+231",
-        "emoji": "🇱🇷",
-        "code": "LR"
-    },
-    {
-        "name": "Libyan Arab Jamahiriya",
-        "dial_code": "+218",
-        "emoji": "🇱🇾",
-        "code": "LY"
-    },
-    {
-        "name": "Liechtenstein",
-        "dial_code": "+423",
-        "emoji": "🇱🇮",
-        "code": "LI"
-    },
-    {
-        "name": "Lithuania",
-        "dial_code": "+370",
-        "emoji": "🇱🇹",
-        "code": "LT"
-    },
-    {
-        "name": "Luxembourg",
-        "dial_code": "+352",
-        "emoji": "🇱🇺",
-        "code": "LU"
-    },
-    {
-        "name": "Macao",
-        "dial_code": "+853",
-        "emoji": "🇲🇴",
-        "code": "MO"
-    },
-    {
-        "name": "Macedonia",
-        "dial_code": "+389",
-        "emoji": "🇲🇰",
-        "code": "MK"
-    },
-    {
-        "name": "Madagascar",
-        "dial_code": "+261",
-        "emoji": "🇲🇬",
-        "code": "MG"
-    },
-    {
-        "name": "Malawi",
-        "dial_code": "+265",
-        "emoji": "🇲🇼",
-        "code": "MW"
-    },
-    {
-        "name": "Malaysia",
-        "dial_code": "+60",
-        "emoji": "🇲🇾",
-        "code": "MY"
-    },
-    {
-        "name": "Maldives",
-        "dial_code": "+960",
-        "emoji": "🇲🇻",
-        "code": "MV"
-    },
-    {
-        "name": "Mali",
-        "dial_code": "+223",
-        "emoji": "🇲🇱",
-        "code": "ML"
-    },
-    {
-        "name": "Malta",
-        "dial_code": "+356",
-        "emoji": "🇲🇹",
-        "code": "MT"
-    },
-    {
-        "name": "Marshall Islands",
-        "dial_code": "+692",
-        "emoji": "🇲🇭",
-        "code": "MH"
-    },
-    {
-        "name": "Martinique",
-        "dial_code": "+596",
-        "emoji": "🇲🇶",
-        "code": "MQ"
-    },
-    {
-        "name": "Mauritania",
-        "dial_code": "+222",
-        "emoji": "🇲🇷",
-        "code": "MR"
-    },
-    {
-        "name": "Mauritius",
-        "dial_code": "+230",
-        "emoji": "🇲🇺",
-        "code": "MU"
-    },
-    {
-        "name": "Mayotte",
-        "dial_code": "+262",
-        "emoji": "🇾🇹",
-        "code": "YT"
-    },
-    {
-        "name": "Mexico",
-        "dial_code": "+52",
-        "emoji": "🇲🇽",
-        "code": "MX"
-    },
-    {
-        "name": "Micronesia",
-        "dial_code": "+691",
-        "emoji": "🇫🇲",
-        "code": "FM"
-    },
-    {
-        "name": "Moldova",
-        "dial_code": "+373",
-        "emoji": "🇲🇩",
-        "code": "MD"
-    },
-    {
-        "name": "Monaco",
-        "dial_code": "+377",
-        "emoji": "🇲🇨",
-        "code": "MC"
-    },
-    {
-        "name": "Mongolia",
-        "dial_code": "+976",
-        "emoji": "🇲🇳",
-        "code": "MN"
-    },
-    {
-        "name": "Montenegro",
-        "dial_code": "+382",
-        "emoji": "🇲🇪",
-        "code": "ME"
-    },
-    {
-        "name": "Montserrat",
-        "dial_code": "+1664",
-        "emoji": "🇲🇸",
-        "code": "MS"
-    },
-    {
-        "name": "Morocco",
-        "dial_code": "+212",
-        "emoji": "🇲🇦",
-        "code": "MA"
-    },
-    {
-        "name": "Mozambique",
-        "dial_code": "+258",
-        "emoji": "🇲🇿",
-        "code": "MZ"
-    },
-    {
-        "name": "Myanmar",
-        "dial_code": "+95",
-        "emoji": "🇲🇲",
-        "code": "MM"
-    },
-    {
-        "name": "Namibia",
-        "emoji": "🇳🇦",
-        "dial_code": "+264",
-        "code": "NA"
-    },
-    {
-        "name": "Nauru",
-        "dial_code": "+674",
-        "emoji": "🇳🇷",
-        "code": "NR"
-    },
-    {
-        "name": "Nepal",
-        "dial_code": "+977",
-        "emoji": "🇳🇵",
-        "code": "NP"
-    },
-    {
-        "name": "Netherlands",
-        "dial_code": "+31",
-        "emoji": "🇳🇱",
-        "code": "NL"
-    },
-    {
-        "name": "Netherlands Antilles",
-        "dial_code": "+599",
-        "emoji": "🇧🇶",
-        "code": "AN"
-    },
-    {
-        "name": "New Caledonia",
-        "dial_code": "+687",
-        "emoji": "🇳🇨",
-        "code": "NC"
-    },
-    {
-        "name": "New Zealand",
-        "dial_code": "+64",
-        "emoji": "🇳🇿",
-        "code": "NZ"
-    },
-    {
-        "name": "Nicaragua",
-        "dial_code": "+505",
-        "emoji": "🇳🇮",
-        "code": "NI"
-    },
-    {
-        "name": "Niger",
-        "dial_code": "+227",
-        "emoji": "🇳🇪",
-        "code": "NE"
-    },
-    {
-        "name": "Nigeria",
-        "dial_code": "+234",
-        "emoji": "🇳🇬",
-        "code": "NG"
-    },
-    {
-        "name": "Niue",
-        "dial_code": "+683",
-        "emoji": "🇳🇺",
-        "code": "NU"
-    },
-    {
-        "name": "Norfolk Island",
-        "dial_code": "+672",
-        "emoji": "🇳🇫",
-        "code": "NF"
-    },
-    {
-        "name": "Northern Mariana Islands",
-        "dial_code": "+1670",
-        "emoji": "🇲🇵",
-        "code": "MP"
-    },
-    {
-        "name": "Norway",
-        "dial_code": "+47",
-        "emoji": "🇳🇴",
-        "code": "NO"
-    },
-    {
-        "name": "Oman",
-        "dial_code": "+968",
-        "emoji": "🇴🇲",
-        "code": "OM"
-    },
-    {
-        "name": "Pakistan",
-        "dial_code": "+92",
-        "emoji": "🇵🇰",
-        "code": "PK"
-    },
-    {
-        "name": "Palau",
-        "dial_code": "+680",
-        "emoji": "🇵🇼",
-        "code": "PW"
-    },
-    {
-        "name": "Palestinian Territories",
-        "dial_code": "+970",
-        "emoji": "🇵🇸",
-        "code": "PS"
-    },
-    {
-        "name": "Panama",
-        "dial_code": "+507",
-        "emoji": "🇵🇦",
-        "code": "PA"
-    },
-    {
-        "name": "Papua New Guinea",
-        "dial_code": "+675",
-        "emoji": "🇵🇬",
-        "code": "PG"
-    },
-    {
-        "name": "Paraguay",
-        "dial_code": "+595",
-        "emoji": "🇵🇾",
-        "code": "PY"
-    },
-    {
-        "name": "Peru",
-        "dial_code": "+51",
-        "emoji": "🇵🇪",
-        "code": "PE"
-    },
-    {
-        "name": "Philippines",
-        "dial_code": "+63",
-        "emoji": "🇵🇭",
-        "code": "PH"
-    },
-    {
-        "name": "Pitcairn Islands",
-        "dial_code": "+872",
-        "emoji": "🇵🇳",
-        "code": "PN"
-    },
-    {
-        "name": "Poland",
-        "dial_code": "+48",
-        "emoji": "🇵🇱",
-        "code": "PL"
-    },
-    {
-        "name": "Portugal",
-        "dial_code": "+351",
-        "emoji": "🇵🇹",
-        "code": "PT"
-    },
-    {
-        "name": "Puerto Rico",
-        "dial_code": "+1939",
-        "emoji": "🇵🇷",
-        "code": "PR"
-    },
-    {
-        "name": "Qatar",
-        "dial_code": "+974",
-        "emoji": "🇶🇦",
-        "code": "QA"
-    },
-    {
-        "name": "Romania",
-        "dial_code": "+40",
-        "emoji": "🇷🇴",
-        "code": "RO"
-    },
-    {
-        "name": "Russia",
-        "dial_code": "+7",
-        "emoji": "🇷🇺",
-        "code": "RU"
-    },
-    {
-        "name": "Rwanda",
-        "dial_code": "+250",
-        "emoji": "🇷🇼",
-        "code": "RW"
-    },
-    {
-        "name": "Reunion",
-        "dial_code": "+262",
-        "emoji": "🇷🇪",
-        "code": "RE"
-    },
-    {
-        "name": "Saint Barthelemy",
-        "dial_code": "+590",
-        "emoji": "🇧🇱",
-        "code": "BL"
-    },
-    {
-        "name": "Saint Helena",
-        "dial_code": "+290",
-        "emoji": "🇸🇭",
-        "code": "SH"
-    },
-    {
-        "name": "Saint Kitts & Nevis",
-        "dial_code": "+1869",
-        "emoji": "🇰🇳",
-        "code": "KN"
-    },
-    {
-        "name": "Saint Lucia",
-        "dial_code": "+1758",
-        "emoji": "🇱🇨",
-        "code": "LC"
-    },
-    {
-        "name": "Saint Martin",
-        "dial_code": "+590",
-        "emoji": "🇲🇫",
-        "code": "MF"
-    },
-    {
-        "name": "Saint Pierre & Miquelon",
-        "dial_code": "+508",
-        "emoji": "🇵🇲",
-        "code": "PM"
-    },
-    {
-        "name": "Saint Vincent & the Grenadines",
-        "dial_code": "+1784",
-        "emoji": "🇻🇨",
-        "code": "VC"
-    },
-    {
-        "name": "Samoa",
-        "dial_code": "+685",
-        "emoji": "🇼🇸",
-        "code": "WS"
-    },
-    {
-        "name": "San Marino",
-        "dial_code": "+378",
-        "emoji": "🇸🇲",
-        "code": "SM"
-    },
-    {
-        "name": "Sao Tome & Principe",
-        "dial_code": "+239",
-        "emoji": "🇸🇹",
-        "code": "ST"
-    },
-    {
-        "name": "Saudi Arabia",
-        "dial_code": "+966",
-        "emoji": "🇸🇦",
-        "code": "SA"
-    },
-    {
-        "name": "Senegal",
-        "dial_code": "+221",
-        "emoji": "🇸🇳",
-        "code": "SN"
-    },
-    {
-        "name": "Serbia",
-        "dial_code": "+381",
-        "emoji": "🇷🇸",
-        "code": "RS"
-    },
-    {
-        "name": "Seychelles",
-        "dial_code": "+248",
-        "emoji": "🇸🇨",
-        "code": "SC"
-    },
-    {
-        "name": "Sierra Leone",
-        "dial_code": "+232",
-        "emoji": "🇸🇱",
-        "code": "SL"
-    },
-    {
-        "name": "Singapore",
-        "dial_code": "+65",
-        "emoji": "🇸🇬",
-        "code": "SG"
-    },
-    {
-        "name": "Slovakia",
-        "dial_code": "+421",
-        "emoji": "🇸🇰",
-        "code": "SK"
-    },
-    {
-        "name": "Slovenia",
-        "dial_code": "+386",
-        "emoji": "🇸🇮",
-        "code": "SI"
-    },
-    {
-        "name": "Solomon Islands",
-        "dial_code": "+677",
-        "emoji": "🇸🇧",
-        "code": "SB"
-    },
-    {
-        "name": "Somalia",
-        "dial_code": "+252",
-        "emoji": "🇸🇴",
-        "code": "SO"
-    },
-    {
-        "name": "South Africa",
-        "dial_code": "+27",
-        "emoji": "🇿🇦",
-        "code": "ZA"
-    },
-    {
-        "name": "South Sudan",
-        "dial_code": "+211",
-        "emoji": "🇸🇸",
-        "code": "SS"
-    },
-    {
-        "name": "South Georgia & the South Sandwich Islands",
-        "dial_code": "+500",
-        "emoji": "🇬🇸",
-        "code": "GS"
-    },
-    {
-        "name": "Spain",
-        "dial_code": "+34",
-        "emoji": "🇪🇸",
-        "code": "ES"
-    },
-    {
-        "name": "Sri Lanka",
-        "dial_code": "+94",
-        "emoji": "🇱🇰",
-        "code": "LK"
-    },
-    {
-        "name": "Sudan",
-        "dial_code": "+249",
-        "emoji": "🇸🇩",
-        "code": "SD"
-    },
-    {
-        "name": "Suriname",
-        "dial_code": "+597",
-        "emoji": "🇸🇷",
-        "code": "SR"
-    },
-    {
-        "name": "Svalbard & Jan Mayen",
-        "dial_code": "+47",
-        "emoji": "🇸🇯",
-        "code": "SJ"
-    },
-    {
-        "name": "Swaziland",
-        "dial_code": "+268",
-        "emoji": "🇸🇿",
-        "code": "SZ"
-    },
-    {
-        "name": "Sweden",
-        "dial_code": "+46",
-        "emoji": "🇸🇪",
-        "code": "SE"
-    },
-    {
-        "name": "Switzerland",
-        "dial_code": "+41",
-        "emoji": "🇨🇭",
-        "code": "CH"
-    },
-    {
-        "name": "Syrian Arab Republic",
-        "dial_code": "+963",
-        "emoji": "🇸🇾",
-        "code": "SY"
-    },
-    {
-        "name": "Taiwan",
-        "dial_code": "+886",
-        "emoji": "🇹🇼",
-        "code": "TW"
-    },
-    {
-        "name": "Tajikistan",
-        "dial_code": "+992",
-        "emoji": "🇹🇯",
-        "code": "TJ"
-    },
-    {
-        "name": "Tanzania",
-        "dial_code": "+255",
-        "emoji": "🇹🇿",
-        "code": "TZ"
-    },
-    {
-        "name": "Thailand",
-        "dial_code": "+66",
-        "emoji": "🇹🇭",
-        "code": "TH"
-    },
-    {
-        "name": "Timor-Leste",
-        "dial_code": "+670",
-        "emoji": "🇹🇱",
-        "code": "TL"
-    },
-    {
-        "name": "Togo",
-        "dial_code": "+228",
-        "emoji": "🇹🇬",
-        "code": "TG"
-    },
-    {
-        "name": "Tokelau",
-        "dial_code": "+690",
-        "emoji": "🇹🇰",
-        "code": "TK"
-    },
-    {
-        "name": "Tonga",
-        "dial_code": "+676",
-        "emoji": "🇹🇴",
-        "code": "TO"
-    },
-    {
-        "name": "Trinidad & Tobago",
-        "dial_code": "+1868",
-        "emoji": "🇹🇹",
-        "code": "TT"
-    },
-    {
-        "name": "Tunisia",
-        "dial_code": "+216",
-        "emoji": "🇹🇳",
-        "code": "TN"
-    },
-    {
-        "name": "Türkiye",
-        "dial_code": "+90",
-        "emoji": "🇹🇷",
-        "code": "TR"
-    },
-    {
-        "name": "Turkmenistan",
-        "dial_code": "+993",
-        "emoji": "🇹🇲",
-        "code": "TM"
-    },
-    {
-        "name": "Turks & Caicos Islands",
-        "dial_code": "+1649",
-        "emoji": "🇹🇨",
-        "code": "TC"
-    },
-    {
-        "name": "Tuvalu",
-        "dial_code": "+688",
-        "emoji": "🇹🇻",
-        "code": "TV"
-    },
-    {
-        "name": "Uganda",
-        "dial_code": "+256",
-        "emoji": "🇺🇬",
-        "code": "UG"
-    },
-    {
-        "name": "Ukraine",
-        "dial_code": "+380",
-        "emoji": "🇺🇦",
-        "code": "UA"
-    },
-    {
-        "name": "United Arab Emirates",
-        "dial_code": "+971",
-        "emoji": "🇦🇪",
-        "code": "AE"
-    },
-    {
-        "name": "United Kingdom",
-        "dial_code": "+44",
-        "emoji": "🇬🇧",
-        "code": "GB"
-    },
-    {
-        "name": "United States",
-        "dial_code": "+1",
-        "emoji": "🇺🇸",
-        "code": "US"
-    },
-    {
-        "name": "Uruguay",
-        "dial_code": "+598",
-        "emoji": "🇺🇾",
-        "code": "UY"
-    },
-    {
-        "name": "Uzbekistan",
-        "dial_code": "+998",
-        "emoji": "🇺🇿",
-        "code": "UZ"
-    },
-    {
-        "name": "Vanuatu",
-        "dial_code": "+678",
-        "emoji": "🇻🇺",
-        "code": "VU"
-    },
-    {
-        "name": "Venezuela",
-        "dial_code": "+58",
-        "emoji": "🇻🇪",
-        "code": "VE"
-    },
-    {
-        "name": "Vietnam",
-        "dial_code": "+84",
-        "emoji": "🇻🇳",
-        "code": "VN"
-    },
-    {
-        "name": "Virgin Islands, British",
-        "dial_code": "+1284",
-        "emoji": "🇻🇬",
-        "code": "VG"
-    },
-    {
-        "name": "Virgin Islands, U.S.",
-        "dial_code": "+1340",
-        "emoji": "🇻🇮",
-        "code": "VI"
-    },
-    {
-        "name": "Wallis & Futuna",
-        "dial_code": "+681",
-        "emoji": "🇼🇫",
-        "code": "WF"
-    },
-    {
-        "name": "Yemen",
-        "dial_code": "+967",
-        "emoji": "🇾🇪",
-        "code": "YE"
-    },
-    {
-        "name": "Zambia",
-        "dial_code": "+260",
-        "emoji": "🇿🇲",
-        "code": "ZM"
-    },
-    {
-        "name": "Zimbabwe",
-        "dial_code": "+263",
-        "emoji": "🇿🇼",
-        "code": "ZW"
-    }
-]
+  {
+    name: 'Afghanistan',
+    dialCode: '+93',
+    emoji: '🇦🇫',
+    code: 'AF',
+  },
+  {
+    name: 'Aland Islands',
+    dialCode: '+358',
+    emoji: '🇦🇽',
+    code: 'AX',
+  },
+  {
+    name: 'Albania',
+    dialCode: '+355',
+    emoji: '🇦🇱',
+    code: 'AL',
+  },
+  {
+    name: 'Algeria',
+    dialCode: '+213',
+    emoji: '🇩🇿',
+    code: 'DZ',
+  },
+  {
+    name: 'American Samoa',
+    dialCode: '+1684',
+    emoji: '🇦🇸',
+    code: 'AS',
+  },
+  {
+    name: 'Andorra',
+    dialCode: '+376',
+    emoji: '🇦🇩',
+    code: 'AD',
+  },
+  {
+    name: 'Angola',
+    dialCode: '+244',
+    emoji: '🇦🇴',
+    code: 'AO',
+  },
+  {
+    name: 'Anguilla',
+    dialCode: '+1264',
+    emoji: '🇦🇮',
+    code: 'AI',
+  },
+  {
+    name: 'Antarctica',
+    dialCode: '+672',
+    emoji: '🇦🇶',
+    code: 'AQ',
+  },
+  {
+    name: 'Antigua & Barbuda',
+    dialCode: '+1268',
+    emoji: '🇦🇬',
+    code: 'AG',
+  },
+  {
+    name: 'Argentina',
+    dialCode: '+54',
+    emoji: '🇦🇷',
+    code: 'AR',
+  },
+  {
+    name: 'Armenia',
+    dialCode: '+374',
+    emoji: '🇦🇲',
+    code: 'AM',
+  },
+  {
+    name: 'Aruba',
+    dialCode: '+297',
+    emoji: '🇦🇼',
+    code: 'AW',
+  },
+  {
+    name: 'Australia',
+    dialCode: '+61',
+    emoji: '🇦🇺',
+    code: 'AU',
+  },
+  {
+    name: 'Austria',
+    dialCode: '+43',
+    emoji: '🇦🇹',
+    code: 'AT',
+  },
+  {
+    name: 'Azerbaijan',
+    dialCode: '+994',
+    emoji: '🇦🇿',
+    code: 'AZ',
+  },
+  {
+    name: 'Bahamas',
+    dialCode: '+1242',
+    emoji: '🇧🇸',
+    code: 'BS',
+  },
+  {
+    name: 'Bahrain',
+    dialCode: '+973',
+    emoji: '🇧🇭',
+    code: 'BH',
+  },
+  {
+    name: 'Bangladesh',
+    dialCode: '+880',
+    emoji: '🇧🇩',
+    code: 'BD',
+  },
+  {
+    name: 'Barbados',
+    dialCode: '+1246',
+    emoji: '🇧🇧',
+    code: 'BB',
+  },
+  {
+    name: 'Belarus',
+    dialCode: '+375',
+    emoji: '🇧🇾',
+    code: 'BY',
+  },
+  {
+    name: 'Belgium',
+    dialCode: '+32',
+    emoji: '🇧🇪',
+    code: 'BE',
+  },
+  {
+    name: 'Belize',
+    dialCode: '+501',
+    emoji: '🇧🇿',
+    code: 'BZ',
+  },
+  {
+    name: 'Benin',
+    dialCode: '+229',
+    emoji: '🇧🇯',
+    code: 'BJ',
+  },
+  {
+    name: 'Bermuda',
+    dialCode: '+1441',
+    emoji: '🇧🇲',
+    code: 'BM',
+  },
+  {
+    name: 'Bhutan',
+    dialCode: '+975',
+    emoji: '🇧🇹',
+    code: 'BT',
+  },
+  {
+    name: 'Bolivia',
+    dialCode: '+591',
+    emoji: '🇧🇴',
+    code: 'BO',
+  },
+  {
+    name: 'Bosnia & Herzegovina',
+    dialCode: '+387',
+    emoji: '🇧🇦',
+    code: 'BA',
+  },
+  {
+    name: 'Botswana',
+    dialCode: '+267',
+    emoji: '🇧🇼',
+    code: 'BW',
+  },
+  {
+    name: 'Brazil',
+    dialCode: '+55',
+    emoji: '🇧🇷',
+    code: 'BR',
+  },
+  {
+    name: 'British Indian Ocean Territory',
+    dialCode: '+246',
+    emoji: '🇮🇴',
+    code: 'IO',
+  },
+  {
+    name: 'Brunei Darussalam',
+    dialCode: '+673',
+    emoji: '🇧🇳',
+    code: 'BN',
+  },
+  {
+    name: 'Bulgaria',
+    dialCode: '+359',
+    emoji: '🇧🇬',
+    code: 'BG',
+  },
+  {
+    name: 'Burkina Faso',
+    dialCode: '+226',
+    emoji: '🇧🇫',
+    code: 'BF',
+  },
+  {
+    name: 'Burundi',
+    dialCode: '+257',
+    emoji: '🇧🇮',
+    code: 'BI',
+  },
+  {
+    name: 'Cambodia',
+    dialCode: '+855',
+    emoji: '🇰🇭',
+    code: 'KH',
+  },
+  {
+    name: 'Cameroon',
+    dialCode: '+237',
+    emoji: '🇨🇲',
+    code: 'CM',
+  },
+  {
+    name: 'Canada',
+    dialCode: '+1',
+    emoji: '🇨🇦',
+    code: 'CA',
+  },
+  {
+    name: 'Cape Verde',
+    dialCode: '+238',
+    emoji: '🇨🇻',
+    code: 'CV',
+  },
+  {
+    name: 'Cayman Islands',
+    dialCode: '+345',
+    emoji: '🇰🇾',
+    code: 'KY',
+  },
+  {
+    name: 'Central African Republic',
+    dialCode: '+236',
+    emoji: '🇨🇫',
+    code: 'CF',
+  },
+  {
+    name: 'Chad',
+    dialCode: '+235',
+    emoji: '🇹🇩',
+    code: 'TD',
+  },
+  {
+    name: 'Chile',
+    dialCode: '+56',
+    emoji: '🇨🇱',
+    code: 'CL',
+  },
+  {
+    name: 'China',
+    dialCode: '+86',
+    emoji: '🇨🇳',
+    code: 'CN',
+  },
+  {
+    name: 'Christmas Island',
+    dialCode: '+61',
+    emoji: '🇨🇽',
+    code: 'CX',
+  },
+  {
+    name: 'Cocos (Keeling) Islands',
+    dialCode: '+61',
+    emoji: '🇨🇨',
+    code: 'CC',
+  },
+  {
+    name: 'Colombia',
+    dialCode: '+57',
+    emoji: '🇨🇴',
+    code: 'CO',
+  },
+  {
+    name: 'Comoros',
+    dialCode: '+269',
+    emoji: '🇰🇲',
+    code: 'KM',
+  },
+  {
+    name: 'Congo - Brazzaville',
+    dialCode: '+242',
+    emoji: '🇨🇬',
+    code: 'CG',
+  },
+  {
+    name: 'Congo - Kinshasa',
+    dialCode: '+243',
+    emoji: '🇨🇩',
+    code: 'CD',
+  },
+  {
+    name: 'Cook Islands',
+    dialCode: '+682',
+    emoji: '🇨🇰',
+    code: 'CK',
+  },
+  {
+    name: 'Costa Rica',
+    dialCode: '+506',
+    emoji: '🇨🇷',
+    code: 'CR',
+  },
+  {
+    name: 'Cote d\'Ivoire',
+    dialCode: '+225',
+    emoji: '🇨🇮',
+    code: 'CI',
+  },
+  {
+    name: 'Croatia',
+    dialCode: '+385',
+    emoji: '🇭🇷',
+    code: 'HR',
+  },
+  {
+    name: 'Cuba',
+    dialCode: '+53',
+    emoji: '🇨🇺',
+    code: 'CU',
+  },
+  {
+    name: 'Cyprus',
+    dialCode: '+357',
+    emoji: '🇨🇾',
+    code: 'CY',
+  },
+  {
+    name: 'Czech Republic',
+    dialCode: '+420',
+    emoji: '🇨🇿',
+    code: 'CZ',
+  },
+  {
+    name: 'Denmark',
+    dialCode: '+45',
+    emoji: '🇩🇰',
+    code: 'DK',
+  },
+  {
+    name: 'Djibouti',
+    dialCode: '+253',
+    emoji: '🇩🇯',
+    code: 'DJ',
+  },
+  {
+    name: 'Dominica',
+    dialCode: '+1767',
+    emoji: '🇩🇲',
+    code: 'DM',
+  },
+  {
+    name: 'Dominican Republic',
+    dialCode: '+1849',
+    emoji: '🇩🇴',
+    code: 'DO',
+  },
+  {
+    name: 'Ecuador',
+    dialCode: '+593',
+    emoji: '🇪🇨',
+    code: 'EC',
+  },
+  {
+    name: 'Egypt',
+    dialCode: '+20',
+    emoji: '🇪🇬',
+    code: 'EG',
+  },
+  {
+    name: 'El Salvador',
+    dialCode: '+503',
+    emoji: '🇸🇻',
+    code: 'SV',
+  },
+  {
+    name: 'Equatorial Guinea',
+    dialCode: '+240',
+    emoji: '🇬🇶',
+    code: 'GQ',
+  },
+  {
+    name: 'Eritrea',
+    dialCode: '+291',
+    emoji: '🇪🇷',
+    code: 'ER',
+  },
+  {
+    name: 'Estonia',
+    dialCode: '+372',
+    emoji: '🇪🇪',
+    code: 'EE',
+  },
+  {
+    name: 'Ethiopia',
+    dialCode: '+251',
+    emoji: '🇪🇹',
+    code: 'ET',
+  },
+  {
+    name: 'Falkland Islands (Malvinas)',
+    dialCode: '+500',
+    emoji: '🇫🇰',
+    code: 'FK',
+  },
+  {
+    name: 'Faroe Islands',
+    dialCode: '+298',
+    emoji: '🇫🇴',
+    code: 'FO',
+  },
+  {
+    name: 'Fiji',
+    dialCode: '+679',
+    emoji: '🇫🇯',
+    code: 'FJ',
+  },
+  {
+    name: 'Finland',
+    dialCode: '+358',
+    emoji: '🇫🇮',
+    code: 'FI',
+  },
+  {
+    name: 'France',
+    dialCode: '+33',
+    emoji: '🇫🇷',
+    code: 'FR',
+  },
+  {
+    name: 'French Guiana',
+    dialCode: '+594',
+    emoji: '🇬🇫',
+    code: 'GF',
+  },
+  {
+    name: 'French Polynesia',
+    dialCode: '+689',
+    emoji: '🇵🇫',
+    code: 'PF',
+  },
+  {
+    name: 'Gabon',
+    dialCode: '+241',
+    emoji: '🇬🇦',
+    code: 'GA',
+  },
+  {
+    name: 'Gambia',
+    dialCode: '+220',
+    emoji: '🇬🇲',
+    code: 'GM',
+  },
+  {
+    name: 'Georgia',
+    dialCode: '+995',
+    emoji: '🇬🇪',
+    code: 'GE',
+  },
+  {
+    name: 'Germany',
+    dialCode: '+49',
+    emoji: '🇩🇪',
+    code: 'DE',
+  },
+  {
+    name: 'Ghana',
+    dialCode: '+233',
+    emoji: '🇬🇭',
+    code: 'GH',
+  },
+  {
+    name: 'Gibraltar',
+    dialCode: '+350',
+    emoji: '🇬🇮',
+    code: 'GI',
+  },
+  {
+    name: 'Greece',
+    dialCode: '+30',
+    emoji: '🇬🇷',
+    code: 'GR',
+  },
+  {
+    name: 'Greenland',
+    dialCode: '+299',
+    emoji: '🇬🇱',
+    code: 'GL',
+  },
+  {
+    name: 'Grenada',
+    dialCode: '+1473',
+    emoji: '🇬🇩',
+    code: 'GD',
+  },
+  {
+    name: 'Guadeloupe',
+    dialCode: '+590',
+    emoji: '🇬🇵',
+    code: 'GP',
+  },
+  {
+    name: 'Guam',
+    dialCode: '+1671',
+    emoji: '🇬🇺',
+    code: 'GU',
+  },
+  {
+    name: 'Guatemala',
+    dialCode: '+502',
+    emoji: '🇬🇹',
+    code: 'GT',
+  },
+  {
+    name: 'Guernsey',
+    dialCode: '+44',
+    emoji: '🇬🇬',
+    code: 'GG',
+  },
+  {
+    name: 'Guinea',
+    dialCode: '+224',
+    emoji: '🇬🇳',
+    code: 'GN',
+  },
+  {
+    name: 'Guinea-Bissau',
+    dialCode: '+245',
+    emoji: '🇬🇼',
+    code: 'GW',
+  },
+  {
+    name: 'Guyana',
+    dialCode: '+595',
+    emoji: '🇬🇾',
+    code: 'GY',
+  },
+  {
+    name: 'Haiti',
+    dialCode: '+509',
+    emoji: '🇭🇹',
+    code: 'HT',
+  },
+  {
+    name: 'Holy See (Vatican City State)',
+    dialCode: '+379',
+    emoji: '🇻🇦',
+    code: 'VA',
+  },
+  {
+    name: 'Honduras',
+    dialCode: '+504',
+    emoji: '🇭🇳',
+    code: 'HN',
+  },
+  {
+    name: 'Hong Kong',
+    dialCode: '+852',
+    emoji: '🇭🇰',
+    code: 'HK',
+  },
+  {
+    name: 'Hungary',
+    dialCode: '+36',
+    emoji: '🇭🇺',
+    code: 'HU',
+  },
+  {
+    name: 'Iceland',
+    dialCode: '+354',
+    emoji: '🇮🇸',
+    code: 'IS',
+  },
+  {
+    name: 'India',
+    dialCode: '+91',
+    emoji: '🇮🇳',
+    code: 'IN',
+  },
+  {
+    name: 'Indonesia',
+    dialCode: '+62',
+    emoji: '🇮🇩',
+    code: 'ID',
+  },
+  {
+    name: 'Iran',
+    dialCode: '+98',
+    emoji: '🇮🇷',
+    code: 'IR',
+  },
+  {
+    name: 'Iraq',
+    dialCode: '+964',
+    emoji: '🇮🇷',
+    code: 'IQ',
+  },
+  {
+    name: 'Ireland',
+    dialCode: '+353',
+    emoji: '🇮🇪',
+    code: 'IE',
+  },
+  {
+    name: 'Isle of Man',
+    dialCode: '+44',
+    emoji: '🇮🇲',
+    code: 'IM',
+  },
+  {
+    name: 'Israel',
+    dialCode: '+972',
+    emoji: '🇮🇱',
+    code: 'IL',
+  },
+  {
+    name: 'Italy',
+    dialCode: '+39',
+    emoji: '🇮🇹',
+    code: 'IT',
+  },
+  {
+    name: 'Jamaica',
+    dialCode: '+1876',
+    emoji: '🇯🇲',
+    code: 'JM',
+  },
+  {
+    name: 'Japan',
+    dialCode: '+81',
+    emoji: '🇯🇵',
+    code: 'JP',
+  },
+  {
+    name: 'Jersey',
+    dialCode: '+44',
+    emoji: '🇯🇪',
+    code: 'JE',
+  },
+  {
+    name: 'Jordan',
+    dialCode: '+962',
+    emoji: '🇯🇴',
+    code: 'JO',
+  },
+  {
+    name: 'Kazakhstan',
+    dialCode: '+77',
+    emoji: '🇰🇿',
+    code: 'KZ',
+  },
+  {
+    name: 'Kenya',
+    dialCode: '+254',
+    emoji: '🇰🇪',
+    code: 'KE',
+  },
+  {
+    name: 'Kiribati',
+    dialCode: '+686',
+    emoji: '🇰🇮',
+    code: 'KI',
+  },
+  {
+    name: 'Korea (North)',
+    dialCode: '+850',
+    emoji: '🇰🇵',
+    code: 'KP',
+  },
+  {
+    name: 'Korea (South)',
+    dialCode: '+82',
+    emoji: '🇰🇷',
+    code: 'KR',
+  },
+  {
+    name: 'Kuwait',
+    dialCode: '+965',
+    emoji: '🇰🇼',
+    code: 'KW',
+  },
+  {
+    name: 'Kyrgyzstan',
+    dialCode: '+996',
+    emoji: '🇰🇬',
+    code: 'KG',
+  },
+  {
+    name: 'Laos',
+    dialCode: '+856',
+    emoji: '🇱🇦',
+    code: 'LA',
+  },
+  {
+    name: 'Latvia',
+    dialCode: '+371',
+    emoji: '🇱🇻',
+    code: 'LV',
+  },
+  {
+    name: 'Lebanon',
+    dialCode: '+961',
+    emoji: '🇱🇧',
+    code: 'LB',
+  },
+  {
+    name: 'Lesotho',
+    dialCode: '+266',
+    emoji: '🇱🇸',
+    code: 'LS',
+  },
+  {
+    name: 'Liberia',
+    dialCode: '+231',
+    emoji: '🇱🇷',
+    code: 'LR',
+  },
+  {
+    name: 'Libyan Arab Jamahiriya',
+    dialCode: '+218',
+    emoji: '🇱🇾',
+    code: 'LY',
+  },
+  {
+    name: 'Liechtenstein',
+    dialCode: '+423',
+    emoji: '🇱🇮',
+    code: 'LI',
+  },
+  {
+    name: 'Lithuania',
+    dialCode: '+370',
+    emoji: '🇱🇹',
+    code: 'LT',
+  },
+  {
+    name: 'Luxembourg',
+    dialCode: '+352',
+    emoji: '🇱🇺',
+    code: 'LU',
+  },
+  {
+    name: 'Macao',
+    dialCode: '+853',
+    emoji: '🇲🇴',
+    code: 'MO',
+  },
+  {
+    name: 'Macedonia',
+    dialCode: '+389',
+    emoji: '🇲🇰',
+    code: 'MK',
+  },
+  {
+    name: 'Madagascar',
+    dialCode: '+261',
+    emoji: '🇲🇬',
+    code: 'MG',
+  },
+  {
+    name: 'Malawi',
+    dialCode: '+265',
+    emoji: '🇲🇼',
+    code: 'MW',
+  },
+  {
+    name: 'Malaysia',
+    dialCode: '+60',
+    emoji: '🇲🇾',
+    code: 'MY',
+  },
+  {
+    name: 'Maldives',
+    dialCode: '+960',
+    emoji: '🇲🇻',
+    code: 'MV',
+  },
+  {
+    name: 'Mali',
+    dialCode: '+223',
+    emoji: '🇲🇱',
+    code: 'ML',
+  },
+  {
+    name: 'Malta',
+    dialCode: '+356',
+    emoji: '🇲🇹',
+    code: 'MT',
+  },
+  {
+    name: 'Marshall Islands',
+    dialCode: '+692',
+    emoji: '🇲🇭',
+    code: 'MH',
+  },
+  {
+    name: 'Martinique',
+    dialCode: '+596',
+    emoji: '🇲🇶',
+    code: 'MQ',
+  },
+  {
+    name: 'Mauritania',
+    dialCode: '+222',
+    emoji: '🇲🇷',
+    code: 'MR',
+  },
+  {
+    name: 'Mauritius',
+    dialCode: '+230',
+    emoji: '🇲🇺',
+    code: 'MU',
+  },
+  {
+    name: 'Mayotte',
+    dialCode: '+262',
+    emoji: '🇾🇹',
+    code: 'YT',
+  },
+  {
+    name: 'Mexico',
+    dialCode: '+52',
+    emoji: '🇲🇽',
+    code: 'MX',
+  },
+  {
+    name: 'Micronesia',
+    dialCode: '+691',
+    emoji: '🇫🇲',
+    code: 'FM',
+  },
+  {
+    name: 'Moldova',
+    dialCode: '+373',
+    emoji: '🇲🇩',
+    code: 'MD',
+  },
+  {
+    name: 'Monaco',
+    dialCode: '+377',
+    emoji: '🇲🇨',
+    code: 'MC',
+  },
+  {
+    name: 'Mongolia',
+    dialCode: '+976',
+    emoji: '🇲🇳',
+    code: 'MN',
+  },
+  {
+    name: 'Montenegro',
+    dialCode: '+382',
+    emoji: '🇲🇪',
+    code: 'ME',
+  },
+  {
+    name: 'Montserrat',
+    dialCode: '+1664',
+    emoji: '🇲🇸',
+    code: 'MS',
+  },
+  {
+    name: 'Morocco',
+    dialCode: '+212',
+    emoji: '🇲🇦',
+    code: 'MA',
+  },
+  {
+    name: 'Mozambique',
+    dialCode: '+258',
+    emoji: '🇲🇿',
+    code: 'MZ',
+  },
+  {
+    name: 'Myanmar',
+    dialCode: '+95',
+    emoji: '🇲🇲',
+    code: 'MM',
+  },
+  {
+    name: 'Namibia',
+    emoji: '🇳🇦',
+    dialCode: '+264',
+    code: 'NA',
+  },
+  {
+    name: 'Nauru',
+    dialCode: '+674',
+    emoji: '🇳🇷',
+    code: 'NR',
+  },
+  {
+    name: 'Nepal',
+    dialCode: '+977',
+    emoji: '🇳🇵',
+    code: 'NP',
+  },
+  {
+    name: 'Netherlands',
+    dialCode: '+31',
+    emoji: '🇳🇱',
+    code: 'NL',
+  },
+  {
+    name: 'Netherlands Antilles',
+    dialCode: '+599',
+    emoji: '🇧🇶',
+    code: 'AN',
+  },
+  {
+    name: 'New Caledonia',
+    dialCode: '+687',
+    emoji: '🇳🇨',
+    code: 'NC',
+  },
+  {
+    name: 'New Zealand',
+    dialCode: '+64',
+    emoji: '🇳🇿',
+    code: 'NZ',
+  },
+  {
+    name: 'Nicaragua',
+    dialCode: '+505',
+    emoji: '🇳🇮',
+    code: 'NI',
+  },
+  {
+    name: 'Niger',
+    dialCode: '+227',
+    emoji: '🇳🇪',
+    code: 'NE',
+  },
+  {
+    name: 'Nigeria',
+    dialCode: '+234',
+    emoji: '🇳🇬',
+    code: 'NG',
+  },
+  {
+    name: 'Niue',
+    dialCode: '+683',
+    emoji: '🇳🇺',
+    code: 'NU',
+  },
+  {
+    name: 'Norfolk Island',
+    dialCode: '+672',
+    emoji: '🇳🇫',
+    code: 'NF',
+  },
+  {
+    name: 'Northern Mariana Islands',
+    dialCode: '+1670',
+    emoji: '🇲🇵',
+    code: 'MP',
+  },
+  {
+    name: 'Norway',
+    dialCode: '+47',
+    emoji: '🇳🇴',
+    code: 'NO',
+  },
+  {
+    name: 'Oman',
+    dialCode: '+968',
+    emoji: '🇴🇲',
+    code: 'OM',
+  },
+  {
+    name: 'Pakistan',
+    dialCode: '+92',
+    emoji: '🇵🇰',
+    code: 'PK',
+  },
+  {
+    name: 'Palau',
+    dialCode: '+680',
+    emoji: '🇵🇼',
+    code: 'PW',
+  },
+  {
+    name: 'Palestinian Territories',
+    dialCode: '+970',
+    emoji: '🇵🇸',
+    code: 'PS',
+  },
+  {
+    name: 'Panama',
+    dialCode: '+507',
+    emoji: '🇵🇦',
+    code: 'PA',
+  },
+  {
+    name: 'Papua New Guinea',
+    dialCode: '+675',
+    emoji: '🇵🇬',
+    code: 'PG',
+  },
+  {
+    name: 'Paraguay',
+    dialCode: '+595',
+    emoji: '🇵🇾',
+    code: 'PY',
+  },
+  {
+    name: 'Peru',
+    dialCode: '+51',
+    emoji: '🇵🇪',
+    code: 'PE',
+  },
+  {
+    name: 'Philippines',
+    dialCode: '+63',
+    emoji: '🇵🇭',
+    code: 'PH',
+  },
+  {
+    name: 'Pitcairn Islands',
+    dialCode: '+872',
+    emoji: '🇵🇳',
+    code: 'PN',
+  },
+  {
+    name: 'Poland',
+    dialCode: '+48',
+    emoji: '🇵🇱',
+    code: 'PL',
+  },
+  {
+    name: 'Portugal',
+    dialCode: '+351',
+    emoji: '🇵🇹',
+    code: 'PT',
+  },
+  {
+    name: 'Puerto Rico',
+    dialCode: '+1939',
+    emoji: '🇵🇷',
+    code: 'PR',
+  },
+  {
+    name: 'Qatar',
+    dialCode: '+974',
+    emoji: '🇶🇦',
+    code: 'QA',
+  },
+  {
+    name: 'Romania',
+    dialCode: '+40',
+    emoji: '🇷🇴',
+    code: 'RO',
+  },
+  {
+    name: 'Russia',
+    dialCode: '+7',
+    emoji: '🇷🇺',
+    code: 'RU',
+  },
+  {
+    name: 'Rwanda',
+    dialCode: '+250',
+    emoji: '🇷🇼',
+    code: 'RW',
+  },
+  {
+    name: 'Reunion',
+    dialCode: '+262',
+    emoji: '🇷🇪',
+    code: 'RE',
+  },
+  {
+    name: 'Saint Barthelemy',
+    dialCode: '+590',
+    emoji: '🇧🇱',
+    code: 'BL',
+  },
+  {
+    name: 'Saint Helena',
+    dialCode: '+290',
+    emoji: '🇸🇭',
+    code: 'SH',
+  },
+  {
+    name: 'Saint Kitts & Nevis',
+    dialCode: '+1869',
+    emoji: '🇰🇳',
+    code: 'KN',
+  },
+  {
+    name: 'Saint Lucia',
+    dialCode: '+1758',
+    emoji: '🇱🇨',
+    code: 'LC',
+  },
+  {
+    name: 'Saint Martin',
+    dialCode: '+590',
+    emoji: '🇲🇫',
+    code: 'MF',
+  },
+  {
+    name: 'Saint Pierre & Miquelon',
+    dialCode: '+508',
+    emoji: '🇵🇲',
+    code: 'PM',
+  },
+  {
+    name: 'Saint Vincent & the Grenadines',
+    dialCode: '+1784',
+    emoji: '🇻🇨',
+    code: 'VC',
+  },
+  {
+    name: 'Samoa',
+    dialCode: '+685',
+    emoji: '🇼🇸',
+    code: 'WS',
+  },
+  {
+    name: 'San Marino',
+    dialCode: '+378',
+    emoji: '🇸🇲',
+    code: 'SM',
+  },
+  {
+    name: 'Sao Tome & Principe',
+    dialCode: '+239',
+    emoji: '🇸🇹',
+    code: 'ST',
+  },
+  {
+    name: 'Saudi Arabia',
+    dialCode: '+966',
+    emoji: '🇸🇦',
+    code: 'SA',
+  },
+  {
+    name: 'Senegal',
+    dialCode: '+221',
+    emoji: '🇸🇳',
+    code: 'SN',
+  },
+  {
+    name: 'Serbia',
+    dialCode: '+381',
+    emoji: '🇷🇸',
+    code: 'RS',
+  },
+  {
+    name: 'Seychelles',
+    dialCode: '+248',
+    emoji: '🇸🇨',
+    code: 'SC',
+  },
+  {
+    name: 'Sierra Leone',
+    dialCode: '+232',
+    emoji: '🇸🇱',
+    code: 'SL',
+  },
+  {
+    name: 'Singapore',
+    dialCode: '+65',
+    emoji: '🇸🇬',
+    code: 'SG',
+  },
+  {
+    name: 'Slovakia',
+    dialCode: '+421',
+    emoji: '🇸🇰',
+    code: 'SK',
+  },
+  {
+    name: 'Slovenia',
+    dialCode: '+386',
+    emoji: '🇸🇮',
+    code: 'SI',
+  },
+  {
+    name: 'Solomon Islands',
+    dialCode: '+677',
+    emoji: '🇸🇧',
+    code: 'SB',
+  },
+  {
+    name: 'Somalia',
+    dialCode: '+252',
+    emoji: '🇸🇴',
+    code: 'SO',
+  },
+  {
+    name: 'South Africa',
+    dialCode: '+27',
+    emoji: '🇿🇦',
+    code: 'ZA',
+  },
+  {
+    name: 'South Sudan',
+    dialCode: '+211',
+    emoji: '🇸🇸',
+    code: 'SS',
+  },
+  {
+    name: 'South Georgia & the South Sandwich Islands',
+    dialCode: '+500',
+    emoji: '🇬🇸',
+    code: 'GS',
+  },
+  {
+    name: 'Spain',
+    dialCode: '+34',
+    emoji: '🇪🇸',
+    code: 'ES',
+  },
+  {
+    name: 'Sri Lanka',
+    dialCode: '+94',
+    emoji: '🇱🇰',
+    code: 'LK',
+  },
+  {
+    name: 'Sudan',
+    dialCode: '+249',
+    emoji: '🇸🇩',
+    code: 'SD',
+  },
+  {
+    name: 'Suriname',
+    dialCode: '+597',
+    emoji: '🇸🇷',
+    code: 'SR',
+  },
+  {
+    name: 'Svalbard & Jan Mayen',
+    dialCode: '+47',
+    emoji: '🇸🇯',
+    code: 'SJ',
+  },
+  {
+    name: 'Swaziland',
+    dialCode: '+268',
+    emoji: '🇸🇿',
+    code: 'SZ',
+  },
+  {
+    name: 'Sweden',
+    dialCode: '+46',
+    emoji: '🇸🇪',
+    code: 'SE',
+  },
+  {
+    name: 'Switzerland',
+    dialCode: '+41',
+    emoji: '🇨🇭',
+    code: 'CH',
+  },
+  {
+    name: 'Syrian Arab Republic',
+    dialCode: '+963',
+    emoji: '🇸🇾',
+    code: 'SY',
+  },
+  {
+    name: 'Taiwan',
+    dialCode: '+886',
+    emoji: '🇹🇼',
+    code: 'TW',
+  },
+  {
+    name: 'Tajikistan',
+    dialCode: '+992',
+    emoji: '🇹🇯',
+    code: 'TJ',
+  },
+  {
+    name: 'Tanzania',
+    dialCode: '+255',
+    emoji: '🇹🇿',
+    code: 'TZ',
+  },
+  {
+    name: 'Thailand',
+    dialCode: '+66',
+    emoji: '🇹🇭',
+    code: 'TH',
+  },
+  {
+    name: 'Timor-Leste',
+    dialCode: '+670',
+    emoji: '🇹🇱',
+    code: 'TL',
+  },
+  {
+    name: 'Togo',
+    dialCode: '+228',
+    emoji: '🇹🇬',
+    code: 'TG',
+  },
+  {
+    name: 'Tokelau',
+    dialCode: '+690',
+    emoji: '🇹🇰',
+    code: 'TK',
+  },
+  {
+    name: 'Tonga',
+    dialCode: '+676',
+    emoji: '🇹🇴',
+    code: 'TO',
+  },
+  {
+    name: 'Trinidad & Tobago',
+    dialCode: '+1868',
+    emoji: '🇹🇹',
+    code: 'TT',
+  },
+  {
+    name: 'Tunisia',
+    dialCode: '+216',
+    emoji: '🇹🇳',
+    code: 'TN',
+  },
+  {
+    name: 'Türkiye',
+    dialCode: '+90',
+    emoji: '🇹🇷',
+    code: 'TR',
+  },
+  {
+    name: 'Turkmenistan',
+    dialCode: '+993',
+    emoji: '🇹🇲',
+    code: 'TM',
+  },
+  {
+    name: 'Turks & Caicos Islands',
+    dialCode: '+1649',
+    emoji: '🇹🇨',
+    code: 'TC',
+  },
+  {
+    name: 'Tuvalu',
+    dialCode: '+688',
+    emoji: '🇹🇻',
+    code: 'TV',
+  },
+  {
+    name: 'Uganda',
+    dialCode: '+256',
+    emoji: '🇺🇬',
+    code: 'UG',
+  },
+  {
+    name: 'Ukraine',
+    dialCode: '+380',
+    emoji: '🇺🇦',
+    code: 'UA',
+  },
+  {
+    name: 'United Arab Emirates',
+    dialCode: '+971',
+    emoji: '🇦🇪',
+    code: 'AE',
+  },
+  {
+    name: 'United Kingdom',
+    dialCode: '+44',
+    emoji: '🇬🇧',
+    code: 'GB',
+  },
+  {
+    name: 'United States',
+    dialCode: '+1',
+    emoji: '🇺🇸',
+    code: 'US',
+  },
+  {
+    name: 'Uruguay',
+    dialCode: '+598',
+    emoji: '🇺🇾',
+    code: 'UY',
+  },
+  {
+    name: 'Uzbekistan',
+    dialCode: '+998',
+    emoji: '🇺🇿',
+    code: 'UZ',
+  },
+  {
+    name: 'Vanuatu',
+    dialCode: '+678',
+    emoji: '🇻🇺',
+    code: 'VU',
+  },
+  {
+    name: 'Venezuela',
+    dialCode: '+58',
+    emoji: '🇻🇪',
+    code: 'VE',
+  },
+  {
+    name: 'Vietnam',
+    dialCode: '+84',
+    emoji: '🇻🇳',
+    code: 'VN',
+  },
+  {
+    name: 'Virgin Islands, British',
+    dialCode: '+1284',
+    emoji: '🇻🇬',
+    code: 'VG',
+  },
+  {
+    name: 'Virgin Islands, U.S.',
+    dialCode: '+1340',
+    emoji: '🇻🇮',
+    code: 'VI',
+  },
+  {
+    name: 'Wallis & Futuna',
+    dialCode: '+681',
+    emoji: '🇼🇫',
+    code: 'WF',
+  },
+  {
+    name: 'Yemen',
+    dialCode: '+967',
+    emoji: '🇾🇪',
+    code: 'YE',
+  },
+  {
+    name: 'Zambia',
+    dialCode: '+260',
+    emoji: '🇿🇲',
+    code: 'ZM',
+  },
+  {
+    name: 'Zimbabwe',
+    dialCode: '+263',
+    emoji: '🇿🇼',
+    code: 'ZW',
+  },
+];

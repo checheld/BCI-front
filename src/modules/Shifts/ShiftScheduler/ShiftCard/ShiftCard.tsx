@@ -135,8 +135,7 @@ const ShiftCard = ({ shift, index, weeklyHoursAccumulated, onDelete, onEdit }: S
 
   const today = moment().format('YYYY-MM-DD');
   const shiftDate = moment(shift.date).format('YYYY-MM-DD');
-  const isToday = moment(shiftDate).isSame(today)
-
+  const isToday = moment(shiftDate).isSame(today);
 
   const clockIn: ClockInOutData | undefined = shift.clockIn;
   const clockOut: ClockInOutData | undefined = shift.clockOut;
