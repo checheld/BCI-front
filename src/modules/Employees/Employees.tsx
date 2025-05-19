@@ -1,4 +1,5 @@
 import * as React from 'react';
+import Papa from 'papaparse';
 import Container from '@mui/material/Container';
 import Card from '@mui/material/Card';
 import TableContainer from '@mui/material/TableContainer';
@@ -138,6 +139,24 @@ const Employees = () => {
     }
   };
 
+  const handleCsvUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (!file || !company) {
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append('file', file);
+    formData.append('companyId', company.id);
+
+    try {
+      const newEmployees = await api.employee.post.bulk(formData);
+      setEmployees(prev => [...prev, ...newEmployees]);
+    } catch (error) {
+      console.error('Bulk upload failed:', error);
+    }
+  };
+
   React.useEffect(() => {
     getEmployees();
   }, []);
@@ -162,7 +181,7 @@ const Employees = () => {
           </IconButton>
         </Tooltip>
       </Box>
-      <Container maxWidth='sm' sx={{ minWidth: '80rem' }}>
+      <Container maxWidth='lg' sx={{ minWidth: '80rem' }}>
         <Card
           sx={{
             borderRadius: 2,
@@ -174,7 +193,7 @@ const Employees = () => {
             <Typography variant='h6' sx={{ mb: 1 }}>
               Add New Staff
             </Typography>
-            <Grid container spacing={2}>
+            <Grid container spacing={1}>
               <Grid item xs={3}>
                 <TextField
                   fullWidth
@@ -186,6 +205,7 @@ const Employees = () => {
                   size='small'
                 />
               </Grid>
+
               <Grid item xs={3}>
                 <TextField
                   fullWidth
@@ -197,6 +217,7 @@ const Employees = () => {
                   size='small'
                 />
               </Grid>
+
               <Grid item xs={3}>
                 <TextField
                   fullWidth
@@ -217,9 +238,28 @@ const Employees = () => {
                   }}
                 />
               </Grid>
+
               <Grid item xs={3} sx={{ display: 'flex', alignItems: 'center' }}>
-                <Button variant='contained' color='primary' onClick={handleCreate} disabled={isAddEmployeeDisabled}>
-                  Add
+                <Button
+                  fullWidth
+                  variant='contained'
+                  color='primary'
+                  onClick={handleCreate}
+                  disabled={isAddEmployeeDisabled}
+                >
+                Add
+                </Button>
+              </Grid>
+
+              <Grid item xs={3} sm={3} md={3} sx={{ display: 'flex', alignItems: 'center' }}>
+                <Button fullWidth variant='outlined' component='label'>
+                Upload CSV
+                  <input
+                    type='file'
+                    accept='.csv'
+                    hidden
+                    onChange={handleCsvUpload}
+                  />
                 </Button>
               </Grid>
             </Grid>
@@ -324,8 +364,16 @@ const Employees = () => {
                               onClick={() => {
                                 handleDelete(employee.id);
                               }}
+                              sx={{ mr: 1 }}
                             >
                               Delete
+                            </Button>
+                            <Button
+                              variant='outlined'
+                              color='success'
+                              // onClick={() => {}}
+                            >
+                              Send Invite
                             </Button>
                           </>
                         )}
