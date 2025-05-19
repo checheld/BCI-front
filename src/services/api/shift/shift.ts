@@ -6,7 +6,7 @@ import { type IshiftResponse, type IlocationResponse } from './shift.types';
 const shiftsUrl = '/shifts';
 const updateShiftUrl = (id: string) => `${shiftsUrl}/${id}`;
 const shiftsByCompanyUrl = (companyId: string) => `${shiftsUrl}/company/${companyId}`;
-const weeklyShiftByCompanyUrl = (companyId: string) => `${shiftsUrl}/weekly/location-matrix/company/${companyId}`;
+const weeklyShiftByCompanyUrl = (companyId: string, currentDate: Date) => `${shiftsUrl}/weekly/location-matrix/company/${companyId}?date=${currentDate.toISOString()}`;
 
 export const getShifts = async () => {
   const { data } = await MpInstances.buffedInstances.crm.get<IshiftResponse[]>(shiftsUrl);
@@ -23,8 +23,8 @@ export const getShiftsByCompany = async (companyId: string) => {
   return unpackShiftsResponse(data);
 };
 
-export const getWeeklyShiftMatrixByCompany = async (companyId: string) => {
-  const { data } = await MpInstances.buffedInstances.crm.get<IlocationResponse>(weeklyShiftByCompanyUrl(companyId));
+export const getWeeklyShiftMatrixByCompany = async (companyId: string, currentDate: Date) => {
+  const { data } = await MpInstances.buffedInstances.crm.get<IlocationResponse>(weeklyShiftByCompanyUrl(companyId, currentDate));
   return unpackLocationsResponse(data);
 };
 

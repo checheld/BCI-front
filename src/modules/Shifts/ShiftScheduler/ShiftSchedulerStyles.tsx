@@ -11,21 +11,6 @@ export const ScheduleWrapper = styled.div`
   overflow: hidden;
 `;
 
-export const WeekNavigation = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 1rem;
-  margin: auto;
-  width: 50%;
-
-`;
-
-export const WeekLabel = styled.div`
-  font-size: 1.2rem;
-  font-weight: 500;
-`;
-
 export const HeaderRow = styled.div`
   display: flex;
   border-bottom: 1px solid #ccc;

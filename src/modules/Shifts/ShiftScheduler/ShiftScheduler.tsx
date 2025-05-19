@@ -16,13 +16,13 @@ import { timeStringToDate } from '@/utils/timeStringToDate';
 
 type ShiftSchedulerProps = {
   locations: LocationShift[];
+  currentDate: Date;
   onOpenShiftModal: (locationId: string, date: string, day: string) => void;
   onDelete: (assignmentId: string) => void;
   onEditShift: (shift: AssignedShift) => void;
 };
 
-const ShiftScheduler: React.FC<ShiftSchedulerProps> = React.memo(({ locations, onOpenShiftModal, onDelete, onEditShift }) => {
-  const [currentDate, setCurrentDate] = React.useState(new Date());
+const ShiftScheduler: React.FC<ShiftSchedulerProps> = React.memo(({ locations, currentDate, onOpenShiftModal, onDelete, onEditShift }) => {
   const [schedule, setSchedule] = React.useState<ScheduleData>({});
   const [weekDays, setWeekDays] = React.useState<DayInfo[]>([]);
 
@@ -199,15 +199,6 @@ const ShiftScheduler: React.FC<ShiftSchedulerProps> = React.memo(({ locations, o
 
   return (
     <>
-      <styled.WeekNavigation>
-        <button onClick={() => {
-          setCurrentDate(prev => addDays(prev, -7));
-        }}>Previous</button>
-        <styled.WeekLabel>{`Week of ${format(currentDate, 'MMMM d, yyyy')}`}</styled.WeekLabel>
-        <button onClick={() => {
-          setCurrentDate(prev => addDays(prev, 7));
-        }}>Next</button>
-      </styled.WeekNavigation>
 
       <DragDropContext onDragEnd={onDragEnd}>
         <styled.SchedulerContainer>

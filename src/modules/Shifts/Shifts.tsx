@@ -6,6 +6,10 @@ import {
   CircularProgress,
   Box,
 } from '@mui/material';
+import {
+  format, addDays,
+} from 'date-fns';
+import * as styled from './ShiftsStyles';
 import PageContainer from '@/components/PageContainer';
 import api from '@/services/api/admin';
 import { useAdminStore } from '@/services/store/adminStore/AdminStoreContext';
@@ -27,6 +31,7 @@ type ShiftForm = {
 
 const ShiftsPage = () => {
   const { company } = useAdminStore();
+  const [currentDate, setCurrentDate] = React.useState(new Date());
   const [employees, setEmployees] = React.useState<Iemployee[]>([]);
   const [isLoading, setIsLoading] = React.useState(true);
   const [locationsShifts, setLocationsShifts] = React.useState<LocationShift[]>([]);
@@ -43,8 +48,9 @@ const ShiftsPage = () => {
   const fetchShiftsAndEmployees = React.useCallback(async () => {
     try {
       setIsLoading(true);
+      // console.log({ currentDate })
       const [shiftsData, employeesData] = await Promise.all([
-        api.shift.get.weeklyByCompany(companyId),
+        api.shift.get.weeklyByCompany(companyId, currentDate),
         api.employee.get(),
       ]);
       setLocationsShifts(shiftsData);
@@ -107,10 +113,10 @@ const ShiftsPage = () => {
   };
 
   React.useEffect(() => {
-    if (companyId) {
+    if (companyId && currentDate) {
       fetchShiftsAndEmployees();
     }
-  }, [companyId, fetchShiftsAndEmployees]);
+  }, [companyId, fetchShiftsAndEmployees, currentDate]);
 
   return (
     <PageContainer margin='10rem 0'>
@@ -138,12 +144,25 @@ const ShiftsPage = () => {
               <CircularProgress />
             </Box>
           ) : (
-            <ShiftScheduler
-              locations={locationsShifts}
-              onOpenShiftModal={handleOpenShiftModal}
-              onDelete={handleDeleteShift}
-              onEditShift={handleEditShift}
-            />
+            <>
+              <styled.WeekNavigation>
+                <button onClick={() => {
+                  setCurrentDate(prev => addDays(prev, -7));
+                }}>Previous</button>
+                <styled.WeekLabel>{`Week of ${format(currentDate, 'MMMM d, yyyy')}`}</styled.WeekLabel>
+                <button onClick={() => {
+                  setCurrentDate(prev => addDays(prev, 7));
+                }}>Next</button>
+              </styled.WeekNavigation>
+              <ShiftScheduler
+                locations={locationsShifts}
+                currentDate={currentDate}
+                onOpenShiftModal={handleOpenShiftModal}
+                onDelete={handleDeleteShift}
+                onEditShift={handleEditShift}
+              />
+            </>
+
           )}
         </Card>
       </Container>
