@@ -31,7 +31,6 @@ const SettingsModal = ({ isOpen, onClose }: SettingsModalProps) => {
 
     <Modal open={isOpen} onClose={onClose} title='Settings'>
       <styled.ModalContent>
-        {/* Selfie Checkbox */}
         <styled.CheckboxRow>
           <label>
             <input
@@ -45,13 +44,10 @@ const SettingsModal = ({ isOpen, onClose }: SettingsModalProps) => {
             />
             Selfie at clock-in / clock-out
           </label>
-          {/* Subtitle */}
           <Typography variant='caption' color='textSecondary' sx={{ display: 'block', mt: '0.4rem' }}>
              Can't be disabled on your plan
           </Typography>
         </styled.CheckboxRow>
-
-        {/* Location Checkbox */}
         <styled.CheckboxRow>
           <label>
             <input
@@ -65,13 +61,10 @@ const SettingsModal = ({ isOpen, onClose }: SettingsModalProps) => {
             />
             Record Location at clock-in / clock-out
           </label>
-          {/* Subtitle */}
           <Typography variant='caption' color='textSecondary' sx={{ display: 'block', mt: '0.4rem' }}>
              Can't be disabled on your plan
           </Typography>
         </styled.CheckboxRow>
-
-        {/* Business Name Input */}
         <styled.Input
           type='text'
           placeholder='Name (Business or Legal Name)'
@@ -80,16 +73,12 @@ const SettingsModal = ({ isOpen, onClose }: SettingsModalProps) => {
             setName(e.target.value);
           }}
         />
-
-        {/* Staff Managers Name Input (New) */}
         <styled.Input
           type='text'
           placeholder='Staff Managers Name:'
           value={staffManagerName}
           onChange={handleStaffManagerNameChange}
         />
-
-        {/* Staff Managers WhatsApp Input (New) */}
         <styled.Input
           type='text'
           placeholder='Staff Managers WhatsApp:'
@@ -99,8 +88,6 @@ const SettingsModal = ({ isOpen, onClose }: SettingsModalProps) => {
           inputMode='numeric'
           pattern='[0-9]*'
         />
-
-        {/* Billing Address Input */}
         <styled.Input
           type='text'
           placeholder='Billing Address'
@@ -109,8 +96,6 @@ const SettingsModal = ({ isOpen, onClose }: SettingsModalProps) => {
             setAddress(e.target.value);
           }}
         />
-
-        {/* Billing Email Input */}
         <styled.Input
           type='email'
           placeholder='Your billing email address'
@@ -119,43 +104,32 @@ const SettingsModal = ({ isOpen, onClose }: SettingsModalProps) => {
             setEmail(e.target.value);
           }}
         />
-
-        {/* Footer Content & Actions */}
         <styled.Footer>
-          {/* Support and Delete Account Info */}
-          <Box sx={{ mb: 2 }}> {/* Add some bottom margin */}
-            <Typography variant='body2'> {/* Use Typography for consistent text style */}
+          <Box sx={{ mb: 2 }}>
+            <Typography variant='body2'>
                Get support{' '}
-              {/* Make "here" a link */}
               <Link href='/support' target='_blank' rel='noopener noreferrer' color='primary' underline='hover'>
                  here
               </Link>, or email: help@BetterClockin.com
             </Typography>
-            {/* Delete Account Info (assuming it stays as text) */}
-            <Typography variant='body2' sx={{ mt: 1 }}> {/* Add some top margin */}
+            <Typography variant='body2' sx={{ mt: 1 }}>
                Delete Account: email: help@BetterClockin.com
             </Typography>
           </Box>
-
-          {/* Terms & Privacy Policy Links (New Section) */}
-          <Box sx={{ mb: 2 }}> {/* Add some bottom margin */}
-            <Typography variant='body2'> {/* Use Typography */}
+          <Box sx={{ mb: 2 }}>
+            <Typography variant='body2'>
                 Review our{' '}
-              {/* Link for Terms */}
               <Link href='/terms' target='_blank' rel='noopener noreferrer' color='primary' underline='hover'>
                   Terms
-              </Link>{' & '} {/* Text between links */}
-              {/* Link for Privacy Policy */}
+              </Link>{' & '}
               <Link href='/privacy-policy' target='_blank' rel='noopener noreferrer' color='primary' underline='hover'>
                   Privacy Policy
               </Link>
             </Typography>
           </Box>
-
-          {/* Action Buttons */}
-          <styled.Actions> {/* Actions container */}
+          <styled.Actions>
             <button onClick={onClose}>Cancel</button>
-            <button className='primary'>Save Changes</button> {/* Apply primary class */}
+            <button className='primary'>Save Changes</button>
           </styled.Actions>
         </styled.Footer>
       </styled.ModalContent>
