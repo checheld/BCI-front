@@ -243,7 +243,7 @@ const FormRow = ({
 }) => (
   <styled.FormRow>
     <label>
-      {label} {required && <span style={{ color: 'red' }}>*</span>}
+      {label} {required && <span style={{ color: 'red' }}>* required</span>}
     </label>
     {children}
   </styled.FormRow>
