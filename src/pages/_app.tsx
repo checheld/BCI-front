@@ -28,13 +28,6 @@ const App = ({ Component, pageProps }: AppProps) => {
         <Component {...pageProps} />
       </AdminStoreProvider>
       <ToastContainer />
-      {/* <iframe
-        style={{
-          height: '100vh', width: '100vw', position: 'fixed', top: 0, left: 0, zIndex: 9999,
-        }}
-        frameBorder='0'
-        src='https://widget.botsonic.com/CDN/index.html?service-base-url=https%3A%2F%2Fapi-azure.botsonic.ai&token=fb20b3e1-c1e5-4d4c-a813-063c32a3dbda&base-origin=https%3A%2F%2Fbot.writesonic.com&instance-name=Botsonic&standalone=true&page-url=https%3A%2F%2Fbot.writesonic.com%2Fbots%2F7f4160b8-b7a9-40d4-8a24-eee0898e2c88%2Fconnect'
-      /> */}
       {/* Botsonic script */}
       <Script
         id='botsonic-widget'
