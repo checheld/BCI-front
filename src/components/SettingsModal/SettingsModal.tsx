@@ -9,8 +9,8 @@ type SettingsModalProps = {
 };
 
 const SettingsModal = ({ isOpen, onClose }: SettingsModalProps) => {
-  const [selfieRequired, setSelfieRequired] = React.useState(false);
-  const [locationRequired, setLocationRequired] = React.useState(false);
+  const [selfieRequired, setSelfieRequired] = React.useState(true);
+  const [locationRequired, setLocationRequired] = React.useState(true);
   const [name, setName] = React.useState('');
 
   const [staffManagerName, setStaffManagerName] = React.useState('');
