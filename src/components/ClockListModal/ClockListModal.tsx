@@ -82,6 +82,11 @@ const ClockListModal = ({ isOpen, onClose, onSubmit, initialData, shiftOptions }
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
+    if (!formData.header.trim() || !formData.body.trim()) {
+      toast.error('Header and Body fields are required.');
+      return;
+    }
+
     const hasInvalidItems = formData.items.some(item => item.label.length > maxItemLength);
     if (hasInvalidItems) {
       toast.error(`Please make sure all items have a maximum of ${maxItemLength} characters.`);
@@ -125,21 +130,23 @@ const ClockListModal = ({ isOpen, onClose, onSubmit, initialData, shiftOptions }
             </styled.Select>
           </FormRow>
 
-          <FormRow label='Header'>
+          <FormRow label='Header' required>
             <styled.TextField
               name='header'
               value={formData.header}
               onChange={handleChange}
               placeholder='Header text'
+              required
             />
           </FormRow>
 
-          <FormRow label='Body'>
+          <FormRow label='Body' required>
             <styled.TextField
               name='body'
               value={formData.body}
               onChange={handleChange}
               placeholder='Body text'
+              required
             />
           </FormRow>
 
@@ -225,9 +232,19 @@ const ClockListModal = ({ isOpen, onClose, onSubmit, initialData, shiftOptions }
   );
 };
 
-const FormRow = ({ label, children }: { label: string; children: React.ReactNode }) => (
+const FormRow = ({
+  label,
+  required = false,
+  children,
+}: {
+  label: string;
+  required?: boolean;
+  children: React.ReactNode;
+}) => (
   <styled.FormRow>
-    <label>{label}</label>
+    <label>
+      {label} {required && <span style={{ color: 'red' }}>*</span>}
+    </label>
     {children}
   </styled.FormRow>
 );
