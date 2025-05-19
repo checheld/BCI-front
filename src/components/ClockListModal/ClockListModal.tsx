@@ -81,18 +81,18 @@ const ClockListModal = ({ isOpen, onClose, onSubmit, initialData, shiftOptions }
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-  
+
     if (!formData.header.trim() || !formData.body.trim()) {
       toast.error('Header and Body fields are required.');
       return;
     }
-  
+
     const hasInvalidItems = formData.items.some(item => item.label.length > maxItemLength);
     if (hasInvalidItems) {
       toast.error(`Please make sure all items have a maximum of ${maxItemLength} characters.`);
       return;
     }
-  
+
     onSubmit(formData);
     setFormData({
       companyId: initialData?.companyId ?? '',
@@ -248,6 +248,5 @@ const FormRow = ({
     {children}
   </styled.FormRow>
 );
-
 
 export default ClockListModal;
