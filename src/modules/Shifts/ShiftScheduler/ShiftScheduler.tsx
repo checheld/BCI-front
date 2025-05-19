@@ -1,6 +1,8 @@
 import * as React from 'react';
 import { DragDropContext } from 'react-beautiful-dnd';
-import { format, parseISO, differenceInMinutes } from 'date-fns';
+import {
+  format, parseISO, differenceInMinutes, addDays,
+} from 'date-fns';
 import LocationRow from './LocationRow/LocationRow';
 import * as styled from './ShiftSchedulerStyles';
 import {
@@ -20,6 +22,7 @@ type ShiftSchedulerProps = {
 };
 
 const ShiftScheduler: React.FC<ShiftSchedulerProps> = React.memo(({ locations, onOpenShiftModal, onDelete, onEditShift }) => {
+  const [currentDate, setCurrentDate] = React.useState(new Date());
   const [schedule, setSchedule] = React.useState<ScheduleData>({});
   const [weekDays, setWeekDays] = React.useState<DayInfo[]>([]);
 
@@ -125,6 +128,10 @@ const ShiftScheduler: React.FC<ShiftSchedulerProps> = React.memo(({ locations, o
     setWeekDays(getCurrentWeekFormatted());
   }, [locations]);
 
+  React.useEffect(() => {
+    setWeekDays(getCurrentWeekFormatted(currentDate));
+  }, [locations, currentDate]);
+
   const onDragEnd = async (result: DropResult) => {
     const { source, destination, draggableId } = result;
 
@@ -191,33 +198,45 @@ const ShiftScheduler: React.FC<ShiftSchedulerProps> = React.memo(({ locations, o
   };
 
   return (
-    <DragDropContext onDragEnd={onDragEnd}>
-      <styled.SchedulerContainer>
-        <styled.ScheduleWrapper>
-          <styled.HeaderRow>
-            <styled.HeaderCell>Place</styled.HeaderCell>
-            {weekDays.map(day => (
-              <styled.DayHeaderCell key={day.formattedDate}>
-                <div>{day.day}</div>
-                <div>{day.date}</div>
-              </styled.DayHeaderCell>
+    <>
+      <styled.WeekNavigation>
+        <button onClick={() => {
+          setCurrentDate(prev => addDays(prev, -7));
+        }}>Previous</button>
+        <styled.WeekLabel>{`Week of ${format(currentDate, 'MMMM d, yyyy')}`}</styled.WeekLabel>
+        <button onClick={() => {
+          setCurrentDate(prev => addDays(prev, 7));
+        }}>Next</button>
+      </styled.WeekNavigation>
+
+      <DragDropContext onDragEnd={onDragEnd}>
+        <styled.SchedulerContainer>
+          <styled.ScheduleWrapper>
+            <styled.HeaderRow>
+              <styled.HeaderCell>Place</styled.HeaderCell>
+              {weekDays.map(day => (
+                <styled.DayHeaderCell key={day.formattedDate}>
+                  <div>{day.day}</div>
+                  <div>{day.date}</div>
+                </styled.DayHeaderCell>
+              ))}
+            </styled.HeaderRow>
+            {mappedLocations.map(location => (
+              <LocationRow
+                key={location.id}
+                location={location}
+                days={weekDays}
+                shifts={schedule[location.id] || {}}
+                weeklyHoursAccumulated={weeklyHoursAccumulated}
+                onOpenShiftModal={onOpenShiftModal}
+                onDelete={onDelete}
+                onEdit={onEditShift}
+              />
             ))}
-          </styled.HeaderRow>
-          {mappedLocations.map(location => (
-            <LocationRow
-              key={location.id}
-              location={location}
-              days={weekDays}
-              shifts={schedule[location.id] || {}}
-              weeklyHoursAccumulated={weeklyHoursAccumulated}
-              onOpenShiftModal={onOpenShiftModal}
-              onDelete={onDelete}
-              onEdit={onEditShift}
-            />
-          ))}
-        </styled.ScheduleWrapper>
-      </styled.SchedulerContainer>
-    </DragDropContext>
+          </styled.ScheduleWrapper>
+        </styled.SchedulerContainer>
+      </DragDropContext>
+    </>
   );
 });
 
