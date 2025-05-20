@@ -19,6 +19,13 @@ import {
 } from '@mui/material';
 import HelpIcon from '@mui/icons-material/Help';
 import IconButton from '@mui/material/IconButton';
+import SaveIcon from '@mui/icons-material/Save';
+import CloseIcon from '@mui/icons-material/Close';
+import EditIcon from '@mui/icons-material/Edit';
+import DeleteIcon from '@mui/icons-material/Delete';
+import UploadFileIcon from '@mui/icons-material/UploadFile';
+import SendIcon from '@mui/icons-material/Send';
+
 import Tooltip from '@mui/material/Tooltip';
 import PageContainer from '@/components/PageContainer';
 import { type Iemployee } from '@/services/api/employee/employee.types';
@@ -252,19 +259,19 @@ const Employees = () => {
               </Grid>
 
               <Grid item sx={{ minWidth: 120, display: 'flex', alignItems: 'center' }}>
-                <Button
-                  variant='outlined'
-                  component='label'
-
-                >
-                  Upload CSV
-                  <input
-                    type='file'
-                    accept='.csv'
-                    hidden
-                    onChange={handleCsvUpload}
-                  />
-                </Button>
+              <Button
+  variant='outlined'
+  component='label'
+  startIcon={<UploadFileIcon />}
+>
+  Upload
+  <input
+    type='file'
+    accept='.csv'
+    hidden
+    onChange={handleCsvUpload}
+  />
+</Button>
               </Grid>
             </Grid>
           </Box>
@@ -343,55 +350,57 @@ const Employees = () => {
                         {editingEmployeeId === employee.id ? (
                           <>
                             <Button
-                              variant='outlined'
-                              color='success'
-                              sx={{ mr: 1 }}
-                              onClick={() => {
-                                handleSave(employee.id);
-                              }}
-                            >
-                            Save
-                            </Button>
+  variant='outlined'
+  color='success'
+  sx={{ mr: 1 }}
+  onClick={() => {
+    handleSave(employee.id);
+  }}
+>
+  <SaveIcon />
+</Button>
 
-                            <Button
-                              variant='outlined'
-                              color='primary'
-                              onClick={() => {
-                                setEditingEmployeeId(undefined);
-                              }}
-                            >
-                            Cancel
-                            </Button>
+                            
+<Button
+  variant='outlined'
+  color='primary'
+  onClick={() => {
+    setEditingEmployeeId(undefined);
+  }}
+>
+  <CloseIcon />
+</Button>
                           </>
                         ) : (
                           <>
-                            <Button
-                              variant='outlined'
-                              color='primary'
-                              onClick={() => {
-                                handleEdit(employee);
-                              }}
-                              sx={{ mr: 1 }}
-                            >
-                              Edit
-                            </Button>
-                            <Button
-                              variant='outlined'
-                              color='error'
-                              onClick={() => {
-                                handleDelete(employee.id);
-                              }}
-                              sx={{ mr: 1 }}
-                            >
-                              Delete
-                            </Button>
-                            <Button
-                              variant='outlined'
-                              color='success'
-                              // onClick={() => {}}
-                            >
-                              Send Invite
-                            </Button>
+                           <Button
+  variant='outlined'
+  color='primary'
+  onClick={() => {
+    handleEdit(employee);
+  }}
+  sx={{ mr: 1 }}
+>
+  <EditIcon />
+</Button>
+
+<Button
+  variant='outlined'
+  color='error'
+  onClick={() => {
+    handleDelete(employee.id);
+  }}
+  sx={{ mr: 1 }}
+>
+  <DeleteIcon />
+</Button>
+
+<Button
+  variant='outlined'
+  color='success'
+>
+  <SendIcon />
+</Button>
                           </>
                         )}
                       </TableCell>
