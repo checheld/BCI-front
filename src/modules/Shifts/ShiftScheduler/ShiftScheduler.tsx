@@ -198,33 +198,33 @@ const ShiftScheduler: React.FC<ShiftSchedulerProps> = React.memo(({ locations, c
   };
 
   return (
-      <DragDropContext onDragEnd={onDragEnd}>
-        <styled.SchedulerContainer>
-          <styled.ScheduleWrapper>
-            <styled.HeaderRow>
-              <styled.HeaderCell>Place</styled.HeaderCell>
-              {weekDays.map(day => (
-                <styled.DayHeaderCell key={day.formattedDate}>
-                  <div>{day.day}</div>
-                  <div>{day.date}</div>
-                </styled.DayHeaderCell>
-              ))}
-            </styled.HeaderRow>
-            {mappedLocations.map(location => (
-              <LocationRow
-                key={location.id}
-                location={location}
-                days={weekDays}
-                shifts={schedule[location.id] || {}}
-                weeklyHoursAccumulated={weeklyHoursAccumulated}
-                onOpenShiftModal={onOpenShiftModal}
-                onDelete={onDelete}
-                onEdit={onEditShift}
-              />
+    <DragDropContext onDragEnd={onDragEnd}>
+      <styled.SchedulerContainer>
+        <styled.ScheduleWrapper>
+          <styled.HeaderRow>
+            <styled.HeaderCell>Place</styled.HeaderCell>
+            {weekDays.map(day => (
+              <styled.DayHeaderCell key={day.formattedDate}>
+                <div>{day.day}</div>
+                <div>{day.date}</div>
+              </styled.DayHeaderCell>
             ))}
-          </styled.ScheduleWrapper>
-        </styled.SchedulerContainer>
-      </DragDropContext>
+          </styled.HeaderRow>
+          {mappedLocations.map(location => (
+            <LocationRow
+              key={location.id}
+              location={location}
+              days={weekDays}
+              shifts={schedule[location.id] || {}}
+              weeklyHoursAccumulated={weeklyHoursAccumulated}
+              onOpenShiftModal={onOpenShiftModal}
+              onDelete={onDelete}
+              onEdit={onEditShift}
+            />
+          ))}
+        </styled.ScheduleWrapper>
+      </styled.SchedulerContainer>
+    </DragDropContext>
   );
 });
 

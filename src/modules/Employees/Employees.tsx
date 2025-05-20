@@ -191,10 +191,10 @@ const Employees = () => {
         >
           <Box sx={{ mb: 3 }}>
             <Typography variant='h6' sx={{ mb: 1 }}>
-              Add New Staff
+    Add New Staff
             </Typography>
-            <Grid container spacing={1}>
-              <Grid item xs={3}>
+            <Grid container spacing={1} wrap='nowrap'>
+              <Grid item sx={{ minWidth: 150 }}>
                 <TextField
                   fullWidth
                   label='First Name'
@@ -206,7 +206,7 @@ const Employees = () => {
                 />
               </Grid>
 
-              <Grid item xs={3}>
+              <Grid item sx={{ minWidth: 150 }}>
                 <TextField
                   fullWidth
                   label='Last Name'
@@ -218,7 +218,7 @@ const Employees = () => {
                 />
               </Grid>
 
-              <Grid item xs={3}>
+              <Grid item sx={{ minWidth: 150 }}>
                 <TextField
                   fullWidth
                   label='Phone Number'
@@ -239,21 +239,25 @@ const Employees = () => {
                 />
               </Grid>
 
-              <Grid item xs={3} sx={{ display: 'flex', alignItems: 'center' }}>
+              <Grid item sx={{ minWidth: 100, display: 'flex', alignItems: 'center' }}>
                 <Button
-                  fullWidth
                   variant='contained'
                   color='primary'
                   onClick={handleCreate}
                   disabled={isAddEmployeeDisabled}
+
                 >
-                Add
+                  Add
                 </Button>
               </Grid>
 
-              <Grid item xs={3} sm={3} md={3} sx={{ display: 'flex', alignItems: 'center' }}>
-                <Button fullWidth variant='outlined' component='label'>
-                Upload CSV
+              <Grid item sx={{ minWidth: 120, display: 'flex', alignItems: 'center' }}>
+                <Button
+                  variant='outlined'
+                  component='label'
+
+                >
+                  Upload CSV
                   <input
                     type='file'
                     accept='.csv'
@@ -338,26 +342,26 @@ const Employees = () => {
                       <TableCell sx={{ borderBottom: '.1rem solid #e0e0e0' }}>
                         {editingEmployeeId === employee.id ? (
                           <>
-                          <Button
-                            variant='outlined'
-                            color='success'
-                            sx={{ mr: 1 }}
-                            onClick={() => {
-                              handleSave(employee.id);
-                            }}
-                          >
+                            <Button
+                              variant='outlined'
+                              color='success'
+                              sx={{ mr: 1 }}
+                              onClick={() => {
+                                handleSave(employee.id);
+                              }}
+                            >
                             Save
-                          </Button>
+                            </Button>
 
-                          <Button
-                            variant='outlined'
-                            color='primary'
-                            onClick={() => {
-                              setEditingEmployeeId(undefined);
-                            }}
-                          >
+                            <Button
+                              variant='outlined'
+                              color='primary'
+                              onClick={() => {
+                                setEditingEmployeeId(undefined);
+                              }}
+                            >
                             Cancel
-                          </Button>
+                            </Button>
                           </>
                         ) : (
                           <>
