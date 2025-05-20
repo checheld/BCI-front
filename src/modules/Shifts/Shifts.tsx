@@ -45,10 +45,9 @@ const ShiftsPage = () => {
 
   const companyId = company?.id ?? '';
 
-  const fetchShiftsAndEmployees = React.useCallback(async () => {
+  const fetchShiftsAndEmployees = React.useCallback(async (currentDate) => {
     try {
       setIsLoading(true);
-      // console.log({ currentDate })
       const [shiftsData, employeesData] = await Promise.all([
         api.shift.get.weeklyByCompany(companyId, currentDate),
         api.employee.get(),
@@ -86,7 +85,7 @@ const ShiftsPage = () => {
       console.log('Creating shift with data:', shiftData);
       setIsLoading(true);
       await api.shift.post.create(shiftData);
-      await fetchShiftsAndEmployees();
+      await fetchShiftsAndEmployees(currentDate);
       handleCloseShiftModal();
     } catch (error) {
       console.error('Failed to create shift:', error);
@@ -98,7 +97,7 @@ const ShiftsPage = () => {
   const handleDeleteShift = async (assignmentId: string) => {
     try {
       await api.shift.delete(assignmentId);
-      fetchShiftsAndEmployees();
+      fetchShiftsAndEmployees(currentDate);
     } catch (error) {
       console.error('Error deleting shift:', error);
     }
@@ -114,7 +113,7 @@ const ShiftsPage = () => {
 
   React.useEffect(() => {
     if (companyId && currentDate) {
-      fetchShiftsAndEmployees();
+      fetchShiftsAndEmployees(currentDate);
     }
   }, [companyId, fetchShiftsAndEmployees, currentDate]);
 
