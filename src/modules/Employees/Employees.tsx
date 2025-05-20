@@ -337,15 +337,28 @@ const Employees = () => {
                       </TableCell>
                       <TableCell sx={{ borderBottom: '.1rem solid #e0e0e0' }}>
                         {editingEmployeeId === employee.id ? (
+                          <>
                           <Button
                             variant='outlined'
                             color='success'
+                            sx={{ mr: 1 }}
                             onClick={() => {
                               handleSave(employee.id);
                             }}
                           >
                             Save
                           </Button>
+
+                          <Button
+                            variant='outlined'
+                            color='primary'
+                            onClick={() => {
+                              setEditingEmployeeId(undefined);
+                            }}
+                          >
+                            Cancel
+                          </Button>
+                          </>
                         ) : (
                           <>
                             <Button
