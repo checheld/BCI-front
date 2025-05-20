@@ -9,7 +9,7 @@ import {
 import {
   format, addDays,
 } from 'date-fns';
-import * as styled from './ShiftsStyles';
+import * as Styled from './ShiftsStyles';
 import PageContainer from '@/components/PageContainer';
 import api from '@/services/api/admin';
 import { useAdminStore } from '@/services/store/adminStore/AdminStoreContext';
@@ -45,7 +45,7 @@ const ShiftsPage = () => {
 
   const companyId = company?.id ?? '';
 
-  const fetchShiftsAndEmployees = React.useCallback(async (currentDate) => {
+  const fetchShiftsAndEmployees = React.useCallback(async (currentDate: Date) => {
     try {
       setIsLoading(true);
       const [shiftsData, employeesData] = await Promise.all([
@@ -119,10 +119,21 @@ const ShiftsPage = () => {
 
   return (
     <PageContainer margin='10rem 0'>
-      <Typography variant='h4' textAlign='center' sx={{ mb: '0.4rem' }}>
-        Staff Shift Scheduler
-      </Typography>
+
       <Container style={{ maxWidth: 'none' }}>
+        <Styled.WeekNavigation>
+          <Styled.WeekButton variant='outlined' onClick={() => {
+            setCurrentDate(prev => addDays(prev, -7));
+          }}>
+                Prev
+          </Styled.WeekButton>
+          <Typography variant='h4' textAlign='center' sx={{ mb: '0.4rem' }}>
+        Staff Shift Scheduler
+          </Typography>
+          <Styled.WeekButton variant='outlined' onClick={() => {
+            setCurrentDate(prev => addDays(prev, 7));
+          }}>Next </Styled.WeekButton>
+        </Styled.WeekNavigation>
         <Card
           sx={{
             borderRadius: '0.4rem',
@@ -144,15 +155,6 @@ const ShiftsPage = () => {
             </Box>
           ) : (
             <>
-              <styled.WeekNavigation>
-                <button onClick={() => {
-                  setCurrentDate(prev => addDays(prev, -7));
-                }}>Previous</button>
-                <styled.WeekLabel>{`Week of ${format(currentDate, 'MMMM d, yyyy')}`}</styled.WeekLabel>
-                <button onClick={() => {
-                  setCurrentDate(prev => addDays(prev, 7));
-                }}>Next</button>
-              </styled.WeekNavigation>
               <ShiftScheduler
                 locations={locationsShifts}
                 currentDate={currentDate}
