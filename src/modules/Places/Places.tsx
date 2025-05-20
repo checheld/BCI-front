@@ -135,7 +135,6 @@ const PlacesPage = () => {
             <Table>
               <TableHead>
                 <TableRow>
-                  <TableCell>ID</TableCell>
                   <TableCell>Place</TableCell>
                   <TableCell>Lat</TableCell>
                   <TableCell>Lng</TableCell>
@@ -146,7 +145,6 @@ const PlacesPage = () => {
                 {places.length > 0 ? (
                   places.map(list => (
                     <TableRow key={list.id}>
-                      <TableCell>{list.id}</TableCell>
                       <TableCell>
                         {list.name}
                       </TableCell>

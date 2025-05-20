@@ -161,7 +161,6 @@ const ClockListPage = () => {
             <Table>
               <TableHead>
                 <TableRow>
-                  <TableCell>ID</TableCell>
                   <TableCell>Items</TableCell>
                   <TableCell>Enabled</TableCell>
                   <TableCell>Actions</TableCell>
@@ -171,7 +170,6 @@ const ClockListPage = () => {
                 {clockLists.length > 0 ? (
                   clockLists.map(list => (
                     <TableRow key={list.id}>
-                      <TableCell>{list.id}</TableCell>
                       <TableCell>
                         {list.items.map((item, index) => (
                           <div key={index}>{item.label}</div>
