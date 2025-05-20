@@ -198,8 +198,6 @@ const ShiftScheduler: React.FC<ShiftSchedulerProps> = React.memo(({ locations, c
   };
 
   return (
-    <>
-
       <DragDropContext onDragEnd={onDragEnd}>
         <styled.SchedulerContainer>
           <styled.ScheduleWrapper>
@@ -227,7 +225,6 @@ const ShiftScheduler: React.FC<ShiftSchedulerProps> = React.memo(({ locations, c
           </styled.ScheduleWrapper>
         </styled.SchedulerContainer>
       </DragDropContext>
-    </>
   );
 });
 
