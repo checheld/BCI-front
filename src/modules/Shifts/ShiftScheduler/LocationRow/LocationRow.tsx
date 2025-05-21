@@ -2,12 +2,26 @@ import React from 'react';
 import { Droppable, type DroppableProvided, type DroppableState } from 'react-beautiful-dnd';
 import { IconButton, Typography, Box } from '@mui/material';
 import AddIcon from '@mui/icons-material/AddCircleOutlineOutlined';
+import ContentPasteIcon from '@mui/icons-material/ContentPaste';
 import AccessTimeIcon from '@mui/icons-material/AccessTime';
 import { differenceInMinutes, isToday, parseISO } from 'date-fns';
+import { toast } from 'react-toastify';
 import ShiftCard from '../ShiftCard/ShiftCard';
 import * as styled from './LocationRowStyles';
 import { type Location, type AssignedShift, type DayInfo } from '@/types/shift';
 import { timeStringToDate } from '@/utils/timeStringToDate';
+import moment from 'moment';
+
+type ShiftForm = {
+  name: string;
+  employeeId: string;
+  locationId: string;
+  date: string;
+  dayOfWeek: string;
+  startTime: string;
+  endTime: string;
+};
+
 
 type LocationRowProps = {
   location: Location;
@@ -17,9 +31,11 @@ type LocationRowProps = {
   onOpenShiftModal: (locationId: string, date: string, day: string) => void;
   onDelete: (assignmentId: string) => void;
   onEdit: (shift: AssignedShift) => void;
+  onCreateShift: (shiftData: any) => Promise<void>; // Add onSubmit prop
+  companyId: string; // Add companyId prop
 };
 
-const LocationRow: React.FC<LocationRowProps> = React.memo(({ location, days, shifts, onOpenShiftModal, onDelete, onEdit, weeklyHoursAccumulated }) => {
+const LocationRow: React.FC<LocationRowProps> = React.memo(({ location, days, shifts, onOpenShiftModal, onDelete, onEdit, weeklyHoursAccumulated, onCreateShift, companyId }) => {
   const totalMinutes = days.reduce((sum, day) => {
     const dayShifts = shifts[day.formattedDate] || [];
     const dayTotalMinutes = dayShifts.reduce((shiftSum, shift) => {
@@ -38,9 +54,28 @@ const LocationRow: React.FC<LocationRowProps> = React.memo(({ location, days, sh
   const totalHours = Math.floor(totalMinutes / 60);
   const remainingMinutes = totalMinutes % 60;
 
+  const handlePasteShift = async (locationId: string, date: string) => {
+    try {
+      const text = await navigator.clipboard.readText();
+      const shiftData = JSON.parse(text) as ShiftForm;
+      // Update locationId and date to match the target cell
+      const shiftPayload = {
+        ...shiftData,
+        locationId,
+        date,
+        dayOfWeek: moment(date).format('EEEE'),
+        companyId,
+      };
+      await onCreateShift(shiftPayload);
+      toast.success('Shift pasted successfully');
+    } catch (error) {
+      console.error('Failed to paste shift:', error);
+      toast.error('Failed to paste shift: Invalid data or clipboard error');
+    }
+  };
+
   return (
     <styled.LocationRowContainer>
-      {/* Location Name Column */}
       <styled.LocationNameColumn>
         <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
           <Typography variant='subtitle1' fontWeight='bold'>{location.name}</Typography>
@@ -53,7 +88,6 @@ const LocationRow: React.FC<LocationRowProps> = React.memo(({ location, days, sh
         </Box>
       </styled.LocationNameColumn>
 
-      {/* Day Columns */}
       {days.map(day => {
         const droppableId = `${location.id}@${day.formattedDate}`;
         const dayShifts = shifts[day.formattedDate] || [];
@@ -81,15 +115,24 @@ const LocationRow: React.FC<LocationRowProps> = React.memo(({ location, days, sh
                 ))}
                 {provided.placeholder}
                 {!snapshot.isDraggingOver && (
-                  <IconButton
-                    onClick={() => {
-                      onOpenShiftModal(location.id, day.formattedDate, day.day);
-                    }}
-                    aria-label='add new shift'
-                    sx={{ mt: dayShifts.length > 0 ? 1 : 0 }} // Add margin top if shifts exist
-                  >
-                    <AddIcon fontSize='large' />
-                  </IconButton>
+                  <Box sx={{ display: 'flex', gap: 1, mt: dayShifts.length > 0 ? 1 : 0 }}>
+                    <IconButton
+                      onClick={() => {
+                        onOpenShiftModal(location.id, day.formattedDate, day.day);
+                      }}
+                      aria-label='add new shift'
+                    >
+                      <AddIcon fontSize='large' />
+                    </IconButton>
+                    <IconButton
+                      onClick={() => {
+                        handlePasteShift(location.id, day.formattedDate);
+                      }}
+                      aria-label='paste shift'
+                    >
+                      <ContentPasteIcon fontSize='large' />
+                    </IconButton>
+                  </Box>
                 )}
               </styled.DayColumnContainer>
             )}

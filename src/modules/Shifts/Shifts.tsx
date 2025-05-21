@@ -178,6 +178,8 @@ const ShiftsPage = () => {
                 onOpenShiftModal={handleOpenShiftModal}
                 onDelete={handleDeleteShift}
                 onEditShift={handleEditShift}
+                onCreateShift={handleCreateShift}
+                companyId={companyId}
               />
             </>
 

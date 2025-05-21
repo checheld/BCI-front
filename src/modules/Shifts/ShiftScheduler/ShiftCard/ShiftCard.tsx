@@ -1,5 +1,6 @@
 import * as React from 'react';
 import { Draggable } from 'react-beautiful-dnd';
+import { toast } from 'react-toastify';
 import {
   Avatar, Typography, IconButton,
   Menu, MenuItem,
@@ -17,19 +18,31 @@ import { type AssignedShift, type ClockInOutData } from '@/types/shift';
 import { timeStringToDate } from '@/utils/timeStringToDate';
 import { getShiftBasicStatusColor } from '@/utils/statusColorShifts';
 
+
+type ShiftForm = {
+  name: string;
+  employeeId: string;
+  locationId: string;
+  date: string;
+  dayOfWeek: string;
+  startTime: string;
+  endTime: string;
+};
+
+
 enum ShiftStatus {
   Late = 'late',
   Clockin = 'clockin',
   Ontime = 'ontime',
 }
 
- type ShiftCardProps = {
-   shift: AssignedShift;
-   index: number;
-   weeklyHoursAccumulated?: Record<string, number>;
-   onDelete: (assignmentId: string) => void;
-   onEdit?: (shift: AssignedShift) => void;
- };
+type ShiftCardProps = {
+  shift: AssignedShift;
+  index: number;
+  weeklyHoursAccumulated?: Record<string, number>;
+  onDelete: (assignmentId: string) => void;
+  onEdit?: (shift: AssignedShift) => void;
+};
 
 const getShiftStatusInfo = (shift: AssignedShift): { status?: ShiftStatus; onTimeDifferenceText?: string } => {
   const today = moment().format('YYYY-MM-DD');
@@ -58,14 +71,14 @@ const getShiftStatusInfo = (shift: AssignedShift): { status?: ShiftStatus; onTim
       if (clockInDiff > 0 && clockOutDiff < 0) {
         status = ShiftStatus.Late;
         onTimeDifferenceText = 'Late';
+        }
       }
+    } else if (isTodayOrEarlier && hasStartTimePassed) {
+      status = ShiftStatus.Late;
+      onTimeDifferenceText = ShiftStatus.Late;
     }
-  } else if (isTodayOrEarlier && hasStartTimePassed) {
-    status = ShiftStatus.Late;
-    onTimeDifferenceText = ShiftStatus.Late;
-  }
 
-  return { status, onTimeDifferenceText };
+    return { status, onTimeDifferenceText };
 };
 
 const getStatusText = (status: ShiftStatus | undefined): string => {
@@ -73,15 +86,12 @@ const getStatusText = (status: ShiftStatus | undefined): string => {
     case ShiftStatus.Late: {
       return 'Late';
     }
-
     case ShiftStatus.Clockin: {
       return 'Clocking In';
     }
-
     case ShiftStatus.Ontime: {
       return 'On Time';
     }
-
     default: {
       return 'No Status';
     }
@@ -90,7 +100,6 @@ const getStatusText = (status: ShiftStatus | undefined): string => {
 
 const ShiftCard = ({ shift, index, weeklyHoursAccumulated, onDelete, onEdit }: ShiftCardProps) => {
   const handleEdit = () => {
-    // TODO: Implement shift editing logic (e.g., open a modal)
     console.log('Editing shift:', shift);
     if (onEdit) {
       onEdit(shift);
@@ -113,10 +122,34 @@ const ShiftCard = ({ shift, index, weeklyHoursAccumulated, onDelete, onEdit }: S
 
   const handleViewMore = () => {
     console.log('View more for shift:', shift);
-    // TODO: Implement view more logic (e.g., open a detailed view modal)
   };
 
-  const [anchorEl, setAnchorEl] = React.useState<HTMLElement | undefined >(undefined);
+// In ShiftCard.tsx
+const handleCopyShift = () => {
+  handleMenuClose();
+  // Create a copy of the shift data matching ShiftForm
+  const shiftToCopy: ShiftForm = {
+    name: shift.name || shift.employeeName || 'Shift',
+    employeeId: shift.employeeId,
+    locationId: shift.locationId || '',
+    date: shift.date,
+    dayOfWeek: moment(shift.date).format('EEEE'),
+    startTime: shift.startTime,
+    endTime: shift.endTime,
+  };
+  navigator.clipboard.writeText(JSON.stringify(shiftToCopy))
+    .then(() => {
+      console.log('Shift copied to clipboard:', shiftToCopy);
+      // Optionally, show a toast/notification
+      toast.success('Shift copied to clipboard');
+    })
+    .catch(err => {
+      console.error('Failed to copy shift:', err);
+      toast.error('Failed to copy shift');
+    });
+};
+
+  const [anchorEl, setAnchorEl] = React.useState<HTMLElement | undefined>(undefined);
   const openMenu = Boolean(anchorEl);
   const handleMenuClick = (event: React.MouseEvent<HTMLElement>) => {
     setAnchorEl(event.currentTarget);
@@ -126,7 +159,6 @@ const ShiftCard = ({ shift, index, weeklyHoursAccumulated, onDelete, onEdit }: S
     setAnchorEl(undefined);
   };
 
-  // Calculate the difference in hours and minutes for the shift duration
   const startTimeDate = timeStringToDate(shift.startTime);
   const endTimeDate = timeStringToDate(shift.endTime);
   const totalMinutes = differenceInMinutes(endTimeDate, startTimeDate);
@@ -147,22 +179,18 @@ const ShiftCard = ({ shift, index, weeklyHoursAccumulated, onDelete, onEdit }: S
     if (status === ShiftStatus.Late) {
       return '#b71c1c';
     }
-
     if (onTimeDifferenceText?.startsWith('Late')) {
       return '#f44336';
     }
-
     if (onTimeDifferenceText?.startsWith('Clock Out Early')) {
       return '#f44336';
     }
-
     return '#1b5e20';
   };
 
-  // Get the accumulated weekly hours for this employee
   const employeeWeeklyTotalMinutes = shift.employeeId && weeklyHoursAccumulated
     ? weeklyHoursAccumulated[shift.employeeId] || 0
-    : 0; // 0 if no employee assigned
+    : 0;
 
   shift.weeklyHoursAccumulated = employeeWeeklyTotalMinutes;
 
@@ -193,11 +221,9 @@ const ShiftCard = ({ shift, index, weeklyHoursAccumulated, onDelete, onEdit }: S
               </Avatar>
             </styled.AvatarContainer>
             <styled.InfoContainer>
-
               <Typography variant='body2'>
                 <styled.SmallLabel>Plan:</styled.SmallLabel><span style={{ fontWeight: 'bold' }}>{`${shift.startTime} - ${shift.endTime}`}</span><styled.SmallLabel>{' PST'}</styled.SmallLabel>
               </Typography>
-
               <Typography variant='body2' style={{ opacity: 0.7 }}>
                 <styled.SmallLabel>Real:</styled.SmallLabel><span style={{ fontWeight: 'bold' }}>{clockIn ? (
                   <span style={{ color: getShiftBasicStatusColor('clockin', shift) }}>
@@ -211,7 +237,6 @@ const ShiftCard = ({ shift, index, weeklyHoursAccumulated, onDelete, onEdit }: S
                 ) : ''}
                 </span> <styled.SmallLabel>{' PST'}</styled.SmallLabel>
               </Typography>
-
             </styled.InfoContainer>
             <IconButton onClick={handleMenuClick} aria-label='chat with employee' size='small' disabled={!shift.phoneNumber}>
               <MoreHorizIcon />
@@ -237,11 +262,9 @@ const ShiftCard = ({ shift, index, weeklyHoursAccumulated, onDelete, onEdit }: S
                 <AddIcon sx={{ mr: '0.4rem' }} />
                 Add task - wip
               </MenuItem>
-              <MenuItem onClick={() => {
-                handleMenuClose();
-              }}>
+              <MenuItem onClick={handleCopyShift}>
                 <QueueIcon sx={{ mr: '0.4rem' }} />
-                Copy to tomorrow - wip
+                Copy
               </MenuItem>
               <MenuItem onClick={() => {
                 handleMenuClose();
