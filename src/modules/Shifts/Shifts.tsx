@@ -6,6 +6,14 @@ import {
   CircularProgress,
   Box,
 } from '@mui/material';
+import IconButton from '@mui/material/IconButton';
+import Tooltip from '@mui/material/Tooltip';
+import PrevIcon from '@mui/icons-material/ArrowCircleLeftOutlined';
+import NextIcon from '@mui/icons-material/ArrowCircleRightOutlined';
+import {
+  format, addDays,
+} from 'date-fns';
+import * as Styled from './ShiftsStyles';
 import PageContainer from '@/components/PageContainer';
 import api from '@/services/api/admin';
 import { useAdminStore } from '@/services/store/adminStore/AdminStoreContext';
@@ -27,6 +35,7 @@ type ShiftForm = {
 
 const ShiftsPage = () => {
   const { company } = useAdminStore();
+  const [currentDate, setCurrentDate] = React.useState(new Date());
   const [employees, setEmployees] = React.useState<Iemployee[]>([]);
   const [isLoading, setIsLoading] = React.useState(true);
   const [locationsShifts, setLocationsShifts] = React.useState<LocationShift[]>([]);
@@ -40,11 +49,11 @@ const ShiftsPage = () => {
 
   const companyId = company?.id ?? '';
 
-  const fetchShiftsAndEmployees = React.useCallback(async () => {
+  const fetchShiftsAndEmployees = React.useCallback(async (currentDate: Date) => {
     try {
       setIsLoading(true);
       const [shiftsData, employeesData] = await Promise.all([
-        api.shift.get.weeklyByCompany(companyId),
+        api.shift.get.weeklyByCompany(companyId, currentDate),
         api.employee.get(),
       ]);
       setLocationsShifts(shiftsData);
@@ -80,7 +89,7 @@ const ShiftsPage = () => {
       console.log('Creating shift with data:', shiftData);
       setIsLoading(true);
       await api.shift.post.create(shiftData);
-      await fetchShiftsAndEmployees();
+      await fetchShiftsAndEmployees(currentDate);
       handleCloseShiftModal();
     } catch (error) {
       console.error('Failed to create shift:', error);
@@ -92,7 +101,7 @@ const ShiftsPage = () => {
   const handleDeleteShift = async (assignmentId: string) => {
     try {
       await api.shift.delete(assignmentId);
-      fetchShiftsAndEmployees();
+      fetchShiftsAndEmployees(currentDate);
     } catch (error) {
       console.error('Error deleting shift:', error);
     }
@@ -107,17 +116,41 @@ const ShiftsPage = () => {
   };
 
   React.useEffect(() => {
-    if (companyId) {
-      fetchShiftsAndEmployees();
+    if (companyId && currentDate) {
+      fetchShiftsAndEmployees(currentDate);
     }
-  }, [companyId, fetchShiftsAndEmployees]);
+  }, [companyId, fetchShiftsAndEmployees, currentDate]);
 
   return (
     <PageContainer margin='10rem 0'>
-      <Typography variant='h4' textAlign='center' sx={{ mb: '0.4rem' }}>
-        Staff Shift Scheduler
-      </Typography>
+
       <Container style={{ maxWidth: 'none' }}>
+        <Styled.WeekNavigation>
+          <Tooltip title='Prev Week'>
+            <IconButton
+
+              onClick={() => {
+                setCurrentDate(prev => addDays(prev, -7));
+              }}
+            >
+              <PrevIcon sx={{ fontSize: '5rem' }}/>
+            </IconButton>
+          </Tooltip>
+          <Typography variant='h4' textAlign='center' sx={{ mb: '0.4rem' }}>
+        Staff Shift Scheduler
+          </Typography>
+
+          <Tooltip title='Next Week'>
+            <IconButton
+
+              onClick={() => {
+                setCurrentDate(prev => addDays(prev, 7));
+              }}
+            >
+              <NextIcon sx={{ fontSize: '5rem' }} />
+            </IconButton>
+          </Tooltip>
+        </Styled.WeekNavigation>
         <Card
           sx={{
             borderRadius: '0.4rem',
@@ -138,12 +171,16 @@ const ShiftsPage = () => {
               <CircularProgress />
             </Box>
           ) : (
-            <ShiftScheduler
-              locations={locationsShifts}
-              onOpenShiftModal={handleOpenShiftModal}
-              onDelete={handleDeleteShift}
-              onEditShift={handleEditShift}
-            />
+            <>
+              <ShiftScheduler
+                locations={locationsShifts}
+                currentDate={currentDate}
+                onOpenShiftModal={handleOpenShiftModal}
+                onDelete={handleDeleteShift}
+                onEditShift={handleEditShift}
+              />
+            </>
+
           )}
         </Card>
       </Container>

@@ -1,5 +1,4 @@
 import * as React from 'react';
-import Papa from 'papaparse';
 import Container from '@mui/material/Container';
 import Card from '@mui/material/Card';
 import TableContainer from '@mui/material/TableContainer';
@@ -19,6 +18,13 @@ import {
 } from '@mui/material';
 import HelpIcon from '@mui/icons-material/Help';
 import IconButton from '@mui/material/IconButton';
+import PersonAddIcon from '@mui/icons-material/PersonAddOutlined';
+import CloseIcon from '@mui/icons-material/CloseOutlined';
+import EditIcon from '@mui/icons-material/EditOutlined';
+import CheckIcon from '@mui/icons-material/CheckOutlined';
+import DeleteIcon from '@mui/icons-material/DeleteOutline';
+import UploadFileIcon from '@mui/icons-material/FileUploadOutlined';
+import SendIcon from '@mui/icons-material/SendOutlined';
 import Tooltip from '@mui/material/Tooltip';
 import PageContainer from '@/components/PageContainer';
 import { type Iemployee } from '@/services/api/employee/employee.types';
@@ -57,7 +63,6 @@ const Employees = () => {
     try {
       const employees = await api.employee.get();
       setEmployees(employees);
-      console.log(employees);
       setIsLoading(false);
     } catch (error) {
       console.error('Employees failed:', error);
@@ -193,8 +198,8 @@ const Employees = () => {
             <Typography variant='h6' sx={{ mb: 1 }}>
               Add New Staff
             </Typography>
-            <Grid container spacing={1}>
-              <Grid item xs={3}>
+            <Grid container spacing={1} wrap='nowrap'>
+              <Grid item sx={{ minWidth: 150 }}>
                 <TextField
                   fullWidth
                   label='First Name'
@@ -206,7 +211,7 @@ const Employees = () => {
                 />
               </Grid>
 
-              <Grid item xs={3}>
+              <Grid item sx={{ minWidth: 150 }}>
                 <TextField
                   fullWidth
                   label='Last Name'
@@ -218,7 +223,7 @@ const Employees = () => {
                 />
               </Grid>
 
-              <Grid item xs={3}>
+              <Grid item sx={{ minWidth: 150 }}>
                 <TextField
                   fullWidth
                   label='Phone Number'
@@ -239,21 +244,39 @@ const Employees = () => {
                 />
               </Grid>
 
-              <Grid item xs={3} sx={{ display: 'flex', alignItems: 'center' }}>
+              <Grid item sx={{ minWidth: 100, display: 'flex', alignItems: 'center' }}>
                 <Button
-                  fullWidth
-                  variant='contained'
+                  variant='outlined'
                   color='primary'
                   onClick={handleCreate}
                   disabled={isAddEmployeeDisabled}
+                  sx={{ mr: 1 }}
                 >
-                Add
+                  <Tooltip title='Add Staff'>
+                    <PersonAddIcon />
+                  </Tooltip>
+
+                </Button>
+                <Button
+                  variant='outlined'
+                  color='success'
+                  sx={{ mr: 1 }}
+                >
+                  <Tooltip title='Send Invite On WhatsApp'>
+                    <SendIcon />
+                  </Tooltip>
                 </Button>
               </Grid>
 
-              <Grid item xs={3} sm={3} md={3} sx={{ display: 'flex', alignItems: 'center' }}>
-                <Button fullWidth variant='outlined' component='label'>
-                Upload CSV
+              <Grid item sx={{ minWidth: 120, display: 'flex', alignItems: 'center' }}>
+                <Button
+                  variant='outlined'
+                  component='label'
+                  sx={{ minWidth: 'fit-content' }}
+                >
+                  <Tooltip title='Upload CSV'>
+                    <UploadFileIcon />
+                  </Tooltip>
                   <input
                     type='file'
                     accept='.csv'
@@ -337,44 +360,54 @@ const Employees = () => {
                       </TableCell>
                       <TableCell sx={{ borderBottom: '.1rem solid #e0e0e0' }}>
                         {editingEmployeeId === employee.id ? (
-                          <Button
-                            variant='outlined'
-                            color='success'
-                            onClick={() => {
-                              handleSave(employee.id);
-                            }}
-                          >
-                            Save
-                          </Button>
+                          <>
+                            <Tooltip title='Save'>
+                              <IconButton
+                                color='success'
+                                onClick={async () => handleSave(employee.id)}
+                              >
+                                <CheckIcon />
+                              </IconButton>
+                            </Tooltip>
+
+                            <Tooltip title='Cancel'>
+                              <IconButton
+                                color='primary'
+                                onClick={() => {
+                                  setEditingEmployeeId(undefined);
+                                }}
+                              >
+                                <CloseIcon />
+                              </IconButton>
+                            </Tooltip>
+                          </>
                         ) : (
                           <>
-                            <Button
-                              variant='outlined'
-                              color='primary'
-                              onClick={() => {
-                                handleEdit(employee);
-                              }}
-                              sx={{ mr: 1 }}
-                            >
-                              Edit
-                            </Button>
-                            <Button
-                              variant='outlined'
-                              color='error'
-                              onClick={() => {
-                                handleDelete(employee.id);
-                              }}
-                              sx={{ mr: 1 }}
-                            >
-                              Delete
-                            </Button>
-                            <Button
-                              variant='outlined'
-                              color='success'
-                              // onClick={() => {}}
-                            >
-                              Send Invite
-                            </Button>
+                            <Tooltip title='Edit'>
+                              <IconButton
+                                color='primary'
+                                onClick={() => {
+                                  handleEdit(employee);
+                                }}
+                              >
+                                <EditIcon />
+                              </IconButton>
+                            </Tooltip>
+
+                            <Tooltip title='Delete'>
+                              <IconButton
+                                color='error'
+                                onClick={async () => handleDelete(employee.id)}
+                              >
+                                <DeleteIcon />
+                              </IconButton>
+                            </Tooltip>
+
+                            <Tooltip title='Send Invite On WhatsApp'>
+                              <IconButton>
+                                <SendIcon />
+                              </IconButton>
+                            </Tooltip>
                           </>
                         )}
                       </TableCell>

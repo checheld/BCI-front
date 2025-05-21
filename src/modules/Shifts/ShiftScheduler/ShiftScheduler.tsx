@@ -1,6 +1,8 @@
 import * as React from 'react';
 import { DragDropContext } from 'react-beautiful-dnd';
-import { format, parseISO, differenceInMinutes } from 'date-fns';
+import {
+  format, parseISO, differenceInMinutes, addDays,
+} from 'date-fns';
 import LocationRow from './LocationRow/LocationRow';
 import * as styled from './ShiftSchedulerStyles';
 import {
@@ -14,12 +16,13 @@ import { timeStringToDate } from '@/utils/timeStringToDate';
 
 type ShiftSchedulerProps = {
   locations: LocationShift[];
+  currentDate: Date;
   onOpenShiftModal: (locationId: string, date: string, day: string) => void;
   onDelete: (assignmentId: string) => void;
   onEditShift: (shift: AssignedShift) => void;
 };
 
-const ShiftScheduler: React.FC<ShiftSchedulerProps> = React.memo(({ locations, onOpenShiftModal, onDelete, onEditShift }) => {
+const ShiftScheduler: React.FC<ShiftSchedulerProps> = React.memo(({ locations, currentDate, onOpenShiftModal, onDelete, onEditShift }) => {
   const [schedule, setSchedule] = React.useState<ScheduleData>({});
   const [weekDays, setWeekDays] = React.useState<DayInfo[]>([]);
 
@@ -124,6 +127,10 @@ const ShiftScheduler: React.FC<ShiftSchedulerProps> = React.memo(({ locations, o
     setSchedule(initialSchedule);
     setWeekDays(getCurrentWeekFormatted());
   }, [locations]);
+
+  React.useEffect(() => {
+    setWeekDays(getCurrentWeekFormatted(currentDate));
+  }, [locations, currentDate]);
 
   const onDragEnd = async (result: DropResult) => {
     const { source, destination, draggableId } = result;

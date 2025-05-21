@@ -4,12 +4,13 @@ type DayInfo = {
   formattedDate: string;
 };
 
-function getCurrentWeekFormatted(): DayInfo[] {
-  const today = new Date();
-  const dayOfWeek = today.getDay();
-  const difference = today.getDate() - dayOfWeek + (dayOfWeek === 0 ? -6 : 1);
+function getCurrentWeekFormatted(baseDate: Date = new Date()): DayInfo[] {
+  const dayOfWeek = baseDate.getDay();
+  const difference = baseDate.getDate() - dayOfWeek + (dayOfWeek === 0 ? -6 : 1);
 
-  const startOfWeek = new Date(today.setDate(difference));
+  const startOfWeek = new Date(baseDate);
+  startOfWeek.setDate(difference);
+
   const currentWeek: DayInfo[] = [];
   const dayNames = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
 
