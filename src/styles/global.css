@@ -6,3 +6,7 @@ body {
 .Toastify {
   font-size: 1.2rem;
 }
+
+.MuiTooltip-popper,.MuiTooltip-tooltip{
+  font-size: 1.2rem;
+}
