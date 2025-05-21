@@ -128,12 +128,12 @@ const ShiftsPage = () => {
         <Styled.WeekNavigation>
           <Tooltip title='Prev Week'>
             <IconButton
-              
+
               onClick={() => {
                 setCurrentDate(prev => addDays(prev, -7));
               }}
             >
-              <PrevIcon  sx={{ fontSize: '5rem' }}/>
+              <PrevIcon sx={{ fontSize: '5rem' }}/>
             </IconButton>
           </Tooltip>
           <Typography variant='h4' textAlign='center' sx={{ mb: '0.4rem' }}>
@@ -142,7 +142,7 @@ const ShiftsPage = () => {
 
           <Tooltip title='Next Week'>
             <IconButton
-              
+
               onClick={() => {
                 setCurrentDate(prev => addDays(prev, 7));
               }}
