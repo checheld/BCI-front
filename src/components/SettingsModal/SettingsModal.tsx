@@ -112,9 +112,6 @@ const SettingsModal = ({ isOpen, onClose }: SettingsModalProps) => {
                  here
               </Link>, or email: help@BetterClockin.com
             </Typography>
-            <Typography variant='body2' sx={{ mt: '0.4rem' }}>
-               Delete Account: email: help@BetterClockin.com
-            </Typography>
           </Box>
           <Box sx={{ mb: 2 }}>
             <Typography variant='body2'>

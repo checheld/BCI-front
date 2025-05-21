@@ -6,6 +6,10 @@ import {
   CircularProgress,
   Box,
 } from '@mui/material';
+import IconButton from '@mui/material/IconButton';
+import Tooltip from '@mui/material/Tooltip';
+import PrevIcon from '@mui/icons-material/ArrowCircleLeftOutlined';
+import NextIcon from '@mui/icons-material/ArrowCircleRightOutlined';
 import {
   format, addDays,
 } from 'date-fns';
@@ -122,17 +126,30 @@ const ShiftsPage = () => {
 
       <Container style={{ maxWidth: 'none' }}>
         <Styled.WeekNavigation>
-          <Styled.WeekButton variant='outlined' onClick={() => {
-            setCurrentDate(prev => addDays(prev, -7));
-          }}>
-                Prev
-          </Styled.WeekButton>
+          <Tooltip title='Prev Week'>
+            <IconButton
+              
+              onClick={() => {
+                setCurrentDate(prev => addDays(prev, -7));
+              }}
+            >
+              <PrevIcon  sx={{ fontSize: '5rem' }}/>
+            </IconButton>
+          </Tooltip>
           <Typography variant='h4' textAlign='center' sx={{ mb: '0.4rem' }}>
         Staff Shift Scheduler
           </Typography>
-          <Styled.WeekButton variant='outlined' onClick={() => {
-            setCurrentDate(prev => addDays(prev, 7));
-          }}>Next </Styled.WeekButton>
+
+          <Tooltip title='Next Week'>
+            <IconButton
+              
+              onClick={() => {
+                setCurrentDate(prev => addDays(prev, 7));
+              }}
+            >
+              <NextIcon sx={{ fontSize: '5rem' }} />
+            </IconButton>
+          </Tooltip>
         </Styled.WeekNavigation>
         <Card
           sx={{

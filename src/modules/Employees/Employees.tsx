@@ -255,14 +255,14 @@ const Employees = () => {
                   <Tooltip title='Add Staff'>
                     <PersonAddIcon />
                   </Tooltip>
-                  
+
                 </Button>
                 <Button
                   variant='outlined'
                   color='success'
                   sx={{ mr: 1 }}
                 >
-                  <Tooltip title='Send Invite'>
+                  <Tooltip title='Send Invite On WhatsApp'>
                     <SendIcon />
                   </Tooltip>
                 </Button>
@@ -403,8 +403,8 @@ const Employees = () => {
                               </IconButton>
                             </Tooltip>
 
-                            <Tooltip title='Send Invite'>
-                              <IconButton color='success'>
+                            <Tooltip title='Send Invite On WhatsApp'>
+                              <IconButton>
                                 <SendIcon />
                               </IconButton>
                             </Tooltip>
