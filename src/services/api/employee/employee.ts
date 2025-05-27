@@ -5,6 +5,7 @@ import { type IemployeeResponse, type Iemployee } from './employee.types';
 
 const employeesUrl = '/employees';
 const updateEmployeeUrl = (id: string) => `${employeesUrl}/${id}`;
+const sendInviteUrl = (id: string) => `${employeesUrl}/${id}/send-invite`;
 
 export const getEmployees = async () => {
   const { data } = await MpInstances.buffedInstances.crm.get<IemployeeResponse[]>(employeesUrl);
@@ -52,5 +53,10 @@ export const updateEmployee = async ({ id, firstName, lastName, phoneNumber }: {
 export const deleteEmployee = async (id: string) => {
   const data = await MpInstances.buffedInstances.crm.delete(updateEmployeeUrl(id));
 
+  return data;
+};
+
+export const sendInvite = async (id: string) => {
+  const data = await MpInstances.buffedInstances.crm.post(sendInviteUrl(id));
   return data;
 };
