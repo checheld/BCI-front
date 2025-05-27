@@ -149,7 +149,7 @@ const ShiftsPage = () => {
               >
                 <TodayIcon sx={{ fontSize: '2rem' }} />
                   Today
-                </Styled.TodayButton>
+              </Styled.TodayButton>
             </Tooltip>
           </Box>
 
