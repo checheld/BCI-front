@@ -6,23 +6,20 @@ import { themeSc } from '@/theme';
 
 export const SidebarContainer = styled.div<{ isOpen: boolean }>`
   position: fixed;
-  top: 0;
-  left: ${props => (props.isOpen ? '0' : '-24rem')};
-  width: 24rem;
+  top: 1rem;
+  left: 0;
+  width: ${props => (props.isOpen ? '24rem' : '5.6rem')}; /* Cambia el ancho */
   height: 100vh;
   border-right: solid;
   background-color: ${themeSc.colors.background};
   color: ${themeSc.colors.main};
-  padding: 6.4rem 1.2rem;
-  transition: left 0.3s ease-in-out;
+  padding: 6.4rem 0.8rem;
+  transition: width 0.3s ease-in-out;
   display: flex;
   flex-direction: column;
   box-shadow: 0.4rem 0 0.8rem rgba(0, 0, 0, 0.1);
   z-index: 100;
-
-  @media (max-width: 48rem) {
-    width: 12rem;
-  }
+  overflow: hidden;
 `;
 
 export const CloseButton = styled(Button)`
@@ -34,9 +31,11 @@ export const CloseButton = styled(Button)`
   align-self: flex-end;
 `;
 
-export const Title = styled.h2`
-  font-size: 2rem;
+export const Title = styled.h2<{ isOpen: boolean }>`
+  font-size: ${props => (props.isOpen ? '2rem' : '0')};
   font-weight: bold;
+  transition: font-size 0.3s;
+  overflow: hidden;
 `;
 
 export const NavList = styled.ul`
@@ -45,7 +44,7 @@ export const NavList = styled.ul`
   margin: 0;
 `;
 
-export const NavItem = styled(Link)`
+export const NavItem = styled(Link)<{ isOpen: boolean }>`
   display: flex;
   align-items: center;
   font-size: 1.6rem;
@@ -54,9 +53,14 @@ export const NavItem = styled(Link)`
   text-decoration: none;
   border-radius: 0.4rem;
   transition: background 0.2s ease-in-out;
+  white-space: nowrap;
 
   &:hover {
     background-color: rgba(255, 255, 255, 0.2);
+  }
+
+  span {
+    display: ${props => (props.isOpen ? 'inline' : 'none')};
   }
 `;
 
