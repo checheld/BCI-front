@@ -39,8 +39,8 @@ const Sidebar = ({
 
   return (
     <styled.SidebarContainer isOpen={isOpen}>
-      <styled.CloseButton onClick={onClose}>✖</styled.CloseButton>
-      <styled.Title>{title}</styled.Title>
+      {isOpen && <styled.CloseButton onClick={onClose}>✖</styled.CloseButton>}
+      <styled.Title isOpen={isOpen}>{title}</styled.Title>
       {children}
       <nav>
         <styled.NavList>
@@ -50,6 +50,7 @@ const Sidebar = ({
             return (
               <li key={route.label}>
                 <styled.NavItem
+                  isOpen={isOpen}
                   href={route.isModal ? '' : route.path}
                   onClick={e => {
                     handleClick(e, route);
@@ -64,7 +65,7 @@ const Sidebar = ({
                       <route.icon fontSize='small' />
                     </styled.StyledListItemIcon>
                   )}
-                  {route.label}
+                  <span>{route.label}</span>
                 </styled.NavItem>
               </li>
             );

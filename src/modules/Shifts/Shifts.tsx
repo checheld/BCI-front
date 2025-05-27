@@ -123,7 +123,7 @@ const ShiftsPage = () => {
   }, [companyId, fetchShiftsAndEmployees, currentDate]);
 
   return (
-    <PageContainer margin='10rem 0'>
+    <PageContainer margin='10rem 1.2rem 10rem 5rem'>
 
       <Container style={{ maxWidth: 'none' }}>
         <Styled.WeekNavigation>
