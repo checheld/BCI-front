@@ -10,6 +10,7 @@ import IconButton from '@mui/material/IconButton';
 import Tooltip from '@mui/material/Tooltip';
 import PrevIcon from '@mui/icons-material/ArrowCircleLeftOutlined';
 import NextIcon from '@mui/icons-material/ArrowCircleRightOutlined';
+import TodayIcon from '@mui/icons-material/Today';
 import {
   format, addDays,
 } from 'date-fns';
@@ -128,21 +129,32 @@ const ShiftsPage = () => {
         <Styled.WeekNavigation>
           <Tooltip title='Prev Week'>
             <IconButton
-
               onClick={() => {
                 setCurrentDate(prev => addDays(prev, -7));
               }}
             >
-              <PrevIcon sx={{ fontSize: '5rem' }}/>
+              <PrevIcon sx={{ fontSize: '5rem' }} />
             </IconButton>
           </Tooltip>
-          <Typography variant='h4' textAlign='center' sx={{ mb: '0.4rem' }}>
-        Staff Shift Scheduler
-          </Typography>
+
+          <Box textAlign='center'>
+            <Typography variant='h4' sx={{ mb: '0.4rem' }}>
+              Staff Shift Scheduler
+            </Typography>
+            <Tooltip title='Go to Today'>
+              <Styled.TodayButton variant='outlined'
+                onClick={() => {
+                  setCurrentDate(new Date());
+                }}
+              >
+                <TodayIcon sx={{ fontSize: '2rem' }} />
+                  Today
+                </Styled.TodayButton>
+            </Tooltip>
+          </Box>
 
           <Tooltip title='Next Week'>
             <IconButton
-
               onClick={() => {
                 setCurrentDate(prev => addDays(prev, 7));
               }}
