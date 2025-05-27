@@ -18,7 +18,6 @@ import { type AssignedShift, type ClockInOutData } from '@/types/shift';
 import { timeStringToDate } from '@/utils/timeStringToDate';
 import { getShiftBasicStatusColor } from '@/utils/statusColorShifts';
 
-
 type ShiftForm = {
   name: string;
   employeeId: string;
@@ -28,7 +27,6 @@ type ShiftForm = {
   startTime: string;
   endTime: string;
 };
-
 
 enum ShiftStatus {
   Late = 'late',
@@ -71,14 +69,14 @@ const getShiftStatusInfo = (shift: AssignedShift): { status?: ShiftStatus; onTim
       if (clockInDiff > 0 && clockOutDiff < 0) {
         status = ShiftStatus.Late;
         onTimeDifferenceText = 'Late';
-        }
       }
-    } else if (isTodayOrEarlier && hasStartTimePassed) {
-      status = ShiftStatus.Late;
-      onTimeDifferenceText = ShiftStatus.Late;
     }
+  } else if (isTodayOrEarlier && hasStartTimePassed) {
+    status = ShiftStatus.Late;
+    onTimeDifferenceText = ShiftStatus.Late;
+  }
 
-    return { status, onTimeDifferenceText };
+  return { status, onTimeDifferenceText };
 };
 
 const getStatusText = (status: ShiftStatus | undefined): string => {
@@ -86,12 +84,15 @@ const getStatusText = (status: ShiftStatus | undefined): string => {
     case ShiftStatus.Late: {
       return 'Late';
     }
+
     case ShiftStatus.Clockin: {
       return 'Clocking In';
     }
+
     case ShiftStatus.Ontime: {
       return 'On Time';
     }
+
     default: {
       return 'No Status';
     }
@@ -124,30 +125,28 @@ const ShiftCard = ({ shift, index, weeklyHoursAccumulated, onDelete, onEdit }: S
     console.log('View more for shift:', shift);
   };
 
-// In ShiftCard.tsx
-const handleCopyShift = () => {
-  handleMenuClose();
-  // Create a copy of the shift data matching ShiftForm
-  const shiftToCopy: ShiftForm = {
-    name: shift.name || shift.employeeName || 'Shift',
-    employeeId: shift.employeeId,
-    locationId: shift.locationId || '',
-    date: shift.date,
-    dayOfWeek: moment(shift.date).format('EEEE'),
-    startTime: shift.startTime,
-    endTime: shift.endTime,
-  };
-  navigator.clipboard.writeText(JSON.stringify(shiftToCopy))
-    .then(() => {
+  // In ShiftCard.tsx
+  const handleCopyShift = async () => {
+    handleMenuClose();
+    // Create a copy of the shift data matching ShiftForm
+    const shiftToCopy: ShiftForm = {
+      name: shift.name || shift.employeeName || 'Shift',
+      employeeId: shift.employeeId,
+      locationId: shift.locationId ?? '',
+      date: shift.date,
+      dayOfWeek: moment(shift.date).format('EEEE'),
+      startTime: shift.startTime,
+      endTime: shift.endTime,
+    };
+    try {
+      await navigator.clipboard.writeText(JSON.stringify(shiftToCopy));
       console.log('Shift copied to clipboard:', shiftToCopy);
-      // Optionally, show a toast/notification
       toast.success('Shift copied to clipboard');
-    })
-    .catch(err => {
-      console.error('Failed to copy shift:', err);
+    } catch (error) {
+      console.error('Failed to copy shift:', error);
       toast.error('Failed to copy shift');
-    });
-};
+    }
+  };
 
   const [anchorEl, setAnchorEl] = React.useState<HTMLElement | undefined>(undefined);
   const openMenu = Boolean(anchorEl);
@@ -179,12 +178,15 @@ const handleCopyShift = () => {
     if (status === ShiftStatus.Late) {
       return '#b71c1c';
     }
+
     if (onTimeDifferenceText?.startsWith('Late')) {
       return '#f44336';
     }
+
     if (onTimeDifferenceText?.startsWith('Clock Out Early')) {
       return '#f44336';
     }
+
     return '#1b5e20';
   };
 

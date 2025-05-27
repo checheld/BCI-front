@@ -6,11 +6,11 @@ import ContentPasteIcon from '@mui/icons-material/ContentPaste';
 import AccessTimeIcon from '@mui/icons-material/AccessTime';
 import { differenceInMinutes, isToday, parseISO } from 'date-fns';
 import { toast } from 'react-toastify';
+import moment from 'moment';
 import ShiftCard from '../ShiftCard/ShiftCard';
 import * as styled from './LocationRowStyles';
 import { type Location, type AssignedShift, type DayInfo } from '@/types/shift';
 import { timeStringToDate } from '@/utils/timeStringToDate';
-import moment from 'moment';
 
 type ShiftForm = {
   name: string;
@@ -21,7 +21,6 @@ type ShiftForm = {
   startTime: string;
   endTime: string;
 };
-
 
 type LocationRowProps = {
   location: Location;
