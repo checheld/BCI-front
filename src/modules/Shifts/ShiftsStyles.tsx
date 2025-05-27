@@ -11,14 +11,10 @@ export const WeekNavigation = styled.div`
 
 `;
 
-export const WeekLabel = styled.div`
-  font-size: 1.2rem;
-  font-weight: 500;
-`;
-
-export const WeekButton = styled(Button)`
+export const TodayButton = styled(Button)`
   border-color: ${themeSc.colors.main};
   color: ${themeSc.colors.main};
+  font-size: 1.6rem;
 
   &:hover {
     border-color:  ${themeSc.colors.mainLight};
@@ -27,6 +23,6 @@ export const WeekButton = styled(Button)`
 
   @media (max-width: 768px) {
     padding: 0.4rem 0.8rem;
-    font-size: 0.8rem;
+    font-size: 1.2rem;
   }
 `;
