@@ -29,7 +29,7 @@ const App = ({ Component, pageProps }: AppProps) => {
       </AdminStoreProvider>
       <ToastContainer />
       {/* Botsonic script */}
-      <Script
+      {/* <Script
         id='botsonic-widget'
         strategy='afterInteractive'
         dangerouslySetInnerHTML={{
@@ -53,7 +53,7 @@ const App = ({ Component, pageProps }: AppProps) => {
             });
           `,
         }}
-      />
+      /> */}
     </Layout>
   );
 };
