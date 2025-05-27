@@ -1,4 +1,5 @@
 import * as React from 'react';
+import Tooltip from '@mui/material/Tooltip';
 import * as styled from './SidebarStyles';
 import type { Route } from '@/config/constants';
 import { QuickTipsModal } from '@/components/QuickTipsModal';
@@ -61,9 +62,11 @@ const Sidebar = ({
                   aria-haspopup={route.isModal ? 'dialog' : undefined}
                 >
                   {route.icon && (
-                    <styled.StyledListItemIcon>
-                      <route.icon fontSize='small' />
-                    </styled.StyledListItemIcon>
+                    <Tooltip title={route.label}>
+                      <styled.StyledListItemIcon>
+                        <route.icon fontSize='small' />
+                      </styled.StyledListItemIcon>
+                    </Tooltip>
                   )}
                   <span>{route.label}</span>
                 </styled.NavItem>
