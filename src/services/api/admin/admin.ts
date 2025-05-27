@@ -28,6 +28,7 @@ const admin = {
     post: {
       create: employee.createEmployee,
       bulk: employee.bulkCreateEmployees,
+      sendInvite: employee.sendInvite,
     },
     put: {
       update: employee.updateEmployee,

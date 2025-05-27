@@ -89,6 +89,15 @@ const Employees = () => {
     }
   };
 
+  const handleSendInvite = async (id: string) => {
+    try {
+      const invite = await api.employee.post.sendInvite(id);
+      console.log({ invite });
+    } catch (error) {
+      console.error('Send invite employee failed:', error);
+    }
+  };
+
   const handleEditChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     setEditingEmployeeData(prevData => {
@@ -404,7 +413,9 @@ const Employees = () => {
                             </Tooltip>
 
                             <Tooltip title='Send Invite On WhatsApp'>
-                              <IconButton>
+                              <IconButton
+                                onClick={async () => handleSendInvite(employee.id)}
+                              >
                                 <SendIcon />
                               </IconButton>
                             </Tooltip>
