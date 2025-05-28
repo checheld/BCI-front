@@ -1,4 +1,6 @@
 import * as React from 'react';
+import { toast } from 'react-toastify';
+import { type AxiosResponse } from 'axios';
 import Container from '@mui/material/Container';
 import Card from '@mui/material/Card';
 import TableContainer from '@mui/material/TableContainer';
@@ -92,9 +94,15 @@ const Employees = () => {
   const handleSendInvite = async (id: string) => {
     try {
       const invite = await api.employee.post.sendInvite(id);
-      console.log({ invite });
+
+      if (invite.data.alreadySent) {
+        toast.info('Invite was already sent to this employee.');
+      } else {
+        toast.success('Invite sent successfully.');
+      }
     } catch (error) {
       console.error('Send invite employee failed:', error);
+      toast.error(`Send invite employee failed ${error}`);
     }
   };
 
