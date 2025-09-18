@@ -1,14 +1,14 @@
-import Button from '@mui/material/Button';
-import styled from 'styled-components';
-import { themeSc } from '@/theme';
+import Button from "@mui/material/Button";
+import styled from "styled-components";
+import { themeSc } from "@/theme";
 
 export const WeekNavigation = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin: 1rem auto;
+  margin: 0 auto;
+  padding-bottom: 1rem;
   width: 50%;
-
 `;
 
 export const TodayButton = styled(Button)`
@@ -17,7 +17,7 @@ export const TodayButton = styled(Button)`
   font-size: 1.6rem;
 
   &:hover {
-    border-color:  ${themeSc.colors.mainLight};
+    border-color: ${themeSc.colors.mainLight};
     color: ${themeSc.colors.mainLight};
   }
 

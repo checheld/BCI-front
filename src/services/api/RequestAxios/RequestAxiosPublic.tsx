@@ -1,23 +1,19 @@
 /* eslint-disable @typescript-eslint/no-unsafe-argument */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
-import axios, { type AxiosInstance } from 'axios';
-import dotenv from 'dotenv';
+import axios, { type AxiosInstance } from "axios";
 import {
   beforeRequestHandler,
   requestErrorHandler,
-} from './GlobalInterceptors';
-
-dotenv.config();
-
-// export const crmUrl = 'http://localhost:8080/';
-export const crmUrl = 'https://api.betterclockin.com/';
+} from "./GlobalInterceptors";
+import { EnvConfig } from "envConfig";
 
 export const instance = {
-  // eslint-disable-next-line @typescript-eslint/naming-convention
-  crm: axios.create({ baseURL: crmUrl }),
+  // eslint-disable-next-line @
+  // typescript-eslint/naming-convention
+  crm: axios.create({ baseURL: EnvConfig.baseUrl }),
 };
 
-type InstancesNames = 'crm';
+type InstancesNames = "crm";
 type Instances = {
   [k in InstancesNames]: AxiosInstance;
 };
@@ -34,8 +30,10 @@ class ApiInstances {
   public setAuthorizationToken = (token: string) => {
     for (const name of Object.keys(this.instances)) {
       const instanceName = name as InstancesNames;
-      this.instances[instanceName].defaults.headers.Authorization = `Bearer ${token}`;
-      this.instances[instanceName].defaults.headers['Content-Type'] = 'application/json';
+      this.instances[instanceName].defaults.headers.Authorization =
+        `Bearer ${token}`;
+      this.instances[instanceName].defaults.headers["Content-Type"] =
+        "application/json";
     }
   };
 
@@ -48,8 +46,11 @@ class ApiInstances {
       for (const interceptor of Object.keys(interceptors)) {
         const [success, error] = interceptors[interceptor];
 
-        this.instances[instance].interceptors.request.use(success, error);
-        this.instances[instance].interceptors.response.use(success, error);
+        if (interceptor === "request") {
+          this.instances[instance].interceptors.request.use(success, error);
+        } else if (interceptor === "response") {
+          this.instances[instance].interceptors.response.use(success, error);
+        }
       }
     }
   };

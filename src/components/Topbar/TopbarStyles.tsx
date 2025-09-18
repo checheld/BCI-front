@@ -1,6 +1,6 @@
-import Button from '@mui/material/Button';
-import styled from 'styled-components';
-import { themeSc } from '@/theme';
+import Button from "@mui/material/Button";
+import styled from "styled-components";
+import { themeSc } from "@/theme";
 
 export const TopbarContainer = styled.div`
   position: fixed;
@@ -14,8 +14,8 @@ export const TopbarContainer = styled.div`
   justify-content: space-between;
   align-items: center;
   z-index: 100;
-  box-shadow: 0px 0.4rem 0.8rem rgba(0, 0, 0, 0.1); 
-  border-bottom: solid;
+  box-shadow: 0px 0.4rem 0.8rem rgba(0, 0, 0, 0.1);
+  border-bottom: 2px solid rgba(0, 0, 0, 0.1);
 
   @media (max-width: 768px) {
     padding: 0.8rem;
@@ -68,7 +68,7 @@ export const LogoWrapper = styled.div`
 export const Actions = styled.div`
   display: flex;
   align-items: center;
-  gap: 0.8rem; 
+  gap: 0.8rem;
   flex-grow: 0.01;
 `;
 
@@ -77,7 +77,7 @@ export const LogoutButton = styled(Button)`
   color: ${themeSc.colors.main};
 
   &:hover {
-    border-color:  ${themeSc.colors.mainLight};
+    border-color: ${themeSc.colors.mainLight};
     color: ${themeSc.colors.mainLight};
   }
 

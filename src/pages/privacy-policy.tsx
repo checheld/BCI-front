@@ -2,10 +2,9 @@ import * as React from 'react';
 import Head from 'next/head';
 import { Box, Typography, Container } from '@mui/material';
 import PageContainer from '@/components/PageContainer';
-import PrivateViews from '@/modules/PrivateViews';
 
 const TermsPage = () => (
-  <PrivateViews>
+  <>
     <Head>
       <meta
         name='robots'
@@ -93,7 +92,7 @@ const TermsPage = () => (
         </p>
       </Container>
     </PageContainer>
-  </PrivateViews>
+  </>
 );
 
 export default TermsPage;

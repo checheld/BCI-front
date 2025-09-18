@@ -1,14 +1,29 @@
-import * as React from 'react';
-import Script from 'next/script';
-import { ToastContainer } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
-import { type AppProps } from 'next/app';
-import '@fontsource/roboto';
-import '../styles/global.css';
-import { AdminStoreProvider } from '@/services/store/adminStore/AdminStoreContext';
-import Layout from '@/modules/Layout';
+import "@fontsource/roboto";
+import Script from "next/script";
+import { Flip, ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+import { type AppProps } from "next/app";
+import "../styles/global.css";
+import { AdminStoreProvider } from "@/services/store/adminStore/AdminStoreContext";
+import Layout from "@/modules/Layout";
+import { CacheProvider, EmotionCache } from "@emotion/react";
+import createEmotionCache from "@/lib/createEmotionCache";
+import { ThemeProvider as StyledThemeProvider } from "styled-components";
+import { ThemeProvider as MuiThemeProvider, CssBaseline } from "@mui/material";
+import theme from "@/theme";
+import Head from "next/head";
 
-const App = ({ Component, pageProps }: AppProps) => {
+const clientSideEmotionCache = createEmotionCache();
+
+interface IAppProps extends AppProps {
+  emotionCache?: EmotionCache;
+}
+
+const App = ({
+  Component,
+  pageProps,
+  emotionCache = clientSideEmotionCache,
+}: IAppProps) => {
   // const [shouldShowNavMenu, setShouldShowNavMenu] = React.useState(false);
   // const router = useRouter();
 
@@ -23,38 +38,33 @@ const App = ({ Component, pageProps }: AppProps) => {
   //   }
   // }, [router.pathname]);
   return (
-    <Layout>
-      <AdminStoreProvider>
-        <Component {...pageProps} />
-      </AdminStoreProvider>
-      <ToastContainer />
-      {/* Botsonic script */}
-      {/* <Script
-        id='botsonic-widget'
-        strategy='afterInteractive'
-        dangerouslySetInnerHTML={{
-          __html: `
-            (function (w, d, s, o, f, js, fjs) {
-              w["botsonic_widget"] = o;
-              w[o] =
-                w[o] ||
-                function () {
-                  (w[o].q = w[o].q || []).push(arguments);
-                };
-              (js = d.createElement(s)), (fjs = d.getElementsByTagName(s)[0]);
-              js.id = o;
-              js.src = f;
-              js.async = 1;
-              fjs.parentNode.insertBefore(js, fjs);
-            })(window, document, "script", "Botsonic", "https://widget.botsonic.com/CDN/botsonic.min.js");
-            Botsonic("init", {
-              serviceBaseUrl: "https://api-azure.botsonic.ai",
-              token: "fb20b3e1-c1e5-4d4c-a813-063c32a3dbda",
-            });
-          `,
-        }}
-      /> */}
-    </Layout>
+    <CacheProvider value={emotionCache}>
+      <StyledThemeProvider theme={theme}>
+        <MuiThemeProvider theme={theme}>
+          <Head>
+            <meta
+              name='viewport'
+              content='initial-scale=1, width=device-width'
+            />
+          </Head>
+          <Layout>
+            <AdminStoreProvider>
+              <Component {...pageProps} />
+            </AdminStoreProvider>
+          </Layout>
+          <ToastContainer
+            autoClose={1600}
+            newestOnTop
+            closeOnClick
+            position='top-right'
+            transition={Flip}
+            //theme='dark'
+            // toastStyle={{ marginTop: "60px" }}
+          />
+          {/* Botsonic script */}
+        </MuiThemeProvider>
+      </StyledThemeProvider>
+    </CacheProvider>
   );
 };
 

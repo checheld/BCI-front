@@ -1,5 +1,6 @@
-import Button from '@mui/material/Button';
-import styled from 'styled-components';
+import Button from "@mui/material/Button";
+import styled from "styled-components";
+import { themeSc } from "@/theme";
 
 export const ModalOverlay = styled.div<{ isOpen: boolean }>`
   position: fixed;
@@ -8,7 +9,7 @@ export const ModalOverlay = styled.div<{ isOpen: boolean }>`
   right: 0;
   bottom: 0;
   background-color: rgba(0, 0, 0, 0.5);
-  display: ${props => (props.isOpen ? 'flex' : 'none')};
+  display: ${(props) => (props.isOpen ? "flex" : "none")};
   justify-content: center;
   align-items: center;
   z-index: 1000;
@@ -17,10 +18,12 @@ export const ModalOverlay = styled.div<{ isOpen: boolean }>`
 export const ModalContainer = styled.div`
   background-color: white;
   width: 50rem;
-  max-width: 90vw;
+  max-width: 100vw;
+  overflow: auto;
+  max-height: 99vh;
   border-radius: 0.8rem;
   box-shadow: 0 0.4rem 0.8rem rgba(0, 0, 0, 0.2);
-  padding: 2.4rem;
+  padding: 2rem;
 `;
 
 export const ModalHeader = styled.div`
@@ -42,12 +45,12 @@ export const ModalBody = styled.div`
 `;
 
 export const FormRow = styled.div`
-  margin-bottom: 1.6rem;
+  margin-bottom: 1rem;
 
   label {
     display: block;
     font-size: 1.6rem;
-    margin-bottom: 0.8rem;
+    margin-bottom: 0.5rem;
     color: #1f2937;
     font-weight: 500;
   }
@@ -96,7 +99,7 @@ export const AddItemButton = styled(Button)`
 
 export const Select = styled.select`
   width: 100%;
-  padding: 0.8rem;
+  padding: 1rem;
   border: 0.1rem solid #d1d5db;
   border-radius: 0.4rem;
   font-size: 1.6rem;
@@ -109,13 +112,18 @@ export const ModalFooter = styled.div`
 `;
 
 export const PrimaryButton = styled(Button)`
-  background-color: #3b82f6;
+  background-color: ${themeSc.colors.main};
   color: white;
   padding: 0.8rem 1.6rem;
   border-radius: 0.4rem;
   font-size: 1.6rem;
   text-transform: none;
   font-weight: 500;
+  &.Mui-disabled {
+    background-color: #6689ba6d;
+    color: rgba(255, 255, 255, 0.7);
+    cursor: not-allowed;
+  }
 
   &:hover {
     background-color: #2563eb;

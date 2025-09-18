@@ -1,7 +1,8 @@
 /* eslint-disable @typescript-eslint/no-unsafe-argument */
-const toCamelCase = (str: string) => str
-  .replaceAll(/_./g, match => match.charAt(1).toUpperCase())
-  .replace(/^[A-Z]/, match => match.toLowerCase());
+const toCamelCase = (str: string) =>
+  str
+    .replaceAll(/_./g, (match) => match.charAt(1).toUpperCase())
+    .replace(/^[A-Z]/, (match) => match.toLowerCase());
 
 /**
  * Converts the keys of an object from snake_case or other formats to camelCase.
@@ -26,7 +27,7 @@ const toCamelCase = (str: string) => str
  * ```
  */
 export const convertKeysToCamelCase = (
-  obj: Record<string, unknown>,
+  obj: Record<string, unknown>
 ): Record<string, unknown> => {
   const newObj: Record<string, unknown> = {};
   for (const key in obj) {
@@ -45,12 +46,12 @@ export const convertKeysToCamelCase = (
  * @param obj - The object or array to be converted.
  * @returns A new object or array with all keys in camelCase.
  */
-export const converArrayToCamelCase = (obj: any): any => {
+export const convertArrayToCamelCase = (obj: any): any => {
   if (Array.isArray(obj)) {
-    return obj.map(item => convertKeysToCamelCase(item));
+    return obj.map((item) => convertKeysToCamelCase(item));
   }
 
-  if (obj !== null && typeof obj === 'object') {
+  if (obj !== null && typeof obj === "object") {
     const newObj: Record<string, unknown> = {};
     for (const key in obj) {
       if (Object.hasOwn(obj, key)) {

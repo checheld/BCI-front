@@ -3,9 +3,6 @@ export type PlaceFormData = {
   name: string;
   lat: string;
   lng: string;
-  address: string;
-  city: string;
-  country: string;
   companyId: string;
 };
 

@@ -1,3 +1,6 @@
+import { type Iemployee } from '@/services/api/employee/employee.types';
+import { type Place } from '@/types/location';
+
 export type ClockListFormData = {
   id?: string;
   companyId: string;
@@ -14,7 +17,10 @@ export type ClockListFormData = {
 export type ClockListModalProps = {
   isOpen: boolean;
   onClose: () => void;
-  onSubmit: (data: ClockListFormData) => void;
+  onSubmit: (formData: ClockListFormData) => void;
   initialData?: ClockListFormData;
   shiftOptions: Array<{ value: string; label: string }>;
+  employees: Iemployee[];
+  locations: Place[];
+  fetchShifts: (locationId?: string, employeeId?: string) => void;
 };

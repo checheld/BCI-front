@@ -12,6 +12,7 @@ const admin = {
     post: {
       signup: auth.signup,
       login: auth.login,
+      resendOtp: auth.resendOtp,
     },
   },
   user: {

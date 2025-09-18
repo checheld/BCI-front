@@ -6,6 +6,7 @@ export const unpackUserResponse = (data: GetUserResponse): Iuser => {
     email: data.email,
     companyId: data.company_id,
     role: data.role,
+    whatsappPhone: data.whatsapp_phone,
   };
 
   return user;

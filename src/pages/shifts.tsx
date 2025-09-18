@@ -1,9 +1,11 @@
-import * as React from 'react';
-import Head from 'next/head';
-import PrivateViews from '@/modules/PrivateViews';
-import Shifts from '@/modules/Shifts';
+import * as React from "react";
+import Head from "next/head";
+import PrivateViews from "@/modules/PrivateViews";
+import Shifts from "@/modules/Shifts";
+import SocketApi from "@/services/api/socket/socketApi";
 
 const ShiftsPage = () => {
+  SocketApi.createConnection();
   return (
     <PrivateViews>
       <Head>

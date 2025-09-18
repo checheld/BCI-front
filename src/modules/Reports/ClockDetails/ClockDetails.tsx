@@ -1,4 +1,4 @@
-import * as React from 'react';
+import * as React from "react";
 import {
   Typography,
   Button,
@@ -6,10 +6,10 @@ import {
   Avatar,
   Grid,
   IconButton,
-} from '@mui/material';
-import LocationOnIcon from '@mui/icons-material/LocationOn';
-import WhatsAppIcon from '@mui/icons-material/WhatsApp';
-import { Modal } from '@/components/Modal';
+} from "@mui/material";
+import LocationOnIcon from "@mui/icons-material/LocationOn";
+import WhatsAppIcon from "@mui/icons-material/WhatsApp";
+import { Modal } from "@/components/Modal";
 
 type ClockInOutRecord = {
   id: string;
@@ -24,7 +24,7 @@ type ClockInOutRecord = {
   selfieIn?: string | undefined;
   date: string;
   timestamp: Date;
-  inOutType: 'In' | 'Out';
+  inOutType: "In" | "Out";
 };
 
 type ClockDetailsProps = {
@@ -39,13 +39,13 @@ const ClockDetails: React.FC<ClockDetailsProps> = ({
   record,
 }) => {
   const openGoogleMaps = (
-    location: { lat: string; lng: string } | undefined,
+    location: { lat: string; lng: string } | undefined
   ) => {
     if (location?.lat && location.lng) {
       window.open(
         `https://www.google.com/maps/place/${location.lat},${location.lng}`,
-        '_blank',
-        'noopener,noreferrer',
+        "_blank",
+        "noopener,noreferrer"
       );
     }
   };
@@ -53,15 +53,13 @@ const ClockDetails: React.FC<ClockDetailsProps> = ({
   const openWhatsApp = (phoneNumber: string | undefined) => {
     if (phoneNumber) {
       const whatsappUrl = `https://wa.me/${phoneNumber}`;
-      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
     }
   };
 
   if (!record) {
     return null; // Or a loading/empty state
   }
-
-  console.log({ record });
 
   return (
     <Modal
@@ -74,21 +72,21 @@ const ClockDetails: React.FC<ClockDetailsProps> = ({
         <Box
           sx={{
             mb: 2,
-            background: '#EEE',
-            textAlign: 'center',
+            background: "#EEE",
+            textAlign: "center",
           }}
         >
           <Typography
             variant='h6'
             gutterBottom
-            sx={{ color: '#455f4e', background: '#b1d9c0' }}
+            sx={{ color: "#455f4e", background: "#b1d9c0" }}
           >
             {record.employeeName}
           </Typography>
           <Typography
             variant='subtitle2'
             gutterBottom
-            sx={{ color: '#455f4e', borderBottom: 'solid 1px #b1d9c0' }}
+            sx={{ color: "#455f4e", borderBottom: "solid 1px #b1d9c0" }}
           >
             {record.phoneNumber}
             <IconButton
@@ -98,7 +96,7 @@ const ClockDetails: React.FC<ClockDetailsProps> = ({
               size='small'
               aria-label='send whatsapp message'
             >
-              <WhatsAppIcon style={{ color: '#25D366' }} />
+              <WhatsAppIcon style={{ color: "#25D366" }} />
             </IconButton>
           </Typography>
           <Typography variant='subtitle2'>{record.date}</Typography>
@@ -108,19 +106,19 @@ const ClockDetails: React.FC<ClockDetailsProps> = ({
             item
             xs={6}
             sx={{
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
             }}
           >
             <Typography
               variant='subtitle1'
               gutterBottom
               sx={{
-                color: '#517f62',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '0.4rem',
+                color: "#517f62",
+                display: "flex",
+                alignItems: "center",
+                gap: "0.4rem",
               }}
             >
               In
@@ -128,14 +126,14 @@ const ClockDetails: React.FC<ClockDetailsProps> = ({
             <Avatar
               alt='Selfie In'
               src={record.selfieIn ?? undefined}
-              sx={{ width: '8rem', height: '8rem', mr: '0.8rem' }}
+              sx={{ width: "8rem", height: "8rem", mr: "0.8rem" }}
             >
               {record.selfieIn
                 ? null
                 : record.employeeName.charAt(0).toUpperCase()}
             </Avatar>
-            <Typography sx={{ color: '#517f62', fontSize: '1.2rem' }}>
-              {record.clockIn ?? '-'}
+            <Typography sx={{ color: "#517f62", fontSize: "1.2rem" }}>
+              {record.clockIn ?? "-"}
             </Typography>
             {record.locationIn && (
               <IconButton
@@ -145,7 +143,7 @@ const ClockDetails: React.FC<ClockDetailsProps> = ({
                 size='small'
                 aria-label='view location in'
               >
-                <LocationOnIcon style={{ color: '#517f62' }} />
+                <LocationOnIcon style={{ color: "#517f62" }} />
               </IconButton>
             )}
           </Grid>
@@ -154,19 +152,19 @@ const ClockDetails: React.FC<ClockDetailsProps> = ({
               item
               xs={6}
               sx={{
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
               }}
             >
               <Typography
                 variant='subtitle1'
                 gutterBottom
                 sx={{
-                  color: '#cb6021',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.4rem',
+                  color: "#cb6021",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "0.4rem",
                 }}
               >
                 Out
@@ -174,14 +172,14 @@ const ClockDetails: React.FC<ClockDetailsProps> = ({
               <Avatar
                 alt='Selfie Out'
                 src={record.selfieOut ?? undefined}
-                sx={{ width: '8rem', height: '8rem', mr: '0.8rem' }}
+                sx={{ width: "8rem", height: "8rem", mr: "0.8rem" }}
               >
                 {record.selfieOut
                   ? null
                   : record.employeeName.charAt(0).toUpperCase()}
               </Avatar>
-              <Typography sx={{ color: '#cb6021', fontSize: '1.2rem' }}>
-                {record.clockOut ?? '-'}
+              <Typography sx={{ color: "#cb6021", fontSize: "1.2rem" }}>
+                {record.clockOut ?? "-"}
               </Typography>
               {record.locationOut && (
                 <IconButton
@@ -191,12 +189,12 @@ const ClockDetails: React.FC<ClockDetailsProps> = ({
                   size='small'
                   aria-label='view location out'
                 >
-                  <LocationOnIcon style={{ color: '#cb6021' }} />
+                  <LocationOnIcon style={{ color: "#cb6021" }} />
                 </IconButton>
               )}
             </Grid>
           ) : (
-            ''
+            ""
           )}
         </Grid>
       </Box>

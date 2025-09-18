@@ -59,7 +59,7 @@ export const privateRoutes: Route[] = [
   },
   {
     label: 'Support',
-    path: '/support',
+    path: 'https://betterclockin.com/support',
     icon: StarIcon,
   },
   {

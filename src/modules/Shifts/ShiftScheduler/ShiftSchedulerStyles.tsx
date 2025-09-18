@@ -1,8 +1,8 @@
-import styled from 'styled-components';
+import styled from "styled-components";
 
 export const SchedulerContainer = styled.div`
   font-size: 2rem;
-  padding: 1.6rem;
+  padding: 0rem;
 `;
 
 export const ScheduleWrapper = styled.div`
@@ -13,9 +13,11 @@ export const ScheduleWrapper = styled.div`
 
 export const HeaderRow = styled.div`
   display: flex;
+  position: sticky;
   border-bottom: 1px solid #ccc;
-  background-color: #f0f0f0;
+  background-color: #ebf6fd;
   font-weight: bold;
+  box-shadow: rgba(0, 0, 0, 0.15) 0px 3px 3px 0px;
 `;
 
 export const HeaderCell = styled.div`

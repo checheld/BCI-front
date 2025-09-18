@@ -83,15 +83,16 @@ const UserDetails = ({ companyData }: IuserDetails) => {
       name: companyData.name,
       description: companyData.description,
       timezone: companyData.timezone,
+      phoneNumber: companyData.phoneNumber,
     };
 
     try {
-      await api.auth.post.signup({
-        email,
-        password,
-        username,
-        company: companyObject,
-      });
+      // await api.auth.post.signup({
+      //   email,
+      //   password,
+      //   username,
+      //   company: companyObject,
+      // });
 
       router.push('/login');
     } catch (error) {

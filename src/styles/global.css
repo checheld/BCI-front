@@ -1,12 +1,26 @@
 html,
 body {
   font-size: 62.5%;
+  scroll-behavior: smooth;
 }
 
 .Toastify {
   font-size: 1.2rem;
 }
 
-.MuiTooltip-popper,.MuiTooltip-tooltip{
+.MuiTooltip-popper,
+.MuiTooltip-tooltip {
   font-size: 1.2rem;
+}
+
+.iti {
+  font-size: 1.6rem;
+}
+
+.Toastify__toast-container .Toastify__toast:first-child {
+  margin-top: 60px !important;
+}
+
+.iti--allow-dropdown input.iti__tel-input {
+  padding-left: 70px !important;
 }

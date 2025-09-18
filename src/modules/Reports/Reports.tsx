@@ -14,6 +14,8 @@ import {
   Stack,
   Table,
   Button,
+  useTheme,
+  useMediaQuery,
 } from '@mui/material';
 import ReportsTable from './ReportsTable';
 import ClockDetails from './ClockDetails';
@@ -43,6 +45,10 @@ type ClockInOutRecord = {
 };
 
 const ReportsPage = () => {
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
+  const isTablet = useMediaQuery(theme.breakpoints.between('sm', 'md'));
+
   const { company } = useAdminStore();
   const [isLoading, setIsLoading] = React.useState(true);
   const [searchQuery, setSearchQuery] = React.useState('');
@@ -268,17 +274,23 @@ const ReportsPage = () => {
   }, [companyId, fetchRecords]);
 
   return (
-    <PageContainer margin='10rem'>
-      <Typography variant='h4' textAlign='center' sx={{ mb: 2 }}>
+    <PageContainer margin={isMobile ? '10rem 0 0 8rem' : '10rem'}>
+      <Typography variant={isMobile ? 'h5' : 'h4'} textAlign='center' sx={{ mb: 2 }}>
         Reports
       </Typography>
 
-      <Container maxWidth='sm' sx={{ minWidth: '80rem' }}>
+      <Container
+        maxWidth={isMobile ? false : 'lg'}
+        sx={{
+          minWidth: isMobile ? 'unset' : '80rem',
+          padding: isMobile ? '0 1rem' : '0',
+        }}
+      >
         <Card
           sx={{
             borderRadius: 2,
             boxShadow: '0 .2rem 1rem rgba(0,0,0,0.1)',
-            p: 2,
+            p: isMobile ? 1 : 2,
           }}
         >
           {/* Filters */}

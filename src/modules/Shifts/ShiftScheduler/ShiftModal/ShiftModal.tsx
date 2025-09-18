@@ -1,4 +1,4 @@
-import * as React from 'react';
+import * as React from "react";
 import {
   Modal,
   Box,
@@ -12,14 +12,15 @@ import {
   IconButton,
   CircularProgress,
   FormHelperText,
-} from '@mui/material';
-import CloseIcon from '@mui/icons-material/Close';
-import { format, parseISO } from 'date-fns';
-import { toast } from 'react-toastify';
-import { useForm, Controller, type SubmitHandler } from 'react-hook-form';
-import { type Ishift } from '@/services/api/shift/shift.types';
-import { type Iemployee } from '@/services/api/employee/employee.types';
-import { type LocationShift, type AssignedShift } from '@/types/shift';
+} from "@mui/material";
+import CloseIcon from "@mui/icons-material/Close";
+import { format, parseISO } from "date-fns";
+import { toast } from "react-toastify";
+import { useForm, Controller, type SubmitHandler } from "react-hook-form";
+import * as styled from "./ShiftModalStyles";
+import { type Ishift } from "@/services/api/shift/shift.types";
+import { type Iemployee } from "@/services/api/employee/employee.types";
+import { type LocationShift, type AssignedShift } from "@/types/shift";
 
 type ShiftForm = {
   name: string;
@@ -60,16 +61,16 @@ const ShiftModal: React.FC<ShiftModalProps> = ({
     handleSubmit,
     control,
     reset,
-    formState: { errors },
+    formState: { errors, isDirty },
   } = useForm<ShiftForm>({
     defaultValues: {
-      name: '',
-      employeeId: '',
+      name: "",
+      employeeId: "",
       locationId,
-      date: initialDate ?? '',
-      dayOfWeek: initialDay ?? '',
-      startTime: '',
-      endTime: '',
+      date: initialDate ?? "",
+      dayOfWeek: initialDay ?? "",
+      startTime: "",
+      endTime: "",
     },
   });
 
@@ -77,41 +78,43 @@ const ShiftModal: React.FC<ShiftModalProps> = ({
 
   React.useEffect(() => {
     if (shift) {
+      // console.log("Resetting form with shift data:", shift);
       reset({
-        name: shift.name || '',
+        name: shift.name || "",
         employeeId: shift.employeeId,
         locationId: shift.locationId,
-        date: shift.date ? format(new Date(shift.date), 'yyyy-MM-dd') : '',
-        dayOfWeek: shift.date ? format(new Date(shift.date), 'EEEE') : '',
-        startTime: shift.startTime ?? '',
-        endTime: shift.endTime ?? '',
+        date: shift.date || "",
+        dayOfWeek: shift.date ? format(parseISO(shift.date), "EEEE") : "",
+        startTime: shift.startTime ?? "",
+        endTime: shift.endTime ?? "",
       });
     } else {
       reset({
-        name: '',
-        employeeId: '',
+        name: "",
+        employeeId: "",
         locationId,
-        date: initialDate ?? '',
-        dayOfWeek: initialDay ?? '',
-        startTime: '',
-        endTime: '',
+        date: initialDate ?? "",
+        dayOfWeek: initialDay ?? "",
+        startTime: "",
+        endTime: "",
       });
     }
   }, [shift, open, initialDate, locationId, reset]);
 
-  const onSubmitHandler: SubmitHandler<ShiftForm> = async data => {
+  const onSubmitHandler: SubmitHandler<ShiftForm> = async (data) => {
     setIsLoading(true);
     try {
       const shiftPayload = {
         ...data,
-        id: shift?.id,
+        id: shift?.assignmentId,
         companyId,
       };
+
       await onSubmit(shiftPayload);
       onClose();
     } catch (error) {
-      console.error('Failed to save shift:', error);
-      toast.error('Failed to save shift');
+      console.error("Failed to save shift:", error);
+      toast.error("Failed to save shift");
     } finally {
       setIsLoading(false);
     }
@@ -119,13 +122,12 @@ const ShiftModal: React.FC<ShiftModalProps> = ({
 
   const validateEndTime = (endTime: string, { startTime }: ShiftForm) => {
     if (startTime && endTime && startTime >= endTime) {
-      return 'End time must be after start time';
+      return "End time must be after start time";
     }
 
     return true;
   };
 
-  console.log({ shift });
   return (
     <Modal
       open={open}
@@ -133,39 +135,52 @@ const ShiftModal: React.FC<ShiftModalProps> = ({
       aria-labelledby='shift-modal-title'
       aria-describedby='shift-modal-description'
     >
-      <Box sx={{
-        position: 'absolute' as const,
-        top: '50%',
-        left: '50%',
-        transform: 'translate(-50%, -50%)',
-        width: '40rem',
-        bgcolor: 'background.paper',
-        border: '2px solid #000',
-        boxShadow: '1.4rem',
-        p: '0.4rem',
-      }}>
-        <IconButton
+      <Box
+        sx={{
+          position: "absolute" as const,
+          top: "50%",
+          left: "50%",
+          transform: "translate(-50%, -50%)",
+          width: "40rem",
+          bgcolor: "background.paper",
+          // border: "2px solid #000",
+          borderRadius: "0.8rem",
+          boxShadow: "1.4rem",
+          p: "2rem",
+        }}
+      >
+        {/* //TODO В проекте нет единообразия использования иконки крестика для
+        закрытия. Необходимо уточнить у клиента */}
+        {/* <IconButton
           aria-label='close'
           onClick={onClose}
           sx={{
-            position: 'absolute', right: '0.4rem', top: '0.4rem', color: theme => theme.palette.grey[500],
+            position: "absolute",
+            right: "0.4rem",
+            top: "0.4rem",
+            color: (theme) => theme.palette.grey[500],
           }}
         >
           <CloseIcon />
-        </IconButton>
+        </IconButton> */}
         <Typography id='shift-modal-title' variant='h6' component='h2'>
-          {shift ? 'Edit Shift' : 'Create Shift'}
+          {shift ? "Edit Shift" : "Create Shift"}
         </Typography>
         {initialDate && (
           <Typography gutterBottom>
-            {format(parseISO(initialDate), 'EEEE')}
+            {format(parseISO(initialDate), "EEEE")}
           </Typography>
         )}
-        <Box component='form' onSubmit={handleSubmit(onSubmitHandler)} noValidate sx={{ mt: '1rem' }}>
+        <Box
+          component='form'
+          onSubmit={handleSubmit(onSubmitHandler)}
+          noValidate
+          sx={{ mt: "1rem" }}
+        >
           <Controller
             name='name'
             control={control}
-            rules={{ required: 'Shift name is required' }}
+            rules={{ required: "Shift name is required" }}
             render={({ field }) => (
               <TextField
                 {...field}
@@ -180,12 +195,18 @@ const ShiftModal: React.FC<ShiftModalProps> = ({
               />
             )}
           />
-          <FormControl fullWidth margin='normal' required error={Boolean(errors.employeeId)} disabled={isLoading}>
+          <FormControl
+            fullWidth
+            margin='normal'
+            required
+            error={Boolean(errors.employeeId)}
+            disabled={isLoading}
+          >
             <InputLabel id='employee-select-label'>Employee</InputLabel>
             <Controller
               name='employeeId'
               control={control}
-              rules={{ required: 'Employee assignment is required' }}
+              rules={{ required: "Employee assignment is required" }}
               render={({ field }) => (
                 <Select
                   {...field}
@@ -193,8 +214,7 @@ const ShiftModal: React.FC<ShiftModalProps> = ({
                   id='employeeId'
                   label='Employee'
                 >
-                  <MenuItem value=''>Select Employee</MenuItem>
-                  {employees.map(employee => (
+                  {employees.map((employee) => (
                     <MenuItem key={employee.id} value={employee.id}>
                       {`${employee.firstName} ${employee.lastName}`}
                     </MenuItem>
@@ -202,14 +222,22 @@ const ShiftModal: React.FC<ShiftModalProps> = ({
                 </Select>
               )}
             />
-            {errors.employeeId && <FormHelperText>{errors.employeeId.message}</FormHelperText>}
+            {errors.employeeId && (
+              <FormHelperText>{errors.employeeId.message}</FormHelperText>
+            )}
           </FormControl>
-          <FormControl fullWidth margin='normal' required error={Boolean(errors.locationId)} disabled={isLoading}>
+          <FormControl
+            fullWidth
+            margin='normal'
+            required
+            error={Boolean(errors.locationId)}
+            disabled={isLoading}
+          >
             <InputLabel id='location-select-label'>Location</InputLabel>
             <Controller
               name='locationId'
               control={control}
-              rules={{ required: 'Location assignment is required' }}
+              rules={{ required: "Location assignment is required" }}
               render={({ field }) => (
                 <Select
                   {...field}
@@ -217,8 +245,7 @@ const ShiftModal: React.FC<ShiftModalProps> = ({
                   id='locationId'
                   label='Location'
                 >
-                  <MenuItem value=''>Select Location</MenuItem>
-                  {locations.map(location => (
+                  {locations.map((location) => (
                     <MenuItem key={location._id} value={location._id}>
                       {location.name}
                     </MenuItem>
@@ -226,12 +253,14 @@ const ShiftModal: React.FC<ShiftModalProps> = ({
                 </Select>
               )}
             />
-            {errors.locationId && <FormHelperText>{errors.locationId.message}</FormHelperText>}
+            {errors.locationId && (
+              <FormHelperText>{errors.locationId.message}</FormHelperText>
+            )}
           </FormControl>
           <Controller
             name='startTime'
             control={control}
-            rules={{ required: 'Start time is required' }}
+            rules={{ required: "Start time is required" }}
             render={({ field }) => (
               <TextField
                 {...field}
@@ -253,7 +282,7 @@ const ShiftModal: React.FC<ShiftModalProps> = ({
             name='endTime'
             control={control}
             rules={{
-              required: 'End time is required',
+              required: "End time is required",
               validate: validateEndTime,
             }}
             render={({ field }) => (
@@ -273,15 +302,24 @@ const ShiftModal: React.FC<ShiftModalProps> = ({
               />
             )}
           />
-          <Button
-            type='submit'
-            fullWidth
-            variant='contained'
-            sx={{ mt: '0.8rem', mb: '0.4rem' }}
-            disabled={isLoading}
-          >
-            {isLoading ? <CircularProgress size={24} /> : (shift ? 'Save Changes' : 'Create Shift')}
-          </Button>
+
+          <styled.ModalFooter>
+            <styled.SecondaryButton onClick={onClose}>
+              Cancel
+            </styled.SecondaryButton>
+            <styled.PrimaryButton
+              disabled={!isDirty || isLoading}
+              type='submit'
+            >
+              {isLoading ? (
+                <CircularProgress size={24} />
+              ) : shift ? (
+                "Save Changes"
+              ) : (
+                "Create Shift"
+              )}
+            </styled.PrimaryButton>
+          </styled.ModalFooter>
         </Box>
       </Box>
     </Modal>

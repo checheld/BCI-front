@@ -9,6 +9,18 @@ type ThemeSc = {
     text: string;
     background: string;
   };
+  breakpoints: {
+    values: {
+      xs: number;
+      sm: number;
+      md: number;
+      lg: number;
+      xl: number;
+    };
+    up: (key: string | number) => string;
+    down: (key: string | number) => string;
+    between: (start: string | number, end: string | number) => string;
+  };
 };
 
 export const themeSc: ThemeSc = {
@@ -18,6 +30,18 @@ export const themeSc: ThemeSc = {
     secondary: '#0f6f01',
     text: '#1f2937',
     background: '#f0f2f5',
+  },
+  breakpoints: {
+    values: {
+      xs: 0,
+      sm: 600,
+      md: 900,
+      lg: 1200,
+      xl: 1536,
+    },
+    up: key => `@media (min-width:${themeSc.breakpoints.values[key as keyof typeof themeSc.breakpoints.values]}px)`,
+    down: key => `@media (max-width:${themeSc.breakpoints.values[key as keyof typeof themeSc.breakpoints.values] - 0.05}px)`,
+    between: (start, end) => `@media (min-width:${themeSc.breakpoints.values[start as keyof typeof themeSc.breakpoints.values]}px) and (max-width:${themeSc.breakpoints.values[end as keyof typeof themeSc.breakpoints.values] - 0.05}px)`,
   },
 };
 
@@ -98,6 +122,15 @@ const theme = createTheme({
       fontSize: '1.2rem', // 12px
     },
   },
+  breakpoints: {
+    values: {
+      xs: 0,
+      sm: 600,
+      md: 900,
+      lg: 1200,
+      xl: 1536,
+    },
+  },
   components: {
     MuiAlert: {
       styleOverrides: {
@@ -152,105 +185,16 @@ const theme = createTheme({
       styleOverrides: {
         root: {
           fontSize: '2.4rem',
-          // color: 'rgba(0, 0, 0, 0.54)',
         },
       },
     },
     MuiButton: {
       styleOverrides: {
         root: {
-          textTransform: 'none', // prevents text-transform: uppercase
+          textTransform: 'none',
         },
       },
     },
-    // MuiTextField: {
-    //   styleOverrides: {
-    //     root: {
-    //       '& .MuiOutlinedInput-root': {
-    //         backgroundColor: 'rgba(0, 0, 0, 0.04)',
-    //         borderRadius: 4,
-    //         '& fieldset': {
-    //           borderColor: 'transparent',
-    //         },
-    //         '&:hover fieldset': {
-    //           borderColor: 'transparent',
-    //         },
-    //         '&.Mui-focused fieldset': {
-    //           borderColor: 'transparent',
-    //         },
-    //       },
-    //       '& .MuiOutlinedInput-root.Mui-disabled': {
-    //         '& fieldset': {
-    //           borderColor: 'transparent',
-    //         },
-    //       },
-    //       '& .MuiInputLabel-root.MuiInputLabel-shrink': {
-    //         left: '-1.4rem',
-    //         top: '-0.8rem',
-    //       },
-    //     },
-    //   },
-    // },
-    // MuiCheckbox: {
-    //   styleOverrides: {
-    //     root: {
-    //       '&.Mui-checked': {
-    //         color: '#2196f3',
-    //       },
-    //       '&.Mui-disabled': {
-    //         color: 'rgba(0, 0, 0, 0.38)',
-    //       },
-    //       '&.Mui-disabled.Mui-checked': {
-    //         color: 'rgba(0, 0, 0, 0.38)',
-    //       },
-    //       '& .MuiSvgIcon-root': {
-    //         color: 'inherit',
-    //       },
-    //     },
-    //   },
-    // },
-    // MuiTooltip: {
-    //   styleOverrides: {
-    //     tooltip: {
-    //       fontSize: '1.2rem',
-    //     },
-    //   },
-    // },
-    // MuiSelect: {
-    //   styleOverrides: {
-    //     root: {
-    //       '& .MuiOutlinedInput-root': {
-    //         height: '4rem',
-    //         display: 'flex',
-    //         alignItems: 'center',
-    //       },
-    //       '& .MuiSelect-select': {
-    //         backgroundColor: 'rgba(0, 0, 0, 0.04)',
-    //         borderRadius: '4px',
-    //         padding: '0 1.6rem',
-    //         display: 'flex',
-    //         alignItems: 'center',
-    //         height: '4rem !important',
-    //         '&:focus': {
-    //           backgroundColor: 'rgba(0, 0, 0, 0.04)',
-    //         },
-    //         color: '#9e9e9e',
-    //       },
-    //       '& .MuiOutlinedInput-notchedOutline': {
-    //         borderColor: 'transparent',
-    //       },
-    //       '&:hover .MuiOutlinedInput-notchedOutline': {
-    //         borderColor: 'transparent',
-    //       },
-    //       '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
-    //         borderColor: 'transparent',
-    //       },
-    //       '&.Mui-disabled .MuiOutlinedInput-notchedOutline': {
-    //         border: 'none',
-    //       },
-    //     },
-    //   },
-    // },
   },
 });
 /* eslint-enable @typescript-eslint/naming-convention */

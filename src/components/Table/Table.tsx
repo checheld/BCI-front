@@ -1,7 +1,7 @@
-import * as React from 'react';
-import { Box } from '@mui/material';
-import Draggable from 'react-draggable';
-import { type Table as TableType, TableForm } from './TableTypes';
+import * as React from "react";
+import { Box } from "@mui/material";
+import Draggable from "react-draggable";
+import { type Table as TableType, TableForm } from "./TableTypes";
 
 type TableProps = {
   table: TableType;
@@ -14,7 +14,7 @@ const Table = ({ table, openTableMenu }: TableProps) => {
   const handleDragStop = (e: any, data: any) => {
     // updateTablePosition(table.id, data.x, data.y);
     // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
-    console.log({ table: table.id, x: data.x, y: data.y });
+    // console.log({ table: table.id, x: data.x, y: data.y });
   };
 
   // const actualizarPosicionMesa = (idMesa: string, x: number, y: number) => {
@@ -35,20 +35,20 @@ const Table = ({ table, openTableMenu }: TableProps) => {
   };
 
   const tableStyles = {
-    position: 'absolute' as const,
+    position: "absolute" as const,
     left: position.x,
     top: position.y,
     width:
       shape === TableForm.SQUARE ? dimensions.width : dimensions.radius! * 2,
     height:
       shape === TableForm.SQUARE ? dimensions.height : dimensions.radius! * 2,
-    backgroundColor: 'lightgray',
-    border: '1px solid black',
-    borderRadius: shape === TableForm.CIRCLE ? '50%' : '0%',
-    display: 'flex',
-    justifyContent: 'center',
-    alignItems: 'center',
-    cursor: 'pointer',
+    backgroundColor: "lightgray",
+    border: "1px solid black",
+    borderRadius: shape === TableForm.CIRCLE ? "50%" : "0%",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+    cursor: "pointer",
   };
 
   return (

@@ -4,6 +4,8 @@ export type Iemployee = {
   lastName: string;
   phoneNumber: string;
   companyId: string;
+  acceptedTos: boolean;
+  inviteSent: boolean;
 };
 
 export type IemployeeResponse = {
@@ -12,4 +14,12 @@ export type IemployeeResponse = {
   last_name: string;
   phone_number: string;
   company_id: string;
+  accepted_tos: boolean;
+  invite_sent: boolean;
+};
+
+export type TNewEmployees = {
+  created: number;
+  createdEmployees: IemployeeResponse[];
+  skipped: number;
 };

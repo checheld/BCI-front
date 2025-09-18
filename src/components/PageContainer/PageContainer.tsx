@@ -1,5 +1,5 @@
-import * as React from 'react';
-import * as Styled from './PageContainerStyles';
+import * as React from "react";
+import * as Styled from "./PageContainerStyles";
 
 type PageContainerProps = {
   children: React.ReactNode;
@@ -8,7 +8,12 @@ type PageContainerProps = {
   centered?: boolean;
 };
 
-const PageContainer = ({ children, width, margin, centered }: PageContainerProps) => (
+const PageContainer = ({
+  children,
+  width,
+  margin,
+  centered,
+}: PageContainerProps) => (
   <Styled.PageContainerMain margin={margin} width={width} centered={centered}>
     {children}
   </Styled.PageContainerMain>

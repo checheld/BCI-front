@@ -1,10 +1,14 @@
 import {
-  type IshiftResponse, type Ishift, type IlocationResponse, type IlocationDetails, type IlocationDetailsResponse,
-} from './shift.types';
-import { converArrayToCamelCase } from '@/services/utils/convertKeysToCamelCase';
+  type IshiftResponse,
+  type Ishift,
+  type IlocationResponse,
+  type IlocationDetails,
+  type IlocationDetailsResponse,
+} from "./shift.types";
+import { convertArrayToCamelCase } from "@/services/utils/convertKeysToCamelCase";
 
 export const unpackShiftsResponse = (data: IshiftResponse[]): Ishift[] => {
-  return data.map(item => unpackSingleShiftResponse(item));
+  return data.map((item) => unpackSingleShiftResponse(item));
 };
 
 export const unpackSingleShiftResponse = (data: IshiftResponse): Ishift => {
@@ -23,12 +27,17 @@ export const unpackSingleShiftResponse = (data: IshiftResponse): Ishift => {
   };
 };
 
-export const unpackLocationsResponse = (data: IlocationResponse): IlocationDetails[] => {
-  return Object.values(data).map(item => unpackSingleLocationResponse(item));
+export const unpackLocationsResponse = (
+  data: IlocationResponse
+): IlocationDetails[] => {
+  return Object.values(data).map((item) => unpackSingleLocationResponse(item));
 };
 
-export const unpackSingleLocationResponse = (data: { locationDetails: IlocationDetailsResponse; shifts: IshiftResponse[] }): IlocationDetails => {
-  const camelCasedShifts: Ishift[] = converArrayToCamelCase(data.shifts);// eslint-disable-line @typescript-eslint/no-unsafe-assignment
+export const unpackSingleLocationResponse = (data: {
+  locationDetails: IlocationDetailsResponse;
+  shifts: IshiftResponse[];
+}): IlocationDetails => {
+  const camelCasedShifts: Ishift[] = convertArrayToCamelCase(data.shifts); // eslint-disable-line @typescript-eslint/no-unsafe-assignment
   return {
     _id: data.locationDetails._id,
     name: data.locationDetails.name,

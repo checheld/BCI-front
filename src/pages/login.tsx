@@ -2,7 +2,7 @@ import * as React from 'react';
 import Head from 'next/head';
 import AuthLogin from '@/modules/Auth/AuthLogin';
 
-const Signup = () => (
+const Login = () => (
   <>
     <Head>
       <meta
@@ -15,4 +15,4 @@ const Signup = () => (
   </>
 );
 
-export default Signup;
+export default Login;

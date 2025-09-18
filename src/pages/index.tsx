@@ -1,15 +1,17 @@
-import * as React from 'react';
-import { useRouter } from 'next/router';
-import AuthenticatedRoute from '@/services/hoc/useAuthenticatedRoute';
+import AuthenticatedRoute from "@/services/hoc/useAuthenticatedRoute";
+import { permanentRedirect } from "next/navigation";
+import { NextPage } from "next";
+import { useRouter } from "next/router";
+import { useEffect } from "react";
 
-const Home = () => {
+const Home: NextPage = () => {
   const router = useRouter();
 
-  React.useEffect(() => {
-    router.push('/staff');
+  useEffect(() => {
+    router.replace("/shifts");
   }, []);
 
-  return <></>;
+  return null;
 };
 
 export default AuthenticatedRoute(Home);

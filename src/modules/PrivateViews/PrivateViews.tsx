@@ -1,22 +1,18 @@
-import * as React from 'react';
-import { CircularProgress } from '@mui/material';
-import api from '@/services/api/admin';
-import { MpInstances } from '@/services/api/RequestAxios/RequestAxiosPublic';
-import useAuth from '@/services/hooks/useAuth';
-import MPStorage from '@/services/LocalStorage';
-import { useAdminStore } from '@/services/store/adminStore/AdminStoreContext';
-import { Topbar } from '@/components/Topbar';
-import { Sidebar } from '@/components/Sidebar';
-import { privateRoutes } from '@/config/constants';
+import * as React from "react";
+import { CircularProgress } from "@mui/material";
+import api from "@/services/api/admin";
+import { MpInstances } from "@/services/api/RequestAxios/RequestAxiosPublic";
+import useAuth from "@/services/hooks/useAuth";
+import MPStorage from "@/services/LocalStorage";
+import { useAdminStore } from "@/services/store/adminStore/AdminStoreContext";
+import { Topbar } from "@/components/Topbar";
+import { Sidebar } from "@/components/Sidebar";
+import { privateRoutes } from "@/config/constants";
 
 const PrivateViews = ({ children }: { children: any }) => {
   const { isLoading } = useAuth();
   const [loadingData, setLoadingData] = React.useState(true);
-  const {
-    setCompany,
-    setUser,
-    // adminNotification,
-  } = useAdminStore();
+  const { setCompany, setUser } = useAdminStore();
   const [fetchingUser, setFetchingUser] = React.useState(false);
   const [isSidebarOpen, setSidebarOpen] = React.useState(false);
 
@@ -29,7 +25,7 @@ const PrivateViews = ({ children }: { children: any }) => {
       setUser(result);
       getCompanyData(result.companyId);
     } catch (error) {
-      console.log(error);
+      console.error(error);
     } finally {
       setFetchingUser(false);
     }
@@ -41,7 +37,7 @@ const PrivateViews = ({ children }: { children: any }) => {
 
       setCompany(result);
     } catch (error) {
-      console.log(error);
+      console.error(error);
       // adminNotification.add({
       //   type: 'ERROR',
       //   message: error,
@@ -59,7 +55,7 @@ const PrivateViews = ({ children }: { children: any }) => {
 
   if (isLoading || loadingData || fetchingUser) {
     return (
-      <div style={{ display: 'flex', margin: '0 auto', alignSelf: 'center' }}>
+      <div style={{ display: "flex", margin: "0 auto", alignSelf: "center" }}>
         <CircularProgress />
       </div>
     );
@@ -73,7 +69,7 @@ const PrivateViews = ({ children }: { children: any }) => {
           setSidebarOpen(false);
         }}
         routes={privateRoutes}
-        title=''
+        title='Menu'
       />
 
       <Topbar

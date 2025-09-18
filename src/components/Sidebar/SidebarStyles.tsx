@@ -1,16 +1,17 @@
-import Link from 'next/link';
-import Button from '@mui/material/Button';
-import { ListItemIcon as MuiListItemIcon } from '@mui/material';
-import styled from 'styled-components';
-import { themeSc } from '@/theme';
+import Link from "next/link";
+import Button from "@mui/material/Button";
+import { ListItemIcon as MuiListItemIcon } from "@mui/material";
+import styled from "styled-components";
+import { themeSc } from "@/theme";
 
 export const SidebarContainer = styled.div<{ isOpen: boolean }>`
   position: fixed;
   top: 1rem;
   left: 0;
-  width: ${props => (props.isOpen ? '24rem' : '5.6rem')}; /* Cambia el ancho */
+  width: ${(props) =>
+    props.isOpen ? "20rem" : "5.6rem"}; /* Cambia el ancho */
   height: 100vh;
-  border-right: solid;
+  border-right: 2px solid rgba(0, 0, 0, 0.1);
   background-color: ${themeSc.colors.background};
   color: ${themeSc.colors.main};
   padding: 6.4rem 0.8rem;
@@ -32,7 +33,7 @@ export const CloseButton = styled(Button)`
 `;
 
 export const Title = styled.h2<{ isOpen: boolean }>`
-  font-size: ${props => (props.isOpen ? '2rem' : '0')};
+  font-size: ${(props) => (props.isOpen ? "2rem" : "0")};
   font-weight: bold;
   transition: font-size 0.3s;
   overflow: hidden;
@@ -60,7 +61,8 @@ export const NavItem = styled(Link)<{ isOpen: boolean }>`
   }
 
   span {
-    display: ${props => (props.isOpen ? 'inline' : 'none')};
+    opacity: ${(props) => (props.isOpen ? 1 : 0)};
+    transition: opacity 0.3s ease-in-out;
   }
 `;
 

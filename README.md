@@ -1,45 +1,73 @@
-# Material UI - Next.js App Router example in TypeScript
+## 🚀 First Start BetterClockApp
 
-This is a [Next.js](https://nextjs.org/) project bootstrapped using [`create-next-app`](https://github.com/vercel/next.js/tree/HEAD/packages/create-next-app) with Material UI installed.
+1. **Open your terminal** and navigate to your project directory:
 
-## How to use
+   cd your-project-folder
 
-Download the example [or clone the repo](https://github.com/mui/material-ui):
+2. **Install dependencies**:
 
-<!-- #default-branch-switch -->
+   npm install
 
-```bash
-curl https://codeload.github.com/mui/material-ui/tar.gz/master | tar -xz --strip=2  material-ui-master/examples/material-ui-nextjs-ts
+3. **Start the development server**:
+
+   npm run dev
+
+4. **Open your browser** and visit:
+
+   http://localhost:3000
+
+---
+
+## 📜 Available Commands
+
+| Command         | Description                  |
+| --------------- | ---------------------------- |
+| `npm run dev`   | Start the development server |
+| `npm run build` | Create a production build    |
+| `npm run start` | Run the production server    |
+| `npm run lint`  | Check code with ESLint       |
+| `npm run test`  | Run tests (if configured)    |
+
+---
+
+## ⚙️ Environment Variables
+
+In the root of your project, create a `.env` file with the following content:
+
+NEXT_PUBLIC_API_URL=your_api_endpoint
+
+> **Note:** Variables prefixed with `NEXT_PUBLIC_` are exposed to the browser. Never put secrets under that prefix.
+
+---
+
+## 📦 Material UI - Next.js Example
+
+You can also explore the official Material UI + Next.js example from MUI:
+
+curl https://codeload.github.com/mui/material-ui/tar.gz/master | tar -xz --strip=2 material-ui-master/examples/material-ui-nextjs-ts
 cd material-ui-nextjs-ts
-```
-
-Install it and run:
-
-```bash
 yarn install
 yarn dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open [http://localhost:3000](http://localhost:3000) in your browser.
 
-or:
+---
 
-<!-- #default-branch-switch -->
+## 🔗 Online Examples
 
-[![Edit on StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/mui/material-ui/tree/master/examples/material-ui-nextjs-ts)
-
+[![Edit on StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/mui/material-ui/tree/master/examples/material-ui-nextjs-ts)  
 [![Edit on CodeSandbox](https://codesandbox.io/static/img/play-codesandbox.svg)](https://codesandbox.io/p/sandbox/github/mui/material-ui/tree/master/examples/material-ui-nextjs-ts)
 
-## Learn more
+---
 
-To learn more about this example:
+## 📚 Learn More
 
-- [Next.js documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Customizing Material UI](https://mui.com/material-ui/customization/how-to-customize/) - approaches to customizing Material UI.
+- [Next.js Documentation](https://nextjs.org/docs) – Learn about Next.js features and API.
+- [Customizing Material UI](https://mui.com/material-ui/customization/how-to-customize/) – Learn how to customize Material UI components.
 
-## What's next?
+---
 
-<!-- #default-branch-switch -->
+## ✅ What's Next?
 
-You now have a working example project.
-You can head back to the documentation and continue by browsing the [templates](https://mui.com/material-ui/getting-started/templates/) section.
+You now have a working Next.js + Material UI project.  
+You can explore the [Material UI templates](https://mui.com/material-ui/getting-started/templates/) for ready-made layouts and components.
