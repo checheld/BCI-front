@@ -1,19 +1,19 @@
 /* eslint-disable @typescript-eslint/no-unsafe-argument */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
-import axios, { type AxiosInstance } from "axios";
+import axios, { type AxiosInstance } from 'axios';
 import {
   beforeRequestHandler,
   requestErrorHandler,
-} from "./GlobalInterceptors";
-import { EnvConfig } from "envConfig";
-
+} from './GlobalInterceptors';
+import { EnvConfig } from 'envConfig';
+const baseUrl = 'https://api.betterclockin.com/';
 export const instance = {
   // eslint-disable-next-line @
   // typescript-eslint/naming-convention
-  crm: axios.create({ baseURL: EnvConfig.baseUrl }),
+  crm: axios.create({ baseURL: baseUrl }),
 };
 
-type InstancesNames = "crm";
+type InstancesNames = 'crm';
 type Instances = {
   [k in InstancesNames]: AxiosInstance;
 };
@@ -32,8 +32,8 @@ class ApiInstances {
       const instanceName = name as InstancesNames;
       this.instances[instanceName].defaults.headers.Authorization =
         `Bearer ${token}`;
-      this.instances[instanceName].defaults.headers["Content-Type"] =
-        "application/json";
+      this.instances[instanceName].defaults.headers['Content-Type'] =
+        'application/json';
     }
   };
 
@@ -46,9 +46,9 @@ class ApiInstances {
       for (const interceptor of Object.keys(interceptors)) {
         const [success, error] = interceptors[interceptor];
 
-        if (interceptor === "request") {
+        if (interceptor === 'request') {
           this.instances[instance].interceptors.request.use(success, error);
-        } else if (interceptor === "response") {
+        } else if (interceptor === 'response') {
           this.instances[instance].interceptors.response.use(success, error);
         }
       }
