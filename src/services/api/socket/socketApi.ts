@@ -43,7 +43,7 @@ class SocketApi {
       toast.success(`Shift created: ${data.name}`);
     });
     this.socket.on('getWeeklyLocationShiftMatrix', (data) => {
-      console.log('MATRIX: ', JSON.parse(JSON.stringify(data)));
+      console.log('MATRIX: ', data);
       if (data) {
         useScheduleStore
           .getState()
