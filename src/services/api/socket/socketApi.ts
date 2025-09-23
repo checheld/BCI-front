@@ -41,6 +41,10 @@ class SocketApi {
     this.socket.on('shiftCreated', (data) => {
       toast.success(`Shift created: ${data.name}`);
     });
+    this.socket.on('getWeeklyLocationShiftMatrix', (data) => {
+      toast.success('Shifts updated');
+      useScheduleStore.getInitialState().setInitialScheduleFromLocations(data);
+    });
   }
 
   static disconnect() {
