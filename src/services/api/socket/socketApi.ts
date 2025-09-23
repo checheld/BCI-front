@@ -1,3 +1,4 @@
+import { unpackLocationsResponse } from '@/services/api/shift/shift.mapper';
 import { useScheduleStore } from '@/services/store/zustand/scheduleStore';
 import { AssignedShift } from '@/types/shift';
 import { format, parseISO } from 'date-fns';
@@ -44,8 +45,9 @@ class SocketApi {
     this.socket.on('getWeeklyLocationShiftMatrix', (data) => {
       console.log('MATRIX: ', JSON.parse(JSON.stringify(data)));
       if (data) {
-        useScheduleStore.getState().setInitialScheduleFromLocations(data);
-        toast.success('Shifts updated');
+        useScheduleStore
+          .getState()
+          .setInitialScheduleFromLocations(unpackLocationsResponse(data));
       }
     });
   }
