@@ -1,28 +1,28 @@
-import * as React from "react";
+import * as React from 'react';
 import {
   Typography,
   Container,
   Card,
   CircularProgress,
   Box,
-} from "@mui/material";
-import IconButton from "@mui/material/IconButton";
-import Tooltip from "@mui/material/Tooltip";
-import PrevIcon from "@mui/icons-material/ArrowCircleLeftOutlined";
-import NextIcon from "@mui/icons-material/ArrowCircleRightOutlined";
-import TodayIcon from "@mui/icons-material/Today";
-import { format, addDays, startOfDay } from "date-fns";
-import * as Styled from "./ShiftsStyles";
-import PageContainer from "@/components/PageContainer";
-import api from "@/services/api/admin";
-import { useAdminStore } from "@/services/store/adminStore/AdminStoreContext";
-import { type Iemployee } from "@/services/api/employee/employee.types";
-import { type LocationShift, type AssignedShift } from "@/types/shift";
-import ShiftScheduler from "@/modules/Shifts/ShiftScheduler/ShiftScheduler";
-import ShiftModal from "@/modules/Shifts/ShiftScheduler/ShiftModal";
-import { useScheduleStore } from "@/services/store/zustand/scheduleStore";
-import { randomUUID } from "crypto";
-import { v4 } from "uuid";
+} from '@mui/material';
+import IconButton from '@mui/material/IconButton';
+import Tooltip from '@mui/material/Tooltip';
+import PrevIcon from '@mui/icons-material/ArrowCircleLeftOutlined';
+import NextIcon from '@mui/icons-material/ArrowCircleRightOutlined';
+import TodayIcon from '@mui/icons-material/Today';
+import { format, addDays, startOfDay } from 'date-fns';
+import * as Styled from './ShiftsStyles';
+import PageContainer from '@/components/PageContainer';
+import api from '@/services/api/admin';
+import { useAdminStore } from '@/services/store/adminStore/AdminStoreContext';
+import { type Iemployee } from '@/services/api/employee/employee.types';
+import { type LocationShift, type AssignedShift } from '@/types/shift';
+import ShiftScheduler from '@/modules/Shifts/ShiftScheduler/ShiftScheduler';
+import ShiftModal from '@/modules/Shifts/ShiftScheduler/ShiftModal';
+import { useScheduleStore } from '@/services/store/zustand/scheduleStore';
+import { randomUUID } from 'crypto';
+import { v4 } from 'uuid';
 
 type ShiftForm = {
   id?: string;
@@ -52,17 +52,17 @@ const ShiftsPage = () => {
   );
 
   const [isShiftModalOpen, setIsShiftModalOpen] = React.useState(false);
-  const [modalInitialDate, setModalInitialDate] = React.useState<string | "">(
-    ""
+  const [modalInitialDate, setModalInitialDate] = React.useState<string | ''>(
+    ''
   );
-  const [modalInitialDay, setModalInitialDay] = React.useState<string | "">("");
-  const [modalLocationId, setModalLocationId] = React.useState<string | "">("");
+  const [modalInitialDay, setModalInitialDay] = React.useState<string | ''>('');
+  const [modalLocationId, setModalLocationId] = React.useState<string | ''>('');
 
   const [shiftToEdit, setShiftToEdit] = React.useState<
     AssignedShift | undefined
   >(undefined);
 
-  const companyId = company?.id ?? "";
+  const companyId = company?.id ?? '';
 
   const fetchShiftsAndEmployees = React.useCallback(
     async (currentDate: Date) => {
@@ -75,15 +75,15 @@ const ShiftsPage = () => {
 
         setLocationsShifts(shiftsData);
         setEmployees(employeesData);
-        console.log(shiftsData);
+
         setInitialScheduleFromLocations(shiftsData);
       } catch (error) {
         if (error instanceof Error) {
-          console.error("Failed to fetch locations shifts:", error.message);
+          console.error('Failed to fetch locations shifts:', error.message);
         } else {
           console.error(
-            "Failed to fetch locations shifts:",
-            "An unknown error occurred"
+            'Failed to fetch locations shifts:',
+            'An unknown error occurred'
           );
         }
       } finally {
@@ -107,9 +107,9 @@ const ShiftsPage = () => {
 
   const handleCloseShiftModal = () => {
     setIsShiftModalOpen(false);
-    setModalInitialDate("");
-    setModalInitialDay("");
-    setModalLocationId("");
+    setModalInitialDate('');
+    setModalInitialDay('');
+    setModalLocationId('');
   };
 
   const handleCreateShift = async (shiftData: ShiftForm) => {
@@ -129,8 +129,8 @@ const ShiftsPage = () => {
           locationId: shiftData.locationId,
           employeeId: shiftData.employeeId,
           employeeName: `${employee?.firstName} ${employee?.lastName}`,
-          employeePicture: "",
-          phoneNumber: employee?.phoneNumber || "",
+          employeePicture: '',
+          phoneNumber: employee?.phoneNumber || '',
           date: shiftData.date,
           startTime: String(shiftData.startTime),
           endTime: String(shiftData.endTime),
@@ -147,8 +147,8 @@ const ShiftsPage = () => {
           locationId: shiftData.locationId,
           employeeId: shiftData.employeeId,
           employeeName: `${employee?.firstName} ${employee?.lastName}`,
-          employeePicture: "",
-          phoneNumber: employee?.phoneNumber || "",
+          employeePicture: '',
+          phoneNumber: employee?.phoneNumber || '',
           date: shiftData.date,
           startTime: String(shiftData.startTime),
           endTime: String(shiftData.endTime),
@@ -162,7 +162,7 @@ const ShiftsPage = () => {
 
       handleCloseShiftModal();
     } catch (error) {
-      console.error("Failed to create shift:", error);
+      console.error('Failed to create shift:', error);
       await fetchShiftsAndEmployees(currentDate);
     } finally {
       setIsLoading(false);
@@ -174,7 +174,7 @@ const ShiftsPage = () => {
       deleteShift(assignmentId);
       await api.shift.delete(assignmentId);
     } catch (error) {
-      console.error("Error deleting shift:", error);
+      console.error('Error deleting shift:', error);
       fetchShiftsAndEmployees(currentDate);
     }
   };
@@ -182,7 +182,7 @@ const ShiftsPage = () => {
   const handleEditShift = (shift: AssignedShift) => {
     setShiftToEdit(shift);
 
-    setModalLocationId(shift.locationId ?? "");
+    setModalLocationId(shift.locationId ?? '');
     setModalInitialDate(shift.date);
     setIsShiftModalOpen(true);
   };
@@ -195,7 +195,7 @@ const ShiftsPage = () => {
 
   return (
     <PageContainer margin='10rem 1.2rem 10rem 5rem'>
-      <Container style={{ maxWidth: "none" }}>
+      <Container style={{ maxWidth: 'none' }}>
         <Styled.WeekNavigation>
           <Tooltip title='Prev Week'>
             <IconButton
@@ -203,12 +203,12 @@ const ShiftsPage = () => {
                 setCurrentDate((prev) => addDays(prev, -7));
               }}
             >
-              <PrevIcon sx={{ fontSize: "5rem" }} />
+              <PrevIcon sx={{ fontSize: '5rem' }} />
             </IconButton>
           </Tooltip>
 
           <Box textAlign='center'>
-            <Typography variant='h4' sx={{ mb: "0.4rem" }}>
+            <Typography variant='h4' sx={{ mb: '0.4rem' }}>
               Staff Shift Scheduler
             </Typography>
             <Tooltip title='Go to Today'>
@@ -218,7 +218,7 @@ const ShiftsPage = () => {
                   setCurrentDate(new Date());
                 }}
               >
-                <TodayIcon sx={{ fontSize: "2rem" }} />
+                <TodayIcon sx={{ fontSize: '2rem' }} />
                 Today
               </Styled.TodayButton>
             </Tooltip>
@@ -230,7 +230,7 @@ const ShiftsPage = () => {
                 setCurrentDate((prev) => addDays(prev, 7));
               }}
             >
-              <NextIcon sx={{ fontSize: "5rem" }} />
+              <NextIcon sx={{ fontSize: '5rem' }} />
             </IconButton>
           </Tooltip>
         </Styled.WeekNavigation>
@@ -245,10 +245,10 @@ const ShiftsPage = () => {
         {isLoading ? (
           <Box
             sx={{
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-              minHeight: "30rem",
+              display: 'flex',
+              justifyContent: 'center',
+              alignItems: 'center',
+              minHeight: '30rem',
             }}
           >
             <CircularProgress />
