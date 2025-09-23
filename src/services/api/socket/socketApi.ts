@@ -43,11 +43,11 @@ class SocketApi {
       toast.success(`Shift created: ${data.name}`);
     });
     this.socket.on('getWeeklyLocationShiftMatrix', (data) => {
-      console.log('MATRIX: ', data);
       if (data) {
         useScheduleStore
           .getState()
           .setInitialScheduleFromLocations(unpackLocationsResponse(data));
+        toast.success('Shifts updated');
       }
     });
   }
