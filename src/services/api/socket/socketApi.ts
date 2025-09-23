@@ -43,7 +43,7 @@ class SocketApi {
     });
     this.socket.on('getWeeklyLocationShiftMatrix', (data) => {
       toast.success('Shifts updated');
-      useScheduleStore.getInitialState().setInitialScheduleFromLocations(data);
+      useScheduleStore.getState().setInitialScheduleFromLocations(data);
     });
   }
 
