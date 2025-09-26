@@ -28,7 +28,7 @@ const PhoneNumberInput: FC<IProps> = ({ value, onChange, error }) => {
       value,
       countries: defaultCountries,
       onChange: (data) => {
-        const formattedPhoneNumber = data.phone.slice(1, 10);
+        const formattedPhoneNumber = data.phone.slice(1, 16);
         onChange(formattedPhoneNumber);
       },
     });
