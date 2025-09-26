@@ -1,10 +1,10 @@
-import { FC } from "react";
+import { FC } from 'react';
 import {
   defaultCountries,
   FlagImage,
   parseCountry,
   usePhoneInput,
-} from "react-international-phone";
+} from 'react-international-phone';
 import {
   FormHelperText,
   InputAdornment,
@@ -12,8 +12,8 @@ import {
   Select,
   TextField,
   Typography,
-} from "@mui/material";
-import "react-international-phone/style.css";
+} from '@mui/material';
+import 'react-international-phone/style.css';
 
 interface IProps {
   value: string;
@@ -24,11 +24,12 @@ interface IProps {
 const PhoneNumberInput: FC<IProps> = ({ value, onChange, error }) => {
   const { inputValue, handlePhoneValueChange, inputRef, country, setCountry } =
     usePhoneInput({
-      defaultCountry: "us",
+      defaultCountry: 'us',
       value,
       countries: defaultCountries,
       onChange: (data) => {
-        onChange(data.phone);
+        const formattedPhoneNumber = data.phone.slice(1, 10);
+        onChange(formattedPhoneNumber);
       },
     });
 
@@ -42,36 +43,36 @@ const PhoneNumberInput: FC<IProps> = ({ value, onChange, error }) => {
         type='tel'
         inputRef={inputRef}
         error={!!error}
-        sx={{ width: "100%" }}
+        sx={{ width: '100%' }}
         InputProps={{
           startAdornment: (
             <InputAdornment position='start'>
               <Select
                 MenuProps={{
                   style: {
-                    height: "300px",
-                    width: "360px",
-                    top: "10px",
-                    left: "-34px",
+                    height: '300px',
+                    width: '360px',
+                    top: '10px',
+                    left: '-34px',
                   },
                   transformOrigin: {
-                    vertical: "top",
-                    horizontal: "left",
+                    vertical: 'top',
+                    horizontal: 'left',
                   },
                 }}
                 sx={{
-                  width: "max-content",
+                  width: 'max-content',
                   fieldset: {
-                    display: "none",
+                    display: 'none',
                   },
                   '&.Mui-focused:has(div[aria-expanded="false"])': {
                     fieldset: {
-                      display: "block",
+                      display: 'block',
                     },
                   },
-                  ".MuiSelect-select": {
-                    padding: "8px",
-                    paddingRight: "24px !important",
+                  '.MuiSelect-select': {
+                    padding: '8px',
+                    paddingRight: '24px !important',
                   },
                   svg: {
                     right: 0,
@@ -80,7 +81,7 @@ const PhoneNumberInput: FC<IProps> = ({ value, onChange, error }) => {
                 value={country.iso2}
                 onChange={(e) => setCountry(e.target.value)}
                 renderValue={(value) => (
-                  <FlagImage iso2={value} style={{ display: "flex" }} />
+                  <FlagImage iso2={value} style={{ display: 'flex' }} />
                 )}
               >
                 {defaultCountries.map((c) => {
@@ -89,7 +90,7 @@ const PhoneNumberInput: FC<IProps> = ({ value, onChange, error }) => {
                     <MenuItem key={country.iso2} value={country.iso2}>
                       <FlagImage
                         iso2={country.iso2}
-                        style={{ marginRight: "8px" }}
+                        style={{ marginRight: '8px' }}
                       />
                       <Typography marginRight='8px'>{country.name}</Typography>
                       <Typography color='gray'>+{country.dialCode}</Typography>

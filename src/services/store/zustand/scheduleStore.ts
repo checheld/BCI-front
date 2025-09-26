@@ -1,14 +1,14 @@
-"use client";
-import { AssignedShift, ScheduleData } from "@/types/shift";
-import { create } from "zustand";
-import { format, parseISO } from "date-fns";
-
+'use client';
+import { AssignedShift, ScheduleData } from '@/types/shift';
+import { create } from 'zustand';
+import { format, parseISO } from 'date-fns';
+import { IlocationDetails } from '@/services/api/shift/shift.types';
 interface IScheduleState {
   scheduleData: ScheduleData;
 }
 
 type TStateActions = {
-  setInitialScheduleFromLocations: (locations: any[]) => void;
+  setInitialScheduleFromLocations: (locations: IlocationDetails[]) => void;
   deleteShift: (assignmentId: string) => void;
   addShift: (newShift: AssignedShift) => void;
   updateShift: (updatedShift: AssignedShift) => void;
@@ -48,7 +48,7 @@ export const useScheduleStore = create<IScheduleState & TStateActions>()(
 
               const formattedDate: string = format(
                 parseISO(shift.date),
-                "yyyy-MM-dd"
+                'yyyy-MM-dd'
               );
 
               const assignedShift: AssignedShift = {
@@ -59,8 +59,8 @@ export const useScheduleStore = create<IScheduleState & TStateActions>()(
                 endTime: shift.endTime,
                 name: shift.name,
                 employeeId: shift.employeeId?._id,
-                employeeName: `${shift.employeeId?.first_name ?? ""} ${
-                  shift.employeeId?.last_name ?? ""
+                employeeName: `${shift.employeeId?.first_name ?? ''} ${
+                  shift.employeeId?.last_name ?? ''
                 }`.trim(),
                 employeePicture: shift.employeeId?.picture,
                 phoneNumber: shift.employeeId?.phone_number,
@@ -96,7 +96,7 @@ export const useScheduleStore = create<IScheduleState & TStateActions>()(
         const { staffId, date, assignmentId } = updatedShift;
 
         if (!newSchedule[staffId]?.[date]) {
-          console.error("Location or date not found for update:", {
+          console.error('Location or date not found for update:', {
             staffId,
             date,
           });
@@ -109,7 +109,7 @@ export const useScheduleStore = create<IScheduleState & TStateActions>()(
         );
 
         if (index === -1) {
-          console.error("Shift not found for update:", assignmentId);
+          console.error('Shift not found for update:', assignmentId);
           return state;
         }
         shifts[index] = updatedShift;

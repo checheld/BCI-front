@@ -6,6 +6,7 @@ export type Iemployee = {
   companyId: string;
   acceptedTos: boolean;
   inviteSent: boolean;
+  picture: string | null | undefined;
 };
 
 export type IemployeeResponse = {
