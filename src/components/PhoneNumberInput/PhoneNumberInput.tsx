@@ -22,6 +22,10 @@ interface IProps {
 }
 
 const PhoneNumberInput: FC<IProps> = ({ value, onChange, error }) => {
+
+  console.log("🚀 ~ PhoneNumberInput ~ value:", value)
+
+  
   const { inputValue, handlePhoneValueChange, inputRef, country, setCountry } =
     usePhoneInput({
       defaultCountry: 'us',
