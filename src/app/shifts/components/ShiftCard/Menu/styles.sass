@@ -1,0 +1,22 @@
+@use '../../../../../styles/mixin.sass' as *
+@use '../../../../../styles/variables.sass' as *
+
+.shift-menu
+
+  &__item
+    width: 100%
+    padding: 5px 0
+    @include flex(center, 20, row, space-between)
+
+    span
+      @include font(--saira-font, 14, $primary-black, 300)
+
+    svg
+      font-size: 1.2rem
+      fill: $primary-blue
+
+  li
+    margin: 0 10px
+
+  li:not(:last-child)
+    border-bottom: 1px solid #2585922e

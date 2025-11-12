@@ -1,0 +1,31 @@
+@use '../../../styles/mixin.sass' as *
+@use '../../../styles/variables.sass' as *
+
+.modal
+  position: relative
+  @include flex(flex-start, 20, column, center)
+  margin: 50px auto
+  padding: 30px
+  border: none
+  border-radius: 5px
+  background-color: $primary-white
+
+  &__header, &__buttons
+    width: 100%
+    @include flex(center, 30, row, space-between)
+
+  &__buttons
+    margin-top: 20px
+
+  &__link
+    cursor: pointer
+    text-decoration: underline
+    color: $secondary-blue
+    transition: 0.3s all
+
+    &:hover
+      color: $primary-black
+
+  &__on-one-row
+    width: 100%
+    @include flex(center, 10, row, space-between)

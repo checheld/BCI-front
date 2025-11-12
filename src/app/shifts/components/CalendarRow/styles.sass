@@ -1,0 +1,16 @@
+@use '../../../../styles/mixin.sass' as *
+@use '../../../../styles/variables.sass' as *
+
+.calendar-row
+
+  &__location
+    @include flex(center, 5, column, center)
+
+    &__name
+      @include font(--saira-font, 15, $primary-black, 500)
+
+    &__total
+      @include font(--saira-font, 11, #4b566bc9, 300)
+
+  &__container
+    @include flex(center, 5, column, center)

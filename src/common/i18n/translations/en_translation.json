@@ -1,0 +1,249 @@
+{
+  "drawer": {
+    "title": "BetterClockin",
+    "button": "logout",
+    "links": {
+      "shifts": "shifts",
+      "tasks": "tasks",
+      "places": "places",
+      "whatsapp_chat": "whatsapp chat",
+      "staff": "staff",
+      "reports": "reports",
+      "settings": "settings",
+      "support": "support",
+      "quick_tips": "quick tips",
+      "staff_terms": "staff terms"
+    }
+  },
+  "actions": {
+    "edit": "Edit",
+    "delete": "Delete",
+    "invite": "Send invite to Whatsapp"
+  },
+  "modal": {
+    "close": "close",
+    "cancel": "cancel",
+    "save": "save",
+    "add": "add",
+    "text": {
+      "delete": "Are you sure you want to delete the "
+    }
+  },
+  "login": {
+    "title": "sign-in now",
+    "button": "sign-in",
+    "placeholder": {
+      "email": "Email",
+      "password": "Password"
+    },
+    "no_account": {
+      "text": "Don't have an account?",
+      "link": "Sign up"
+    },
+    "new_code": {
+      "text": "Get New Code",
+      "link": "here"
+    }
+  },
+  "verify": {
+    "title": "send login code",
+    "button": "verify",
+    "resend": "resend code",
+    "placeholder": "Use Code (sent by WhatsApp)"
+  },
+  "resend": {
+    "title": "send login code",
+    "button": "verify",
+    "placeholder": "WhatsApp number",
+    "no_account": {
+      "text": "Don't have an account?",
+      "link": "Sign up"
+    },
+    "support": {
+      "text": "support",
+      "link": "here"
+    }
+  },
+  "signup": {
+    "title": "create account",
+    "subtitle": "shift manager details",
+    "button": "sign up",
+    "placeholder": {
+      "firstName": "First name",
+      "lastName": "Last Name",
+      "org": "(Optional) Org, Team or Company Name",
+      "timezone": "Timezone*",
+      "email": "Email*",
+      "number": "WhatsApp number",
+      "password": "Password",
+      "confirmPassword": "Confirm password"
+    },
+    "checkbox": {
+      "text": "I agree to the",
+      "terms": "Terms",
+      "and": "&",
+      "privacy": "Privacy Policy"
+    },
+     "have_account": {
+      "text": "Already have an account?",
+      "link": "Log in"
+    },
+    "support": {
+      "text": "support",
+      "link": "here"
+    }
+  },
+  "staff": {
+    "title": "staff",
+    "add_button": "add employee",
+    "table": {
+      "columns": {
+        "first_name": "first name",
+        "last_name": "last name",
+        "phone": "phone", 
+        "tos_accepted": "TOS accepted", 
+        "actions": "actions"
+      },
+      "action_name": "employee"
+    },
+    "modals": {
+      "add": {
+        "title": "add employee"
+      },
+      "edit": {
+        "title": "edit employee"
+      },
+      "fields": {
+        "first_name": "First name",
+        "last_name": "Last name",
+        "phone": "WhatsApp number"
+      }
+    },
+    "tooltip": {
+      "b1": "Adding Staff - It's FREE!",
+      "p1": "Monthly fee applies when staff clock-ins or confirms shifts. No charges for inactive staff members. Add staff with a name & WhatsApp number (use country code).",
+      "p2": "Then either:<br/>a) Send <1>Invite</1> messages directly to their WhatsApp, or <br/>b) <1>Create shifts</1> for new staff to confirm their schedule.",
+      "p3": "Staff accepts terms and privacy policy before system use.<br/><1>Profile images</1> update automatically with first clock-in selfie.",
+      "b2": "No WhatsApp Yet?",
+      "p4": "Add staff members now even if they don’t have WhatsApp. Simply text them later to download the free app from their app store. They can install WhatsApp either before or after being added to your staff list.",
+      "b3": "What is WhatsApp?",
+      "p5": "WhatsApp, owned by Facebook, has over 2 billion active users worldwide and is the most used messaging app globally. It’s considered a secure messenger due to its end-to-end encryption, which protects messages from being read by anyone other than the sender and recipient, including WhatsApp itself."
+    }
+  },
+  "place": {
+    "title": "place",
+    "add_button": "add place",
+    "table": {
+      "columns": {
+        "place": "place",
+        "lat": "lat",
+        "lng": "lng", 
+        "actions": "actions"
+      },
+      "action_name": "place"
+    },
+    "modals": {
+      "add": {
+        "title": "add place"
+      },
+      "edit": {
+        "title": "edit place"
+      },
+      "fields": {
+        "name": "name",
+        "timezone": "timezone",
+        "link": "google map link"
+      }
+    }
+  },
+  "task": {
+    "title": "task",
+    "add_button": "add task",
+    "table": {
+      "columns": {
+        "items": "items",
+        "enabled": "enabled",
+        "actions": "actions"
+      },
+      "action_name": "task"
+    },
+    "modals": {
+      "add": {
+        "title": "add task"
+      },
+      "edit": {
+        "title": "edit task"
+      },
+      "fields": {
+        "shift": "shift",
+        "header": "header",
+        "body": "body",
+        "footer": "footer",
+        "button": "button",
+        "sections": "sections",
+        "items": {
+          "element": "element",
+          "checklist": "checklist"
+        },
+        "enabled": "enabled"
+      }
+    }
+  },
+  "company": {
+    "modal": {
+      "title": "add company",
+      "description": "description",
+      "timezone": "timezone"
+    }
+  },
+  "calendar": {
+    "title": "staff shift scheduler",
+    "button": "today",
+    "table": {
+      "columns": {
+        "place": "place"
+      },
+      "card": {
+        "plan": "plan",
+        "total": "total day"
+      }
+    },
+    "modals": {
+      "add": {
+        "title": "add shift",
+        "fields": {
+          "description": "description",
+          "start_at": "start at",
+          "end_at": "end at",
+          "employerId": "employee"
+        }
+      },
+      "edit": {
+        "title": "edit shift"
+      }
+    }
+  },
+  "terms": {
+    "title": "terms",
+    "add_button": "add terms",
+    "table": {
+      "columns": {
+        "title": "title",
+        "description": "description"
+      },
+      "action_name": "terms"
+    },
+    "modals": {
+      "add": {
+        "title": "add terms"
+      },
+      "edit": {
+        "title": "edit terms"
+      },
+      "fields": {
+        "title": "title",
+        "description": "description"
+      }
+    }
+  }
+}

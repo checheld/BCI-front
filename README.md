@@ -1,73 +1,36 @@
-## 🚀 First Start BetterClockApp
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-1. **Open your terminal** and navigate to your project directory:
+## Getting Started
 
-   cd your-project-folder
+First, run the development server:
 
-2. **Install dependencies**:
-
-   npm install
-
-3. **Start the development server**:
-
-   npm run dev
-
-4. **Open your browser** and visit:
-
-   http://localhost:3000
-
----
-
-## 📜 Available Commands
-
-| Command         | Description                  |
-| --------------- | ---------------------------- |
-| `npm run dev`   | Start the development server |
-| `npm run build` | Create a production build    |
-| `npm run start` | Run the production server    |
-| `npm run lint`  | Check code with ESLint       |
-| `npm run test`  | Run tests (if configured)    |
-
----
-
-## ⚙️ Environment Variables
-
-In the root of your project, create a `.env` file with the following content:
-
-NEXT_PUBLIC_API_URL=your_api_endpoint
-
-> **Note:** Variables prefixed with `NEXT_PUBLIC_` are exposed to the browser. Never put secrets under that prefix.
-
----
-
-## 📦 Material UI - Next.js Example
-
-You can also explore the official Material UI + Next.js example from MUI:
-
-curl https://codeload.github.com/mui/material-ui/tar.gz/master | tar -xz --strip=2 material-ui-master/examples/material-ui-nextjs-ts
-cd material-ui-nextjs-ts
-yarn install
+```bash
+npm run dev
+# or
 yarn dev
+# or
+pnpm dev
+# or
+bun dev
+```
 
-Then open [http://localhost:3000](http://localhost:3000) in your browser.
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
----
+You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-## 🔗 Online Examples
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-[![Edit on StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/mui/material-ui/tree/master/examples/material-ui-nextjs-ts)  
-[![Edit on CodeSandbox](https://codesandbox.io/static/img/play-codesandbox.svg)](https://codesandbox.io/p/sandbox/github/mui/material-ui/tree/master/examples/material-ui-nextjs-ts)
+## Learn More
 
----
+To learn more about Next.js, take a look at the following resources:
 
-## 📚 Learn More
+- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
+- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 
-- [Next.js Documentation](https://nextjs.org/docs) – Learn about Next.js features and API.
-- [Customizing Material UI](https://mui.com/material-ui/customization/how-to-customize/) – Learn how to customize Material UI components.
+You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
----
+## Deploy on Vercel
 
-## ✅ What's Next?
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
-You now have a working Next.js + Material UI project.  
-You can explore the [Material UI templates](https://mui.com/material-ui/getting-started/templates/) for ready-made layouts and components.
+Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.

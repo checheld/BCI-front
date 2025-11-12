@@ -1,0 +1,32 @@
+@use '../../../../../styles/mixin.sass' as *
+@use '../../../../../styles/variables.sass' as *
+
+.checklist
+  width: 100%
+  padding: 16.5px 14px
+  border: 1px solid #80808075
+  border-radius: 4px
+  background: #25859221
+
+  &__header
+    @include flex(center, 20, row, space-between)
+
+  &__container
+    margin-top: 20px
+
+    &__list
+      @include flex(flex-start, 0, column, center)
+
+      b
+        margin-right: 10px
+        @include font(--saira-font, 14, $primary-black, 500)
+
+    &__inputs
+      @include flex(center, 20, column, center)
+
+  &__error-text
+    text-align: end
+    @include font(--saira-font, 12, $primary-red, 400)
+
+  &.error
+    border-color: $primary-red

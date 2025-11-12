@@ -1,0 +1,17 @@
+@use '../../../../styles/mixin.sass' as *
+@use '../../../../styles/variables.sass' as *
+
+.shift-card
+  @include flex(flex-start, 5, column, center)
+  padding: 10px
+  @include font(--saira-font, 14, $primary-black, 300, 17)
+  border-radius: 10px
+  background: #2cb7449c
+
+  &.draggable
+    opacity: 0.6
+    scale: 0.7
+    transition: 0.5s all
+
+  &__container
+    @include flex(center, 5, row, space-between)
