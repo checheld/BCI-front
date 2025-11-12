@@ -55,7 +55,7 @@ type FormSchema = z.infer<typeof schema>
 
 const TaskModal: FC<IProps> = ({ open, handleClose }) => {
   const { t } = useTranslation()
-  const { companyId } = useLoginStore()
+  // const { companyId } = useLoginStore()
   const { editedTask, createTask, updateTask } = useTaskStore()
   const { shifts } = useShiftStore()
   const methods = useForm<FormSchema>({ resolver: zodResolver(schema) })
@@ -94,9 +94,9 @@ const TaskModal: FC<IProps> = ({ open, handleClose }) => {
   }, [editedTask])
 
   const onSubmit: SubmitHandler<FormSchema> = data => {
-    if (editedTask) {
-      updateTask({ ...data, _id: editedTask._id, company_id: companyId }, editedTask._id)
-    } else createTask({ ...data, company_id: companyId })
+    // if (editedTask) {
+    //   updateTask({ ...data, _id: editedTask._id, company_id: companyId }, editedTask._id)
+    // } else createTask({ ...data, company_id: companyId })
     handleClose()
   }
 
@@ -111,7 +111,7 @@ const TaskModal: FC<IProps> = ({ open, handleClose }) => {
     >
       <FormProvider {...methods}>
         <div className='modal__on-one-row'>
-          <Controller
+          {/* <Controller
             name='shift_id'
             control={control}
             defaultValue=''
@@ -124,7 +124,7 @@ const TaskModal: FC<IProps> = ({ open, handleClose }) => {
                 isShift
               />
             )}
-          />
+          /> */}
           <Controller
             name='header'
             control={control}
