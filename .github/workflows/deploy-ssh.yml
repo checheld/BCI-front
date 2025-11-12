@@ -29,6 +29,7 @@ jobs:
           ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << 'EOF'
             cd /home/ubuntu/frontend
             npm install
+            npm run build
             npm run start
             # pm2 restart frontend
           EOF
