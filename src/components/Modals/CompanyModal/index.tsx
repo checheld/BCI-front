@@ -41,8 +41,7 @@ const CompanyModal: FC<IProps> = ({ open, handleClose }) => {
 
   const onSubmit: SubmitHandler<FormSchema> = data => {
     addCompany({
-      description: data.description,
-      timezone: getTimezoneInHours(data.timezone),
+      ...data,
       userId: user!.id
     })
     handleClose()

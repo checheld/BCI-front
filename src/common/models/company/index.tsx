@@ -5,7 +5,7 @@ import { ITerms } from '../terms'
 
 export interface ICompany {
   description: string
-  timezone: number
+  timezone: string
   userId: string
 }
 

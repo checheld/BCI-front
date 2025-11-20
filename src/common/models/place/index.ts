@@ -2,7 +2,7 @@ import { IShiftFetch } from '../shift'
 
 export interface IPlace {
   companyId: string
-  timezone: number
+  timezone: string
   lt: string
   lg: string
   name: string
