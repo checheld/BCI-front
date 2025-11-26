@@ -6,7 +6,7 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "deploy:prod":"next start && pm2 startOrRestart ecosystem.config.js",
+    "deploy:prod": "next start && pm2 startOrRestart ecosystem.config.js",
     "lint": "next lint"
   },
   "dependencies": {
@@ -37,6 +37,7 @@
     "react-i18next": "^15.6.1",
     "react-international-phone": "^4.6.0",
     "sass": "^1.89.2",
+    "socket.io-client": "^4.8.1",
     "zod": "^4.0.17",
     "zustand": "^5.0.7"
   },
